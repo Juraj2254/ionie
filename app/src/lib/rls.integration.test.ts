@@ -50,7 +50,10 @@ const userB = { email: addressFor('b'), password: 'test-password-B1!' }
 
 const clientFor = () => createClient(url!, anonKey!)
 
-describe.skipIf(!configured)('row-level security', () => {
+// Every test here makes a real network round trip to a free-tier database, and
+// an unfiltered select under RLS can be slow on a cold connection. The default
+// 5s is too tight; a timeout would otherwise read as a security result.
+describe.skipIf(!configured)('row-level security', { timeout: 30_000 }, () => {
   let clientA: ReturnType<typeof createClient>
   let clientB: ReturnType<typeof createClient>
   let userAId: string
