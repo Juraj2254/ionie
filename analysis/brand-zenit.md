@@ -132,8 +132,22 @@ The author writes the words. These constraints are inherited from CLAUDE.md, CON
 
 ---
 
+## Decision, August 2026
+
+**Palette B as the brand; Palette A's hues as functional accents.**
+
+Cobalt `#254be0` carries the identity everywhere — app chrome, landing page, poll materials — because one hue is recalled more reliably than four, and because it removes any possibility of the brand itself reading as a severity signal. Palette A's phase hues survive only as small accents inside the recommendation card, always beside the phase named in words.
+
+**One consequence fell out of the arithmetic.** `peak` and the brand primary computed to a contrast ratio of 1.00 — identical. Rather than nudging them apart, *peak simply is the brand colour*. Zenit means the zenith; the peak being the brand is correct rather than a collision. That leaves three distinct accents, not four.
+
+Shipped values: [`app/src/styles/tokens.css`](../app/src/styles/tokens.css). Plain custom properties, no build step, so the same file serves the React app and the plain-HTML landing page in September.
+
+**Contrast is a tested property, not a claim.** [`tokens.test.ts`](../app/src/styles/tokens.test.ts) parses the shipping CSS and asserts every ratio on every run — 28 assertions across both colour modes, including that the four phases stay within a 1.15 luminance spread. It caught a real defect on first run: `border-strong` at `#959595` gave 2.9953:1 against a 3.0 requirement, a shortfall no eye would detect.
+
+Dark mode is included and re-solved rather than lightened by eye. It is not a nicety: the app has a *night* phase and will be opened at 23:00, and a white page at that hour is hostile to the person just asked to report how sleepy they are.
+
 ## Open
 
-- Which palette. Decision pending review of the audit page.
 - `zenit.hr` — registered to someone else. Check whether parked and for sale, or pick a variant.
-- Logo and wordmark. Out of scope until the palette is settled.
+- Logo and wordmark.
+- The recognition poll — structure ready in [`brand/poll-design.md`](brand/poll-design.md), wording pending.

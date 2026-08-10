@@ -99,6 +99,21 @@
 <header>
   <h1>Zenit — palette robustness audit</h1>
   <p class="lede">Two candidate palettes, put under adverse conditions: contrast arithmetic, three kinds of colour blindness, total desaturation, and favicon scale.</p>
+  <div class="note" style="border-left-color:#254be0">
+    <strong>Decided, August 2026 — Palette B as the brand, Palette A's hues as accents.</strong>
+    Cobalt <span class="mono">#254be0</span> carries the identity everywhere: app chrome, landing page,
+    poll materials. Palette A's phase hues survive only as small functional accents inside the
+    recommendation card, always beside the phase named in words. This page is retained as the record
+    of how that decision was reached — the comparison below is history, not an open question.
+    <br><br>
+    One consequence fell out of it: <em>peak</em> and the brand primary were computed to be identical
+    (contrast ratio 1.00). Rather than nudge them apart, <strong>peak simply <em>is</em> the brand colour</strong>.
+    Zenit means the zenith, so the peak being the brand is correct rather than a collision. Three
+    distinct accents, not four.
+    <br><br>
+    Shipped values live in <span class="mono">app/src/styles/tokens.css</span>, and
+    <span class="mono">app/src/styles/tokens.test.ts</span> holds them to these ratios on every run.
+  </div>
   <div class="note">
     <strong>What this cannot tell you.</strong> This measures whether the brand <em>survives</em>. It cannot measure whether it is <em>recognised</em> — recognition is empirical and needs people. That is what the Instagram poll is for, and its results are the citable evidence for Ch 4.1. Treat everything below as a disqualifier, not a verdict: a palette that fails here is out, but passing does not make it memorable.
   </div>
