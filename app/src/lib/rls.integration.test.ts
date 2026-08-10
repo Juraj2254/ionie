@@ -32,8 +32,21 @@ const configured = Boolean(url && anonKey)
 
 // A run-scoped suffix keeps repeat runs from colliding on the email unique index.
 const stamp = `${Date.now()}-${Math.floor(Math.random() * 1e6)}`
-const userA = { email: `rls-a-${stamp}@example.com`, password: 'test-password-A1!' }
-const userB = { email: `rls-b-${stamp}@example.com`, password: 'test-password-B1!' }
+
+/*
+ * Supabase validates the domain has MX records, so invented domains and RFC 2606
+ * reserved ones (example.com) are both rejected. Plus-addressing on a real
+ * mailbox passes that check and keeps the throwaway accounts under an address
+ * that actually belongs to us.
+ *
+ * Nothing is ever delivered: with "Confirm email" off, signUp sends no mail.
+ */
+const TEST_MAILBOX = readEnv('VITE_RLS_TEST_MAILBOX') ?? 'juraj.vesligaj@gmail.com'
+const [mailboxUser, mailboxDomain] = TEST_MAILBOX.split('@')
+const addressFor = (tag: string) => `${mailboxUser}+zenit-rls-${tag}-${stamp}@${mailboxDomain}`
+
+const userA = { email: addressFor('a'), password: 'test-password-A1!' }
+const userB = { email: addressFor('b'), password: 'test-password-B1!' }
 
 const clientFor = () => createClient(url!, anonKey!)
 
@@ -47,14 +60,27 @@ describe.skipIf(!configured)('row-level security', () => {
     clientA = clientFor()
     clientB = clientFor()
 
+    // Both failure modes below trace back to one setting, so name it explicitly
+    // rather than surfacing Supabase's message on its own.
+    const explain = (msg: string) =>
+      /rate limit/i.test(msg)
+        ? `${msg} — Supabase is sending confirmation mail and the built-in SMTP caps at ~2/hour. ` +
+          'Turn off Authentication → Providers → Email → "Confirm email".'
+        : /invalid/i.test(msg)
+          ? `${msg} — the address must sit on a domain with real MX records. ` +
+            'Override with VITE_RLS_TEST_MAILBOX in .env.local.'
+          : msg
+
     const a = await clientA.auth.signUp(userA)
-    if (a.error) throw new Error(`signUp A failed: ${a.error.message}`)
+    if (a.error) throw new Error(`signUp A failed: ${explain(a.error.message)}`)
     const b = await clientB.auth.signUp(userB)
-    if (b.error) throw new Error(`signUp B failed: ${b.error.message}`)
+    if (b.error) throw new Error(`signUp B failed: ${explain(b.error.message)}`)
 
     if (!a.data.session || !b.data.session) {
       throw new Error(
-        'No session after signUp. Email confirmation is probably on — disable it for the test project, or confirm both accounts first.',
+        'No session after signUp, so "Confirm email" is still on. Turn it off under ' +
+          'Authentication → Providers → Email. Participants should not face a confirmation ' +
+          'step either — it is friction on the one behaviour the study measures.',
       )
     }
 
