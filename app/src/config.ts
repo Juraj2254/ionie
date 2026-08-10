@@ -1,13 +1,16 @@
 /**
  * Single source of truth for anything brand-shaped.
  *
- * The product name is still undecided — Napon / Ritam / Zenit are under test,
- * and all three .hr domains turned out to be taken. Nothing anywhere else in
- * the codebase may hardcode a name (CONTEXT.md §9).
+ * Nothing anywhere else in the codebase may hardcode the product name
+ * (CONTEXT.md §9).
  */
 export const config = {
-  /** Placeholder. Replace once the name poll resolves. */
-  productName: 'ENERGO',
+  /**
+   * Decided August 2026, from the Napon / Ritam / Zenit shortlist in
+   * research/audience-research.md §7. Domain is still open — zenit.hr resolved
+   * to an existing registration when checked.
+   */
+  productName: 'Zenit',
 
   /** Study design, from CLAUDE.md. Week 1 baseline, weeks 2-3 active use. */
   study: {

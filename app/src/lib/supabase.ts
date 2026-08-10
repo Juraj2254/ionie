@@ -21,4 +21,44 @@ if (!url || !anonKey) {
   )
 }
 
+/*
+ * Guard against shipping an admin key to the browser.
+ *
+ * Anything VITE_-prefixed is inlined into the built bundle and served to every
+ * visitor. A secret key (sb_secret_, or a legacy service_role JWT) bypasses
+ * row-level security completely, so publishing one would hand every visitor
+ * read and delete access to all participant data and make every policy in
+ * supabase/schema.sql irrelevant.
+ *
+ * This nearly happened once during setup. Failing loudly at startup is cheaper
+ * than discovering it after deployment.
+ */
+if (anonKey.startsWith('sb_secret_')) {
+  throw new Error(
+    'VITE_SUPABASE_ANON_KEY holds a SECRET key (sb_secret_…). That key bypasses row-level ' +
+      'security and must never reach the browser. Use the publishable key (sb_publishable_…) instead.',
+  )
+}
+
+if (anonKey.split('.').length === 3) {
+  try {
+    const payload = JSON.parse(atob(anonKey.split('.')[1])) as { role?: string }
+    if (payload.role === 'service_role') {
+      throw new Error(
+        'VITE_SUPABASE_ANON_KEY holds a service_role key. That key bypasses row-level security ' +
+          'and must never reach the browser. Use the anon key instead.',
+      )
+    }
+  } catch (err) {
+    if (err instanceof Error && err.message.includes('service_role')) throw err
+    // Undecodable payload is not itself a problem; the request will fail on its own.
+  }
+}
+
+if (/^[<"']|[>"']$/.test(anonKey)) {
+  throw new Error(
+    'VITE_SUPABASE_ANON_KEY is wrapped in brackets or quotes. Paste the raw value with no delimiters.',
+  )
+}
+
 export const supabase = createClient(url, anonKey)
