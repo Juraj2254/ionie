@@ -33,7 +33,7 @@ Kad agent napravi nešto što će neko poglavlje koristiti, dodaje to u ovu tabl
 | 4.1. Analiza ciljane skupine | [istrazivanje/anketa.md](../istrazivanje/anketa.md) · [research/market-overview.md](../../research/market-overview.md) (tržište, ne publika) · [analysis/focuzed-teardown.md](../../analysis/focuzed-teardown.md) · [research/audience-research.md](../../research/audience-research.md) | rezultati ankete (zatvorena 15. 11.); persone |
 | 4.2.–4.3. Kanali i taktike | [04-digitalni-plan.md](04-digitalni-plan.md) (lijevak privlačenja) · [PLAN.md](../PLAN.md) §5 · [istrazivanje/google-forms/POVEZNICE.md](../istrazivanje/google-forms/POVEZNICE.md) (poveznice po kanalu) | brojke konverzije po kanalu iz regrutacije |
 | 4.4. Sadržaj prema kanalima | [research/brand-story.md](../../research/brand-story.md) · [design/reels/](../../design/reels/) · [design/survey-visuals/](../../design/survey-visuals/README.md) | — |
-| 4.5.–4.7. Budžet, metrike, izvedbeni plan | [04-digitalni-plan.md](04-digitalni-plan.md) (tablice budžeta i metrika, vremenska crta) · [PLAN.md](../PLAN.md) §4 (poklon bonovi), §5 i §6 | zapisi korištenja iz studije (zadržavanje korisnika po danima) |
+| 4.5.–4.7. Budžet, metrike, izvedbeni plan | [04-digitalni-plan.md](04-digitalni-plan.md) (tablice budžeta i metrika, vremenska crta, e-bilten) · [research/newsletter-tooling.md](../../research/newsletter-tooling.md) (alati otvorenog koda za e-bilten, trošak, metrike) · [PLAN.md](../PLAN.md) §4 (poklon bonovi), §5 i §6 | zapisi korištenja iz studije (zadržavanje korisnika po danima) |
 | Zaključak | — | piše se na kraju |
 
 ## Datoteke građe

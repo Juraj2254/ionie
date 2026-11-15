@@ -35,6 +35,7 @@ Start here to find any document outside `thesis/`. Documents inside `thesis/` ar
 | [../research/market-overview.md](../research/market-overview.md) | Market and competitor research (not audience research) |
 | [../research/audience-research.md](../research/audience-research.md) | Audience research notes |
 | [../research/brand-story.md](../research/brand-story.md) | ionie "Energy Levels" brand story |
+| [../research/newsletter-tooling.md](../research/newsletter-tooling.md) | Open-source newsletter tooling for after the study: listmonk, SES, React Email, GIF animation rules, costs, metrics |
 | [../research/hosting-domains.md](../research/hosting-domains.md) | Settled hosting and domain setup |
 | [../design/brand/tokens.css](../design/brand/tokens.css) | Canonical brand tokens |
 

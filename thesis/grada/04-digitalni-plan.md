@@ -51,6 +51,25 @@ gantt
     Predaja lektoriranog rada        : milestone, 2027-01-29, 0d
 ```
 
+## 4.3.–4.6. E-bilten (newsletter) nakon studije — alati, pravila, trošak, metrike
+
+Pojam: u tekstu rada koristi se **e-bilten** (anglizam „newsletter” samo u zagradi pri prvoj pojavi). Detalji i poveznice: `research/newsletter-tooling.md`.
+
+- [pokazano] Obrazac predviđa zadržavanje korisnika kroz personalizirane obavijesti i tjedne preglede energetskih obrazaca; tjedni pregled poslan e-poštom je personalizirani e-bilten.
+  Izvor: `thesis/prijava-teme.md`; `PLAN.md` §3 (FZ8). Datum: 15. 11. 2026.
+- [zaključeno] E-bilten je taktika zadržavanja korisnika za razdoblje **nakon** studije. Tijekom 14-dnevne studije sudionici ne primaju marketinšku e-poštu jer bi se njezin učinak miješao s učinkom preporuke termina (isto načelo kao isključenje igrifikacije).
+  Izvor: `PLAN.md` O1; `research/newsletter-tooling.md`. Datum: 15. 11. 2026.
+- [pokazano] Privola za istraživanje nije privola za e-bilten: potrebna je zasebna prijava (dvostruka potvrda), poveznica za odjavu i zaglavlje za odjavu u svakoj poruci (GDPR).
+  Izvor: `research/newsletter-tooling.md`. Datum: 15. 11. 2026.
+- [pokazano] Predloženi alati otvorenog koda: listmonk (upravljanje popisima, kampanje, analitika; AGPL-3.0), React Email (izrada predložaka; MIT), Mailpit (testiranje; MIT), Forward Email (adresa `hello@ionie.io`; MPL-2.0). Slanje ide preko Amazon SES-a (0,10 USD na 1.000 poruka).
+  Izvor: `research/newsletter-tooling.md` (provjereno na GitHubu i stranicama projekata 15. 11. 2026.). Datum: 15. 11. 2026.
+- [pokazano] Animacije u e-pošti rade pouzdano samo kao GIF; Outlook za Windows prikazuje samo prvu sličicu, pa prva sličica mora sama nositi poruku. Animacije se rade u Remotionu (besplatan za pojedince, nije licenca otvorenog koda) i pretvaraju u GIF alatom gifski.
+  Izvor: `research/newsletter-tooling.md`. Datum: 15. 11. 2026.
+- [pretpostavka] Mjesečni trošak: mali virtualni poslužitelj oko 4–6 EUR i slanje oko 0,20 USD za 500 pretplatnika s jednom porukom tjedno. Provjerava se cjenikom pružatelja prije upisa u tablicu budžeta.
+  Izvor: `research/newsletter-tooling.md`; cjenik Amazon SES-a. Datum: 15. 11. 2026.
+- [pokazano] Glavna metrika e-biltena je stopa klikova; stopa otvaranja je napuhana zbog zaštite privatnosti u Apple Mailu pa se navodi samo s tom napomenom. Uz to: stopa odjava, odbijenih poruka i pritužbi te UTM oznake na svakoj poveznici.
+  Izvor: `research/newsletter-tooling.md`. Datum: 15. 11. 2026.
+
 ## 4.5. Budžet — tablica (mjesta za stvarne podatke)
 
 - [pretpostavka] Iznosi se ne izmišljaju; pune se iz stvarnih troškova studije.
@@ -60,6 +79,8 @@ gantt
 |---|---|---|---|
 | Poklon bonovi za sudionike | svi | [upisati] | iz studije |
 | Oglasi (ako se uvedu) | Instagram / LinkedIn | [upisati] | pilot je organski |
+| E-bilten nakon studije: poslužitelj za listmonk + Amazon SES | e-pošta | [upisati, procjena 4–6 mjesečno] | vidi odjeljak E-bilten |
+| Domena ionie.io (prva godina) | sve | [upisati, 14,99 USD] | obnova 46 USD godišnje |
 | Ostalo | — | [upisati] | — |
 
 ## 4.6. Metrike — tablica (mjesta za stvarne podatke)
@@ -72,3 +93,4 @@ gantt
 | Prijave po kanalu (UTM) | regrutacija | [upisati] |
 | Stopa aktivnih po danu | zapisi korištenja | [upisati] |
 | Delta WHO-5 i Karolinska | studija | [upisati] |
+| E-bilten: stopa klikova, odjava, pritužbi | listmonk / Amazon SES | [upisati nakon studije] |

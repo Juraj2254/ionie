@@ -11,3 +11,4 @@ Otvoreno: provjeriti pravila Sveučilišta Algebra Bernays o korištenju umjetne
 | 27. 10. 2026. | 2.1, 2.2 | sažeci izvora i prvi nacrt teksta (`poglavlja/02-teorijska-podloga.md`); nastao prije odluke da agenti ne pišu tekst rada |
 | 5. 11. 2026. | Plan digitalnog nastupa (4.4) | serija od 3 reela za ionie (Reel Director kit): scenarij, crtanje i provjera; činjenice iz `research/brand-story.md` |
 | 15. 11. 2026. | 2.3 | ploča za planiranje (`design/wireframe/`): ideja, uloga umjetne inteligencije, uvođenje korisnika, pristupačnost, vremenski budžet sudionika, kao građa u natuknicama |
+| 15. 11. 2026. | 4.3–4.6 | pregled alata otvorenog koda za e-bilten (licence, aktivnost, cijene) i građa: pravila, trošak, metrike (`grada/04-digitalni-plan.md`, `research/newsletter-tooling.md`) |
