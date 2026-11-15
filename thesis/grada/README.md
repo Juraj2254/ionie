@@ -1,6 +1,6 @@
 # Građa za rad, po poglavljima
 
-Rad piše Juraj. Agenti ovdje pripremaju građu: činjenice, brojke, odluke i izvore koje Juraj koristi dok piše. Gotovih rečenica ovdje nema. Pravila su u `AGENTS.md`, odjeljak *Juraj writes the thesis*.
+Ovdje agenti pripremaju građu: činjenice, brojke, odluke i izvore iz kojih nastaje tekst poglavlja. Pravila su u `AGENTS.md`, odjeljak *Writing the thesis with agents*.
 
 ## Kako izgleda datoteka građe
 
@@ -15,7 +15,7 @@ Jedna datoteka po poglavlju: `NN-slug.md`, na primjer `02-3-razvoj.md`. Svaka st
 - **zaključeno:** izvedeno iz pokazanoga, a natuknica kaže iz čega
 - **pretpostavka:** nema dokaza, a natuknica kaže kako se provjerava
 
-Terminologija je ona iz `AGENTS.md` (programsko rješenje, provjera energije, uvođenje korisnika, zadržavanje korisnika). Natuknice nisu odlomci: Juraj ih ne prepisuje, nego iz njih piše.
+Terminologija je ona iz `AGENTS.md` (programsko rješenje, provjera energije, uvođenje korisnika, zadržavanje korisnika). Natuknice nisu odlomci; tekst poglavlja nastaje u `../poglavlja/`.
 
 ## Mapa: poglavlje → građa
 

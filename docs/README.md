@@ -21,7 +21,7 @@ Start here to find any document outside `thesis/`. Documents inside `thesis/` ar
 |---|---|
 | [../thesis/prijava-teme.md](../thesis/prijava-teme.md) | Approved topic form, the source of truth |
 | [../thesis/PLAN.md](../thesis/PLAN.md) | Working plan: FZ1–FZ12, study design, decisions O1–O12, deviation log |
-| [../thesis/poglavlja/](../thesis/poglavlja/README.md) | Juraj's chapter text; agents never write it |
+| [../thesis/poglavlja/](../thesis/poglavlja/README.md) | Chapter text: Juraj's, and agent drafts on request |
 | [../thesis/grada/](../thesis/grada/README.md) | Agent-prepared material per chapter (bullets, sources, numbers) and the chapter → files map |
 | [../thesis/zapis-ui.md](../thesis/zapis-ui.md) | AI-use log for the authorship statement |
 | [../thesis/istrazivanje/](../thesis/istrazivanje/) | Research package: survey, protocol, questionnaires, data and analysis sheets |

@@ -13,17 +13,17 @@ This repository is the shared source of truth for Juraj and every agent (Claude 
 
 A fresh clone contains the project memory. Do not import private global agent memory or unrelated project history.
 
-## Juraj writes the thesis
+## Writing the thesis with agents
 
-The thesis is Juraj's own work. The Algebra rules require independent authorship and a signed authorship statement, and Juraj decided (15 Nov 2026) to write the text himself. Agents exist to make that writing faster and better, never to replace it.
+Juraj is the author: he decides what the thesis says and signs the authorship statement. Agents may write chapter text when he asks for it (decision 15 Nov 2026, replacing a short-lived no-prose rule).
 
-1. **Agents do not write thesis prose.** No paragraphs meant for a chapter, the introduction, the conclusion or the abstract, in any file, in any language. That includes "drafts", "examples" and "starting points".
-2. **`thesis/poglavlja/` holds Juraj's text only.** Agents read it. They change it only when Juraj asks, and then only the thing he asked for (a citation format, a term, a heading). Checks of his text are reported in the chat or in a separate file he asked for, never by rewriting his sentences.
-3. **Agents prepare material (građa) in `thesis/grada/`**, one file per chapter, as Croatian bullet points: fact or number, its source (repository file or literature), whether it is shown, inferred or assumed, and the date. No ready-made sentences. `thesis/grada/README.md` maps every chapter heading to the files that feed it; update the map whenever you create something a chapter will use.
+1. **Agents write drafts on request.** A draft goes to `thesis/poglavlja/NN-slug.md` and is marked "nacrt UI" with the date in the status table of `thesis/poglavlja/README.md`. Every claim in it carries a citation from `thesis/izvori.md` or a repository source; findings come from the source text, never from memory.
+2. **Juraj's edits win.** Once Juraj has edited a chapter, agents change it only where he asks. Checks of his text are reported, not silently rewritten.
+3. **Material (građa) in `thesis/grada/`**, one file per chapter, as Croatian bullet points: fact or number, source, whether it is shown, inferred or assumed, and the date. `thesis/grada/README.md` maps every chapter heading to the files that feed it; update the map whenever you create something a chapter will use.
 4. **Every agent output that feeds the thesis names its chapter** (for example "→ 2.3") in its session record and in the material map.
-5. **Log AI use.** Every session that produces material for the thesis adds one row to `thesis/zapis-ui.md`: date, chapter, what the AI did. Juraj needs this for the authorship statement and the defence.
+5. **Log AI use.** Every session that writes or prepares anything for the thesis adds one row to `thesis/zapis-ui.md`: date, chapter, what the AI did.
 6. **Protect the writing time.** The thesis is the main deliverable; the software exists to support it. Before starting work that feeds no chapter and no study requirement, say so and let Juraj decide. When a task would delay the timeline in `thesis/PLAN.md` §6, say that too.
-7. **What agents do for the text:** find and verify sources (`thesis/izvori.md`), summarise findings in plain language, collect numbers and decisions from the repo, propose a chapter outline as bullets, critique Juraj's theses and his written text, and check citations (Harvard UNSW), terminology, third person, word count and the 60/40 practical/theory split.
+7. **Checks agents run on any chapter text:** citations (Harvard UNSW), terminology rules below, third person, no anglicisms, word count (12,000–15,000, Uvod to Zaključak) and the 60/40 practical/theory split.
 
 ## Language rule
 
@@ -45,7 +45,7 @@ Rules that follow from it:
 
 | Path | Content | Language |
 |---|---|---|
-| `thesis/` | Everything for the committee and the mentor: topic form, working plan, Juraj's chapter text (`poglavlja/`), agent-prepared material per chapter (`grada/`), AI-use log (`zapis-ui.md`), research instruments and analysis templates (`istrazivanje/`), faculty template (`predlozak/`), mentor correspondence. Index: `thesis/README.md` | Croatian |
+| `thesis/` | Everything for the committee and the mentor: topic form, working plan, chapter text (`poglavlja/`), agent-prepared material per chapter (`grada/`), AI-use log (`zapis-ui.md`), research instruments and analysis templates (`istrazivanje/`), faculty template (`predlozak/`), mentor correspondence. Index: `thesis/README.md` | Croatian |
 | `research/` | Desk research: market and competitors, brand story, hosting notes. Not audience research unless it holds primary data | English |
 | `analysis/` | Working analysis: teardowns, personas, problem statements, feasibility verdicts | English |
 | `design/` | Brand tokens and board, app icons, reels and videos, survey visuals, wireframe board | English (wireframe board Croatian) |
@@ -61,7 +61,7 @@ Rules that follow from it:
 
 | You are making | Put it in |
 |---|---|
-| Thesis text | Juraj only: `thesis/poglavlja/NN-slug.md` (see *Juraj writes the thesis*) |
+| Thesis text (Juraj's, or an agent draft on request) | `thesis/poglavlja/NN-slug.md` (see *Writing the thesis with agents*) |
 | Material for a chapter: facts, numbers, decisions, sources, outline bullets | `thesis/grada/NN-slug.md`, plus a row in the map in `thesis/grada/README.md` |
 | AI-use log row | `thesis/zapis-ui.md` |
 | Your claim while you work | `agent-memory/active/THREAD-OR-AGENT-ID.md` (git-ignored) |
