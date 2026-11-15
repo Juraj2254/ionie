@@ -31,13 +31,13 @@ Kad agent napravi nešto što će neko poglavlje koristiti, dodaje to u ovu tabl
 | 3.1.–3.4. Cilj, metodologija, uzorak, instrumenti | [PLAN.md](../PLAN.md) §4 · [istrazivanje/protokol-istrazivanja.md](../istrazivanje/protokol-istrazivanja.md) · [istrazivanje/verzije-instrumenata.md](../istrazivanje/verzije-instrumenata.md) · [mentor-metodologija.md](../mentor-metodologija.md) | mentorovo odobrenje instrumenata (20. 11.) |
 | 3.5.–3.6. Rezultati i rasprava | [istrazivanje/Podaci i analiza.xlsx](../istrazivanje/Podaci%20i%20analiza.xlsx) (predložak s formulama za H1–H3) · ograničenja u [PLAN.md](../PLAN.md) §4 | podaci studije (23. 11. – 6. 12.) |
 | 4.1. Analiza ciljane skupine | [istrazivanje/anketa.md](../istrazivanje/anketa.md) · [research/market-overview.md](../../research/market-overview.md) (tržište, ne publika) · [analysis/focuzed-teardown.md](../../analysis/focuzed-teardown.md) · [research/audience-research.md](../../research/audience-research.md) | rezultati ankete (zatvorena 15. 11.); persone |
-| 4.2.–4.3. Kanali i taktike | [PLAN.md](../PLAN.md) §5 · [istrazivanje/google-forms/POVEZNICE.md](../istrazivanje/google-forms/POVEZNICE.md) (poveznice po kanalu) | brojke konverzije po kanalu iz regrutacije |
+| 4.2.–4.3. Kanali i taktike | [04-digitalni-plan.md](04-digitalni-plan.md) (lijevak privlačenja) · [PLAN.md](../PLAN.md) §5 · [istrazivanje/google-forms/POVEZNICE.md](../istrazivanje/google-forms/POVEZNICE.md) (poveznice po kanalu) | brojke konverzije po kanalu iz regrutacije |
 | 4.4. Sadržaj prema kanalima | [research/brand-story.md](../../research/brand-story.md) · [design/reels/](../../design/reels/) · [design/survey-visuals/](../../design/survey-visuals/README.md) | — |
-| 4.5.–4.7. Budžet, metrike, izvedbeni plan | [PLAN.md](../PLAN.md) §4 (poklon bonovi), §5 i §6 | zapisi korištenja iz studije (zadržavanje korisnika po danima) |
+| 4.5.–4.7. Budžet, metrike, izvedbeni plan | [04-digitalni-plan.md](04-digitalni-plan.md) (tablice budžeta i metrika, vremenska crta) · [PLAN.md](../PLAN.md) §4 (poklon bonovi), §5 i §6 | zapisi korištenja iz studije (zadržavanje korisnika po danima) |
 | Zaključak | — | piše se na kraju |
 
 ## Datoteke građe
 
 | Datoteka | Poglavlje | Stanje |
 |---|---|---|
-| — | — | još nijedna; prva nastaje kad Juraj krene pisati poglavlje i zatraži građu |
+| `04-digitalni-plan.md` | 4.2–4.3, 4.5–4.7 | nacrt UI, 15. 11. 2026.; dijagrami i tablice čekaju stvarne brojke iz studije |
