@@ -21,6 +21,7 @@ Provjeriti mijenjaju li se dobrobit i umor korisnika nakon dva tjedna korištenj
 - Cilj je 30 koji završe (oba WHO-5). Poziva se oko 50, jer se očekuje da 30–40 % odustane.
 - Poziv ide izravno na prijavu za testiranje kroz studentske grupe na WhatsAppu i Facebooku, LinkedIn i kolege sa studija, a i na kraju ankete. Prijave su otvorene do 22. 11.
 - Svi počinju istog dana. Tko se prijavi kasnije, ne ulazi u ovu skupinu.
+- Dani se broje od zajedničkog početka 23. 11., a ne od dana registracije. Tko aplikaciju prvi put otvori nakon 2. dana, ne ulazi u analize hipoteza, nego samo u opisni dio.
 
 # Tijek: 17 dana, od ponedjeljka 23. 11. do srijede 9. 12.
 - 1. dan: prijava, privola i potvrda punoljetnosti, dob, status, područje, WHO-5. WHO-5 pita za zadnja dva tjedna, dakle za vrijeme prije aplikacije.
@@ -39,6 +40,14 @@ Provjeriti mijenjaju li se dobrobit i umor korisnika nakon dva tjedna korištenj
 
 # Kako aplikacija bira termin
 Uspoređuje prosjek kognitivne energije iz jutarnjih i poslijepodnevnih provjera od prvog dana do jučer. Predlaže blok s višim prosjekom ako je razlika barem 0,5 boda. Ako je razlika manja ili podataka ima premalo, predlaže jutro i to bilježi. Uz dvije provjere dnevno aplikacija može birati samo između jutra i poslijepodneva, pa će tako pisati i u radu.
+
+# Instrumenti u aplikaciji
+- Uz nacrt šaljem službenu verziju svih pitanja (v1.0).
+- Tekst WHO-5 i Karolinske skale u aplikaciji se ne mijenja. Prikazuje se jedno pitanje po zaslonu.
+- Vlastita pitanja (procjena energije, najvažniji zadatak, pridržavanje, pitanja o korisnosti i demografija) mogu se nakon probnog testiranja 20.–22. 11. jezično pojednostaviti. Ljestvice se pri tome ne mijenjaju, a pitanja se ne dodaju niti uklanjaju.
+- Sve razlike bit će u tablici usklađenosti u prilogu rada. Konačnu verziju šaljem Vam na znanje 22. 11., prije početka. Nakon početka se pitanja više ne mijenjaju.
+- Aplikacija uz svaki odgovor sprema oznaku pitanja i verziju teksta, pa se svaki rezultat može povezati sa službenom verzijom.
+- Molim Vas potvrdu odgovara li Vam takav postupak.
 
 # Mjerenje i obrada
 - WHO-5: pet pitanja o zadnja dva tjedna, rezultat 0–100. Službenog hrvatskog prijevoda nema (provjereno na službenoj stranici WHO-5), pa koristim vlastiti prijevod uz neovisan povratni prijevod na engleski. Oba idu u prilog rada.
