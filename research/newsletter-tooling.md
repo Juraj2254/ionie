@@ -31,6 +31,30 @@ Estimated running cost: a small VPS for listmonk at about €4–6/month (assump
 | Visual-only editors: [EmailBuilder.js](https://github.com/usewaypoint/email-builder-js) (MIT, last push Feb 2026), [GrapesJS](https://github.com/GrapesJS/grapesjs) (BSD-3), [Mosaico](https://github.com/voidlabs/mosaico) (GPL-3.0) | — | Only needed if listmonk's own builder is not enough |
 | Code frameworks: [MJML](https://github.com/mjmlio/mjml), [Maizzle](https://github.com/maizzle/framework) | MIT | Equivalent to React Email; React Email wins because the app is React |
 
+## Simplest path: Brevo, with or without listmonk (added 15 Nov 2026)
+
+Juraj asked how listmonk works and how to connect it to Pardot or Brevo as simply as possible.
+
+**How listmonk works:** subscribers join a list (signup form or API, double opt-in) → you write a campaign in its editor or paste HTML → listmonk sends it through an SMTP server you configure → it records bounces, clicks and unsubscribes. listmonk itself does not deliver mail; it needs a sender such as SES or Brevo.
+
+| Option | What you run | Lists, editor, forms | Sending | Cost | Verdict |
+|---|---|---|---|---|---|
+| **A. Brevo only** | nothing | Brevo (drag-and-drop editor, signup form, segments, analytics) | Brevo | Free: 300 e-mails/day, up to 100,000 contacts, Brevo logo in every e-mail. Starter from about $9/month | **Simplest.** Not open source. EU company. No server |
+| **B. listmonk + Brevo SMTP** | listmonk on a small VPS | listmonk | Brevo SMTP relay (`smtp-relay.brevo.com`, port 587, SMTP key from Brevo) | VPS about €4–6/month + Brevo free tier | Open-source list ownership; Brevo only delivers. Brevo bounce webhooks are not built into listmonk (supported: SES, SendGrid, Postmark, Azure ACS, Forward Email, Lettermint), so bounces need a small script or a supported sender |
+| **C. listmonk + SES** | listmonk on a small VPS | listmonk | Amazon SES | VPS + $0.10 per 1,000 e-mails | Cheapest at volume, native bounce handling; AWS setup is the most work |
+| Pardot (Salesforce Account Engagement) | nothing | yes | yes | Enterprise pricing, on the order of $1,000+/month, annual contract | **Not for this project.** B2B marketing automation tied to Salesforce CRM |
+
+**Recommendation:** start with **A (Brevo only)** when the newsletter starts; it needs no server and its free tier covers a pilot list. Move to **B** only if owning the list in open-source software matters (for the thesis argument or for cost at scale). In the plan for chapter 4, budget A at €0 for the pilot and note the Brevo logo on free e-mails.
+
+**Connecting Brevo to ionie.io (option A or B):**
+1. Brevo → *Senders, domains & dedicated IPs* → *Domains* → add `ionie.io`. Brevo shows DNS records: a `brevo-code` TXT, DKIM records and a DMARC record.
+2. Add those records in Vercel → Domains → `ionie.io` (or `npx vercel dns add ionie.io NAME TYPE VALUE`). Brevo verifies them within minutes to hours.
+3. Add sender `hello@ionie.io` in Brevo. For replies, forward `hello@` with Forward Email (MX + TXT records, also in Vercel DNS).
+4. Signup on the landing page: embed Brevo's form, or post to Brevo's contacts API from a Vercel function so the API key stays server-side. Double opt-in on.
+5. Creative e-mails: build in React Email (HTML) and paste into Brevo's "code your own" editor, or use Brevo's drag-and-drop editor; upload GIFs rendered with Remotion → gifski.
+
+Sources for Brevo limits (they differ, re-check brevo.com/pricing before budgeting): [Superdupr, Oct 2026](https://superdupr.com/blog/brevo-pricing), [Dreamlit, Nov 2026](https://dreamlit.ai/blog/brevo-review), [EmailToolTester](https://www.emailtooltester.com/en/reviews/brevo/pricing/).
+
 ## Rules for creative, animated e-mails
 
 1. **Animation means GIF (or APNG).** CSS and JavaScript animation is unreliable in e-mail clients. Outlook for Windows shows only the first GIF frame.

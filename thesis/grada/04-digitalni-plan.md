@@ -65,6 +65,8 @@ Pojam: u tekstu rada koristi se **e-bilten** (anglizam „newsletter” samo u z
   Izvor: `research/newsletter-tooling.md` (provjereno na GitHubu i stranicama projekata 15. 11. 2026.). Datum: 15. 11. 2026.
 - [pokazano] Animacije u e-pošti rade pouzdano samo kao GIF; Outlook za Windows prikazuje samo prvu sličicu, pa prva sličica mora sama nositi poruku. Animacije se rade u Remotionu (besplatan za pojedince, nije licenca otvorenog koda) i pretvaraju u GIF alatom gifski.
   Izvor: `research/newsletter-tooling.md`. Datum: 15. 11. 2026.
+- [pokazano] Najjednostavnija izvedba e-biltena je Brevo bez vlastitog poslužitelja: besplatni paket dopušta 300 poruka dnevno i do 100.000 kontakata, uz Brevo logotip u svakoj poruci; plaćeni paket od oko 9 USD mjesečno. Brevo nije otvorenog koda. Pardot (Salesforce) je poslovna platforma reda veličine 1.000 USD mjesečno i nije primjeren pilot fazi.
+  Izvor: `research/newsletter-tooling.md` (odjeljak Brevo); Superdupr (listopad 2026), Dreamlit (studeni 2026). Datum: 15. 11. 2026.
 - [pretpostavka] Mjesečni trošak: mali virtualni poslužitelj oko 4–6 EUR i slanje oko 0,20 USD za 500 pretplatnika s jednom porukom tjedno. Provjerava se cjenikom pružatelja prije upisa u tablicu budžeta.
   Izvor: `research/newsletter-tooling.md`; cjenik Amazon SES-a. Datum: 15. 11. 2026.
 - [pokazano] Glavna metrika e-biltena je stopa klikova; stopa otvaranja je napuhana zbog zaštite privatnosti u Apple Mailu pa se navodi samo s tom napomenom. Uz to: stopa odjava, odbijenih poruka i pritužbi te UTM oznake na svakoj poveznici.

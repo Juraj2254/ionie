@@ -24,7 +24,12 @@ The hackathon deployed the Expo web export and the Hono API as one Vercel projec
 
 ## Consequences
 
-- Every push to `main` deploys both projects. Keep the GitHub repository private.
+- **Skipping unneeded deployments (15 Nov 2026).** Hobby allows 100 deployments a day and one build at a time; every push used to deploy both projects. Two layers now prevent that:
+  1. Vercel's affected-project skipping (on for both projects). `apps/landing` has a `package.json` and is in `pnpm-workspace.yaml`, so a change inside the workspace deploys only the projects it affects. **Skipped deployments do not count against the limit.**
+  2. `ignoreCommand` in each `vercel.json`: the build is cancelled when nothing in the project's paths changed since the last successful deployment (`VERCEL_GIT_PREVIOUS_SHA`). This catches changes outside the workspace (`thesis/`, `docs/`, `agent-memory/`), which Vercel treats as global. **Cancelled builds still count against the limit** but use no build time. If the previous SHA is missing, the build runs.
+  - App paths: `apps/mobile`, `apps/backend`, `packages/`, root `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`. Landing path: `apps/landing`. Add a path here and in `apps/mobile/vercel.json` when the app starts depending on a new folder.
+  - To force a build anyway: redeploy in the Vercel dashboard with "Use project's Ignore Build Step" unchecked.
+- Keep the GitHub repository private.
 - E-mail records (SPF, DKIM, DMARC, MX) for `ionie.io` go into Vercel DNS when e-mail is set up (`research/newsletter-tooling.md`).
 - Hackathon lesson: Vercel Hobby rate-limited deployments after many pushes, and commits by authors without Vercel project access were rejected. Batch pushes before deadlines.
 - Do not run manual deploys into the project; recover by promoting a previous deployment.
