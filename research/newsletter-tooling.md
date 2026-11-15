@@ -1,6 +1,6 @@
 # Newsletter tooling — open-source options for later
 
-**Status:** recommendation for the chapter 4 plan, nothing set up. Checked 15 Nov 2026 (GitHub activity and licences via the GitHub API, features from project sites). Re-check versions before building.
+**Status:** Juraj chose **Brevo** on 15 Nov 2026 ([ADR 0009](../docs/architecture/decisions/0009-brevo-email.md)); nothing set up yet. The open-source stack below stays as the fallback. Checked 15 Nov 2026 (GitHub activity and licences via the GitHub API, features from project sites). Re-check versions before building.
 
 **Scope:** creative, animated newsletters to landing-page subscribers after the study, plus the weekly energy summary (FZ8) as a retention e-mail. Not Gmail, open source where it matters.
 

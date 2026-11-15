@@ -53,6 +53,9 @@ gantt
 
 ## 4.3.–4.6. E-bilten (newsletter) nakon studije — alati, pravila, trošak, metrike
 
+- [pokazano] **Odluka 15. 11. 2026. (Juraj): e-bilten se šalje preko Breva** (besplatni paket za pilot fazu, pošiljatelj `hello@ionie.io`). Alati otvorenog koda (listmonk) ostaju rezervna mogućnost.
+  Izvor: `thesis/PLAN.md` O13; `docs/architecture/decisions/0009-brevo-email.md`. Datum: 15. 11. 2026.
+
 Pojam: u tekstu rada koristi se **e-bilten** (anglizam „newsletter” samo u zagradi pri prvoj pojavi). Detalji i poveznice: `research/newsletter-tooling.md`.
 
 - [pokazano] Obrazac predviđa zadržavanje korisnika kroz personalizirane obavijesti i tjedne preglede energetskih obrazaca; tjedni pregled poslan e-poštom je personalizirani e-bilten.
@@ -81,7 +84,7 @@ Pojam: u tekstu rada koristi se **e-bilten** (anglizam „newsletter” samo u z
 |---|---|---|---|
 | Poklon bonovi za sudionike | svi | [upisati] | iz studije |
 | Oglasi (ako se uvedu) | Instagram / LinkedIn | [upisati] | pilot je organski |
-| E-bilten nakon studije: poslužitelj za listmonk + Amazon SES | e-pošta | [upisati, procjena 4–6 mjesečno] | vidi odjeljak E-bilten |
+| E-bilten nakon studije: Brevo | e-pošta | [upisati; besplatni paket 0, Starter od oko 9 USD mjesečno] | odluka O13 |
 | Domena ionie.io (prva godina) | sve | [upisati, 14,99 USD] | obnova 46 USD godišnje |
 | Ostalo | — | [upisati] | — |
 
@@ -95,4 +98,4 @@ Pojam: u tekstu rada koristi se **e-bilten** (anglizam „newsletter” samo u z
 | Prijave po kanalu (UTM) | regrutacija | [upisati] |
 | Stopa aktivnih po danu | zapisi korištenja | [upisati] |
 | Delta WHO-5 i Karolinska | studija | [upisati] |
-| E-bilten: stopa klikova, odjava, pritužbi | listmonk / Amazon SES | [upisati nakon studije] |
+| E-bilten: stopa klikova, odjava, pritužbi | Brevo | [upisati nakon studije] |

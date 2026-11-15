@@ -13,3 +13,4 @@ Otvoreno: provjeriti pravila Sveučilišta Algebra Bernays o korištenju umjetne
 | 15. 11. 2026. | 2.3 | ploča za planiranje (`design/wireframe/`): ideja, uloga umjetne inteligencije, uvođenje korisnika, pristupačnost, vremenski budžet sudionika, kao građa u natuknicama |
 | 15. 11. 2026. | 4.3–4.6 | pregled alata otvorenog koda za e-bilten (licence, aktivnost, cijene) i građa: pravila, trošak, metrike (`grada/04-digitalni-plan.md`, `research/newsletter-tooling.md`) |
 | 15. 11. 2026. | 4.3–4.6 | usporedba Breva, listmonka i Pardota za e-bilten, uz troškove (`research/newsletter-tooling.md`, `grada/04-digitalni-plan.md`) |
+| 15. 11. 2026. | 4.3–4.6 | zapis odluke o Brevu za e-bilten (odluka O13 u planu, građa za budžet i metrike) |

@@ -31,6 +31,7 @@ One file per decision. Each record states the context, the decision, the consequ
 | [0003](0003-backend-and-data.md) | Hono backend on Vercel with Supabase behind it | Accepted |
 | [0004](0004-authentication.md) | Supabase Auth e-mail one-time code, through the backend | Proposed |
 | [0005](0005-notifications.md) | Check-in reminders at 10:00 and 16:00: Web Push plus a scheduler | Proposed |
-| [0006](0006-deployment.md) | Git-driven Vercel deployment, esbuild server bundle, Frankfurt | Accepted, Vercel project not created |
+| [0006](0006-deployment.md) | Git-driven Vercel deployment, esbuild server bundle, Frankfurt | Accepted, live since 2026-11-15 |
 | [0007](0007-brand-and-motion.md) | Brand tokens package, Baloo 2 and Nunito, Reanimated | Accepted |
 | [0008](0008-no-ai-model.md) | No language model: rule-based recommendation | Accepted |
+| [0009](0009-brevo-email.md) | Brevo for newsletters; proposed as SMTP for sign-in codes and reminders | Accepted (newsletter) |

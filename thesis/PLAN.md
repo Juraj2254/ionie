@@ -252,6 +252,7 @@ Ciklus A nije realan. Studija završava početkom prosinca, a za lektorirani cij
 | O10 | Jezik | **Odlučeno:** rad, istraživanje, anketa, privola, upitnici i poruke sudionicima na hrvatskom; programsko rješenje, landing stranica i vizuali na engleskom. Istraživačke čestice unutar programskog rješenja (Karolinska skala, pitanje o pridržavanju) ostaju na hrvatskom |
 | O11 | Etičko odobrenje | pitati mentora traži li Sveučilište odobrenje etičkog povjerenstva |
 | O12 | Prijevod WHO-5 i Karolinske skale | službena hrvatska inačica nije pronađena (26. 10.); radni prijevod u `thesis/istrazivanje/Istraživački paket.docx`, uz povratni prijevod |
+| O13 | E-bilten (zadržavanje korisnika nakon studije) | **Odlučeno 15. 11. 2026. (Juraj):** Brevo, besplatni paket za pilot fazu, pošiljatelj s domene ionie.io. Tijekom studije sudionici ne primaju marketinšku e-poštu; privola za studiju nije privola za e-bilten. Detalji: `docs/architecture/decisions/0009-brevo-email.md`, `research/newsletter-tooling.md`. Otvoreno: Brevo i kao poslužitelj e-pošte za kodove za prijavu i podsjetnike |
 
 ---
 
