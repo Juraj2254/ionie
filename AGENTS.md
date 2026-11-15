@@ -9,8 +9,21 @@ This repository is the shared source of truth for Juraj and every agent (Claude 
 3. Read `agent-memory/MEMORY.md` and every record under `agent-memory/sessions/`.
 4. Read `thesis/prijava-teme.md` and `thesis/PLAN.md` before any thesis, research or product decision. The topic form wins every conflict.
 5. Read the relevant project files and recent Git commits before starting new work.
+6. Check who else is working: read every file in `agent-memory/active/`, then write your own claim there (see *Several agents at once*).
 
 A fresh clone contains the project memory. Do not import private global agent memory or unrelated project history.
+
+## Juraj writes the thesis
+
+The thesis is Juraj's own work. The Algebra rules require independent authorship and a signed authorship statement, and Juraj decided (15 Nov 2026) to write the text himself. Agents exist to make that writing faster and better, never to replace it.
+
+1. **Agents do not write thesis prose.** No paragraphs meant for a chapter, the introduction, the conclusion or the abstract, in any file, in any language. That includes "drafts", "examples" and "starting points".
+2. **`thesis/poglavlja/` holds Juraj's text only.** Agents read it. They change it only when Juraj asks, and then only the thing he asked for (a citation format, a term, a heading). Checks of his text are reported in the chat or in a separate file he asked for, never by rewriting his sentences.
+3. **Agents prepare material (građa) in `thesis/grada/`**, one file per chapter, as Croatian bullet points: fact or number, its source (repository file or literature), whether it is shown, inferred or assumed, and the date. No ready-made sentences. `thesis/grada/README.md` maps every chapter heading to the files that feed it; update the map whenever you create something a chapter will use.
+4. **Every agent output that feeds the thesis names its chapter** (for example "→ 2.3") in its session record and in the material map.
+5. **Log AI use.** Every session that produces material for the thesis adds one row to `thesis/zapis-ui.md`: date, chapter, what the AI did. Juraj needs this for the authorship statement and the defence.
+6. **Protect the writing time.** The thesis is the main deliverable; the software exists to support it. Before starting work that feeds no chapter and no study requirement, say so and let Juraj decide. When a task would delay the timeline in `thesis/PLAN.md` §6, say that too.
+7. **What agents do for the text:** find and verify sources (`thesis/izvori.md`), summarise findings in plain language, collect numbers and decisions from the repo, propose a chapter outline as bullets, critique Juraj's theses and his written text, and check citations (Harvard UNSW), terminology, third person, word count and the 60/40 practical/theory split.
 
 ## Language rule
 
@@ -23,7 +36,7 @@ One question decides the language of any file or text: **who will read it?**
 
 Rules that follow from it:
 
-1. Croatian documents live in `thesis/`. Outside `thesis/`, write English. The one exception is the `design/wireframe/` planning board, written in Croatian for transfer into chapter 2.3; its README is English.
+1. Croatian documents live in `thesis/`. Outside `thesis/`, write English. The one exception is the `design/wireframe/` planning board, whose cards are Croatian material for chapter 2.3 (not thesis prose); its README is English.
 2. File and folder names are English, lowercase kebab-case. Only files inside `thesis/` may have Croatian names. Do not rename existing files without updating every reference.
 3. Croatian thesis text follows the *Terminology rules* further down (programsko rješenje, provjera energije, no anglicisms, third person).
 4. When the reader is unclear, write English and ask Juraj.
@@ -32,7 +45,7 @@ Rules that follow from it:
 
 | Path | Content | Language |
 |---|---|---|
-| `thesis/` | Everything for the committee and the mentor: topic form, working plan, chapter drafts (`poglavlja/`), research instruments and analysis templates (`istrazivanje/`), faculty template (`predlozak/`), mentor correspondence. Index: `thesis/README.md` | Croatian |
+| `thesis/` | Everything for the committee and the mentor: topic form, working plan, Juraj's chapter text (`poglavlja/`), agent-prepared material per chapter (`grada/`), AI-use log (`zapis-ui.md`), research instruments and analysis templates (`istrazivanje/`), faculty template (`predlozak/`), mentor correspondence. Index: `thesis/README.md` | Croatian |
 | `research/` | Desk research: market and competitors, brand story, hosting notes. Not audience research unless it holds primary data | English |
 | `analysis/` | Working analysis: teardowns, personas, problem statements, feasibility verdicts | English |
 | `design/` | Brand tokens and board, app icons, reels and videos, survey visuals, wireframe board | English (wireframe board Croatian) |
@@ -48,7 +61,10 @@ Rules that follow from it:
 
 | You are making | Put it in |
 |---|---|
-| Thesis chapter draft | `thesis/poglavlja/NN-slug.md` |
+| Thesis text | Juraj only: `thesis/poglavlja/NN-slug.md` (see *Juraj writes the thesis*) |
+| Material for a chapter: facts, numbers, decisions, sources, outline bullets | `thesis/grada/NN-slug.md`, plus a row in the map in `thesis/grada/README.md` |
+| AI-use log row | `thesis/zapis-ui.md` |
+| Your claim while you work | `agent-memory/active/THREAD-OR-AGENT-ID.md` (git-ignored) |
 | Survey, consent, questionnaire, study protocol, analysis template | `thesis/istrazivanje/` |
 | Raw participant data (form exports, app exports with answers) | `thesis/istrazivanje/sirovi-podaci/`. Git ignores it; never commit it, never copy it elsewhere |
 | Mentor correspondence | `thesis/mentor-*.md` |
@@ -86,6 +102,18 @@ For each atomic change (definition in `skills/repo-sync/SKILL.md`):
 10. Report the resulting commit and validation result.
 
 Juraj pre-authorises routine commits and pushes to `main` for every completed atomic change (15 Nov 2026). Do not wait for permission; do not leave finished work uncommitted. Do not use force pushes, destructive resets, automatic stashes or broad cleanup commands. Do not commit credentials, private global memory, local machine paths or unrelated files. Keep the repository private: it holds personal data (JMBAG, survey and study responses). Raw participant data never enters Git (see *Where new work goes*).
+
+## Several agents at once
+
+Juraj runs several threads (bb, Claude Code, Codex, Pi) on this project, and most of them share **one working directory**. Git keeps clones in sync; these rules keep agents in the same folder from overwriting or committing each other's work.
+
+1. **Claim before you edit.** Create `agent-memory/active/ID.md`, where ID is `$BB_THREAD_ID` in bb, otherwise `AGENT-TIMESTAMP`. Write four lines: agent, task, the paths you will change, start time (UTC). The folder is git-ignored, so claims are visible at once to every agent in this directory and never committed.
+2. **Respect other claims.** Read every claim before editing. If a path you need is claimed, do not edit it: work on something else or ask Juraj. In bb, `bb thread list --project <project-id>` shows which threads are active; a claim from a thread that is no longer active is stale, so tell Juraj rather than deleting it.
+3. **Leave others' uncommitted changes alone.** `git status` shows the whole folder, not only your work. Never commit, revert, stash or reformat a change you did not make. If it blocks you, ask Juraj.
+4. **Stage only your own lines.** Stage whole files with `git add -- PATHS` only when nobody else changed them. When a file also holds another agent's uncommitted edit (often `agent-memory/MEMORY.md`, `thesis/README.md`, `docs/README.md`), stage just your hunk: write `HEAD`'s version plus your edit to a temporary file, then `git update-index --cacheinfo 100644,$(git hash-object -w TMP),PATH`. Check with `git diff --cached`.
+5. **Do not merge into a folder others are editing.** If `origin` moved ahead and another agent has uncommitted work, commit your own change first, then merge; if the merge would touch their files, ask Juraj. Use a separate git worktree for long code tasks so they do not block the shared folder.
+6. **Release the claim** by deleting your file in `agent-memory/active/` after your commit is pushed, or when you stop without finishing (then say in the chat what is left).
+7. **Hand over through the repo, not the chat.** Another thread only knows what is in Git: the session record, `MEMORY.md`, the developer guide and, for the thesis, `thesis/grada/`. Write what the next agent needs there.
 
 ## Keep the developer guide current
 

@@ -21,7 +21,9 @@ Start here to find any document outside `thesis/`. Documents inside `thesis/` ar
 |---|---|
 | [../thesis/prijava-teme.md](../thesis/prijava-teme.md) | Approved topic form, the source of truth |
 | [../thesis/PLAN.md](../thesis/PLAN.md) | Working plan: FZ1–FZ12, study design, decisions O1–O12, deviation log |
-| [../thesis/poglavlja/](../thesis/poglavlja/README.md) | Chapter drafts |
+| [../thesis/poglavlja/](../thesis/poglavlja/README.md) | Juraj's chapter text; agents never write it |
+| [../thesis/grada/](../thesis/grada/README.md) | Agent-prepared material per chapter (bullets, sources, numbers) and the chapter → files map |
+| [../thesis/zapis-ui.md](../thesis/zapis-ui.md) | AI-use log for the authorship statement |
 | [../thesis/istrazivanje/](../thesis/istrazivanje/) | Research package: survey, protocol, questionnaires, data and analysis sheets |
 | [../thesis/mentor-metodologija.md](../thesis/mentor-metodologija.md) | Methodology notes for the mentor |
 | [../thesis/literatura-provjera.md](../thesis/literatura-provjera.md) | Which topic-form sources still hold, gaps per chapter, verified candidate sources |
@@ -55,3 +57,4 @@ Start here to find any document outside `thesis/`. Documents inside `thesis/` ar
 |---|---|
 | [../agent-memory/MEMORY.md](../agent-memory/MEMORY.md) | Durable project facts for every agent |
 | `../agent-memory/sessions/` | One record per atomic change |
+| [../agent-memory/active/README.md](../agent-memory/active/README.md) | Live claims of agents working in the shared folder right now (git-ignored) |

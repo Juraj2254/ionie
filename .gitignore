@@ -56,3 +56,7 @@ __pycache__/
 # Regenerable media and build output (design/reels/*/scenes.py and the wireframe build recreate them)
 design/reels/*/audio/*.wav
 design/wireframe/dist-single/
+
+# Live agent claims in the shared working directory (AGENTS.md, "Several agents at once")
+agent-memory/active/*
+!agent-memory/active/README.md

@@ -21,6 +21,9 @@ Durable context for Juraj and his agents. Session records under `sessions/` hold
 
 - 15 Nov 2026: literature check (`thesis/literatura-provjera.md`): all 9 topic-form sources still hold, but cover only ch. 2.1–2.2 and 3.4/3.6. Chapter 4 (main focus) had no source; 16 Crossref-verified candidates proposed, not yet accepted by Juraj or the mentor. Every new source must pass a Crossref/catalogue check before it enters the thesis.
 
+- Thesis authorship (Juraj, 15 Nov 2026): Juraj writes the whole thesis text himself. Agents never write thesis prose; they prepare Croatian bullet material in `thesis/grada/` (map chapter → files in its README), check his text without rewriting it, and log AI use in `thesis/zapis-ui.md`. `thesis/poglavlja/` holds only his text; `02-teorijska-podloga.md` is an AI draft from 27 Oct awaiting his decision (use as material or archive). Rules: `AGENTS.md`, *Juraj writes the thesis*.
+- Agent coordination (15 Nov 2026): most threads share one working directory. Each agent claims its paths in the git-ignored `agent-memory/active/ID.md` before editing, never touches others' uncommitted changes, and stages only its own hunks in shared files (`git update-index --cacheinfo`). Rules: `AGENTS.md`, *Several agents at once*.
+
 ## Open questions
 
 - Personas (4), accessibility as the leading design constraint, and a possible AI / TypeSafe Jev role are being defined with Juraj (session 15 Nov). `thesis/PLAN.md` §3 currently says the recommendation logic uses no AI.
