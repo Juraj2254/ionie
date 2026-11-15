@@ -4,6 +4,7 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm --filter @ionie/backend build:vercel && EXPO_NO_DOTENV=1 pnpm exec expo export --platform web",
   "outputDirectory": "dist",
+  "ignoreCommand": "[ -n \"$VERCEL_GIT_PREVIOUS_SHA\" ] && git cat-file -e \"$VERCEL_GIT_PREVIOUS_SHA\" && git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- . ../backend ../../packages ../../package.json ../../pnpm-lock.yaml ../../pnpm-workspace.yaml",
   "rewrites": [
     {
       "source": "/api/:path*",

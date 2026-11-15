@@ -1,0 +1,6 @@
+{
+  "name": "@ionie/landing",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Static landing page for ionie.io; Vercel serves public/ without a build"
+}
