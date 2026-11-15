@@ -24,3 +24,4 @@ Durable context for Juraj and his agents. Session records under `sessions/` hold
 ## Open questions
 
 - Personas (4), accessibility as the leading design constraint, and a possible AI / TypeSafe Jev role are being defined with Juraj (session 15 Nov). `thesis/PLAN.md` §3 currently says the recommendation logic uses no AI.
+- Instrument versioning (proposed 15 Nov, `thesis/istrazivanje/verzije-instrumenata.md`): mentor approves v1.0 plus change rules on 20 Nov; WHO-5 and KSS text locked, author items editable until freeze 22 Nov 20:00; app stores item ID, official code and text version. Open for Juraj: KSS every check-in vs measurement days only, WHO-5 gender forms, KSS person, 4-option adherence, participant-facing language.
