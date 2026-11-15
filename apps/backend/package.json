@@ -1,0 +1,29 @@
+{
+  "name": "@ionie/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./vercel": "./src/vercel.ts"
+  },
+  "scripts": {
+    "dev": "node --env-file=../../.env --import tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build:vercel": "node build-vercel.mjs"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.8",
+    "@ionie/contracts": "workspace:*",
+    "@supabase/supabase-js": "^2.112.2",
+    "hono": "^4.13.18",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vitest": "^3.0.0"
+  }
+}

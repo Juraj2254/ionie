@@ -1,0 +1,176 @@
+# ionie developer guide
+
+How the thesis app is built and which rules keep it valid as a research instrument. The process is the one used for the Healthcare Hackathon app (Dozy): one living guide, decision records, project memory in the repository and one commit per atomic change.
+
+**Status:** living document. Every change to the code or the app updates the affected sections in the same commit. See [Keep this guide current](#keep-this-guide-current).
+
+| | |
+|---|---|
+| Product | ionie: several short energy check-ins a day → individual energy pattern → recommended time slot for the day's most important task |
+| Role | Research instrument for the thesis (14-day longitudinal study), not a commercial product |
+| Platform | Expo SDK 58 app; participants use the web export, developers use Expo Go |
+| AI models | None ([ADR 0008](architecture/decisions/0008-no-ai-model.md)) |
+| Source of truth | `thesis/prijava-teme.md`, then `thesis/PLAN.md` (FZ1–FZ12, §4 study design) |
+| Last reviewed | 2026-11-15 |
+
+## 1. Rules that constrain the code
+
+These come from the approved topic form, thesis/PLAN.md and the research design. Code must not break them.
+
+1. **Measurements are never edited.** Check-ins, WHO-5, Karolinska and adherence answers are insert-only. There is no UPDATE or DELETE policy on measurement tables, and the app offers no edit. An edited answer would silently corrupt the research record.
+2. **Out-of-range input is rejected, never clamped.** Zod schemas in `packages/contracts` and the engine both throw or return 400.
+3. **Days 1–3 show no recommendations** (FZ12). `showsRecommendations(day)` in `packages/decisions` is the only switch. Day 1 is the enrolment date, never the first check-in.
+4. **Karolinska only on days 1–3 and 12–14**, at the same time slots (`asksKss(day)`).
+5. **Only the two WHO-5s are mandatory.** Daily use is optional and measured (H3), so the app must never block or nag beyond the two reminders.
+6. **Every recommendation stores its rule id** (`rule_id`) so chapter 3 can report frequencies.
+7. **Rules, not models.** Recommendation logic is pure, deterministic and printable in chapter 2.4.
+8. **No health claims.** Nothing may suggest detection, diagnosis, screening or treatment. No severity or risk language (`research/audience-research.md`).
+9. **No gamification during the study** (rewards, streaks). It would mix with the effect of the recommendation (PLAN O1).
+10. **Language split.** Product UI is English. Research items inside the app (Karolinska item, adherence question, WHO-5 if in-app) stay Croatian for instrument validity.
+
+## 2. Architecture
+
+Three layers. Details and diagram: [tech-stack.md](architecture/tech-stack.md).
+
+| Layer | Folder | Holds |
+|---|---|---|
+| App | `apps/mobile` | Screens (Expo Router), local UI state. No keys. |
+| API | `apps/backend` | Hono routes, validation, CORS, body limit. Supabase URL and publishable key. |
+| Data | `supabase/` | Schema, RLS policies, migrations. Supabase Auth. |
+
+Shared code: `packages/contracts` (Zod payloads), `packages/decisions` (recommendation and study schedule), `packages/ui-tokens` (brand).
+
+### API
+
+| Route | Auth | Body | Response | Status |
+|---|---|---|---|---|
+| `GET /api/health` | none | — | `{ ready }`; `ready` is false when Supabase is not configured | implemented |
+| `POST /api/me/check-ins` | Bearer | `CheckInRequest` | `201 { ok, id }`; `400 invalid`, `401 unauthorized`, `503 unavailable` | implemented, needs migration |
+| `POST /api/auth/code`, `/verify`, `/refresh` | none | e-mail, code | session | proposed (ADR 0004) |
+| `POST /api/cron/reminders` | cron secret | — | — | proposed (ADR 0005) |
+
+Every `/api/me/*` request verifies the token with Supabase Auth and runs the query as that participant, so RLS applies ([ADR 0003](architecture/decisions/0003-backend-and-data.md)). Errors use `{ ok: false, reason }` with reasons from `API_ERRORS`.
+
+### Keys and environment
+
+| Variable | Where | Note |
+|---|---|---|
+| `SUPABASE_URL` | backend | root `.env` locally, Vercel project variable in production |
+| `SUPABASE_ANON_KEY` | backend | publishable key only; a `sb_secret_` key throws at startup |
+| `ALLOWED_ORIGINS` | backend | comma-separated; default `http://localhost:8081` |
+| `RLS_TEST_MAILBOX` | RLS test | optional; real mailbox for plus-addressed test accounts |
+
+`.env` is ignored by Git. `.env.example` lists the names. The service role key is used only for analysis on a trusted machine and never appears in this repository.
+
+## 3. Screens and flow
+
+### Current app
+
+| Route | Screen | What it does |
+|---|---|---|
+| `/` (`src/app/index.tsx`) | Energy check-in | Two 1–7 scales (mental, physical) with "Drained" and "Fully rested" end labels, glow colours from `ui-tokens`, Save validates with `CheckInRequest`. Not yet sent to the backend, because sign-in (FZ1) does not exist. |
+
+Components: `EnergyScale` (radio group, 44 pt targets, haptic tick on native, 6 and 7 differ by halo scale, not colour), `Button` (sodium face, darker lip, carbon text).
+
+### Functional requirements status
+
+| FZ | Requirement (PLAN §3) | Status |
+|---|---|---|
+| FZ1 | Registration, sign-in, consent | Proposed, ADR 0004 |
+| FZ2 | Check-in: cognitive and physical 1–7, Karolinska as research item, ≤ 15 s | Screen and API done; KSS item, sending and migration pending |
+| FZ3 | Reminders 10:00 and 16:00, extra check-in any time | Proposed, ADR 0005 |
+| FZ4 | Most important task, one line | Contract `DailyTaskRequest` only |
+| FZ5 | Recommended slot with "Based on …" | Slot logic not built (see §4) |
+| FZ6 | Individual energy profile per day part | Not started |
+| FZ7 | One-tap adherence question | Contract `AdherenceRequest` only |
+| FZ8 | Weekly summary on days 7 and 14 | Not started |
+| FZ9 | Personalised notifications | Proposed, ADR 0005 |
+| FZ10 | WHO-5 at T0 and T1 | Contract `Who5Request` and `who5Percent` |
+| FZ11 | Usage log with timestamps | Contract `UsageEvent` only |
+| FZ12 | Study phase per participant | Done: `studyDay`, `studyPhase`, `showsRecommendations`, `asksKss` |
+
+## 4. Recommendation logic
+
+`packages/decisions` holds two things:
+
+- `study.ts` (FZ12): study day from the enrolment date, phase (`baseline` days 1–3, `active` 4–14, `finished`), KSS days. Tested in `study.test.ts`.
+- `engine.ts`: the earlier rule table R1–R7 (task type for the current moment from KSS, sleep quality and Pink's phases), moved unchanged from the old `app/`. **PLAN §3 replaces it** with time-slot logic; only `phaseFor()` stays, as the cold-start curve.
+
+Slot logic to build (PLAN §3, "Logika preporuke termina"):
+
+1. Blocks: morning 8–12, midday 12–15, afternoon 15–19, evening 19–22.
+2. Average cognitive energy per block over the last 14 days.
+3. Recommend the highest block, only if it has at least three records.
+4. Not enough records: default curve after Pink (2018), `phaseFor()`.
+5. Current cognitive energy ≤ 2 in the recommended block: move to the next best block and say so.
+6. Store the applied rule id with every recommendation.
+
+When the slot logic lands, delete R1–R7 and its tests in the same commit and update this section.
+
+## 5. Data and privacy
+
+- Schema: `supabase/schema.sql` (profiles, check_ins, recommendations, adherence, who5_responses, consents; RLS "own rows" select/insert only). `supabase/waitlist.sql` is the landing waitlist.
+- Migrations: `supabase/migrations/`. `20261115000000_check_ins_energy.sql` adds `cognitive_energy`, `physical_energy`, `source` and makes `kss` and `sleep_quality` nullable. **Not applied yet**; until it is, `POST /api/me/check-ins` fails with 500 against the live database.
+- Still to add (PLAN §3): `daily_tasks`, `usage_events`, slot fields on `recommendations`.
+- RLS is tested end to end in `apps/backend/src/rls.integration.test.ts` with two real accounts and the publishable key. It skips without credentials. Run it after every schema change:
+  `cd apps/backend && node --env-file=../../.env node_modules/vitest/vitest.mjs run src/rls.integration.test.ts`
+- Participant data leaves the phone only to the backend and Supabase. No analytics SDK, no model provider.
+
+## 6. Accessibility
+
+- Touch targets at least 44 pt (`touch.min` 48 for buttons).
+- Scales are radio groups with labels such as "Mental energy 5 of 7" and a selected state.
+- Colour is never the only cue: numbers are printed on every scale point; 6 and 7 differ by size.
+- Text colours follow the contrast notes in `design/brand/tokens.css` (carbon on sodium 8.1:1; no sodium text on light backgrounds).
+- Screens scroll and cap their width at 480 px on web.
+
+## 7. Run and check
+
+From the repository root (Node 22, Corepack):
+
+```sh
+corepack pnpm install --frozen-lockfile
+corepack pnpm mobile                                   # Expo Go, scan the QR
+corepack pnpm --filter @ionie/mobile exec expo start --tunnel   # phone on another network
+corepack pnpm --filter @ionie/mobile web               # browser
+corepack pnpm backend                                  # API on :8787, reads the root .env
+```
+
+### Checklist for every change
+
+```sh
+corepack pnpm check                                         # typecheck, lint, tests in every workspace
+corepack pnpm --filter @ionie/mobile exec expo install --check
+corepack pnpm --filter @ionie/backend build:vercel          # server bundle
+cd apps/mobile && EXPO_NO_DOTENV=1 corepack pnpm exec expo export --platform web
+```
+
+For screen changes also open the web export (or Expo Go) and check the screen on a 390 × 844 viewport. For schema changes run the RLS test.
+
+## Keep this guide current
+
+This guide describes the code as it is, not as it was planned.
+
+**Update it in the same commit as the code change** when a change:
+
+- adds, removes or renames a screen, a route, a flow or a feature;
+- changes a contract, a schema, a migration or an RLS policy;
+- changes recommendation rules, study-schedule rules or thresholds;
+- changes what data leaves the phone or where it goes;
+- changes an accessibility behaviour;
+- adds a dependency, a service or an environment variable (also needs an ADR and a tech-stack update).
+
+How to update:
+
+1. Edit the affected section. Replace outdated text; do not append contradictions.
+2. Add a dated row to the change log below: what changed and why.
+3. Update "Last reviewed" at the top.
+4. If a change makes a section obsolete, delete it.
+
+A commit that changes app behaviour without updating this guide is incomplete.
+
+## Change log
+
+| Date | Change | Reason |
+|---|---|---|
+| 2026-11-15 | Took over the hackathon process and stack: pnpm/Turborepo workspace, Expo SDK 58 app with the check-in screen, Hono backend with Supabase store and `POST /api/me/check-ins`, `contracts`/`decisions`/`ui-tokens` packages, Vercel config, ADRs 0001–0008, this guide, project memory and repo-sync skill. Removed the Vite `app/`; moved its engine and RLS test. App icon and favicon set to V4 "Skok energije" | Juraj asked for the hackathon process, its exact tech stack and exact documentation |

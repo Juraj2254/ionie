@@ -1,0 +1,7 @@
+packages:
+  - apps/mobile
+  - apps/backend
+  - packages/*
+
+allowBuilds:
+  esbuild: true

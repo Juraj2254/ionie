@@ -1,0 +1,36 @@
+# Architecture decision records
+
+One file per decision. Each record states the context, the decision, the consequences and the date. The process is copied from the Healthcare Hackathon project (Dozy), where it was first used.
+
+## Rules
+
+- Record a decision before adding a framework, a service, a model or a dependency that other code relies on.
+- Number records in order: `NNNN-short-name.md`. Never reuse a number.
+- Do not rewrite an accepted decision. Write a new record and set the old one's status to `Superseded by NNNN`.
+- Update [`../tech-stack.md`](../tech-stack.md) in the same commit.
+
+## Template
+
+```markdown
+# NNNN. Title
+
+- Status: Proposed | Accepted | Superseded by NNNN
+- Date: YYYY-MM-DD
+
+## Context
+## Decision
+## Consequences
+```
+
+## Index
+
+| No. | Decision | Status |
+|---|---|---|
+| [0001](0001-mobile-framework.md) | Expo SDK 58 replaces the Vite PWA | Accepted |
+| [0002](0002-monorepo-tooling.md) | pnpm + Turborepo monorepo, Zod contracts, Vitest, Expo ESLint | Accepted |
+| [0003](0003-backend-and-data.md) | Hono backend on Vercel with Supabase behind it | Accepted |
+| [0004](0004-authentication.md) | Supabase Auth e-mail one-time code, through the backend | Proposed |
+| [0005](0005-notifications.md) | Check-in reminders at 10:00 and 16:00: Web Push plus a scheduler | Proposed |
+| [0006](0006-deployment.md) | Git-driven Vercel deployment, esbuild server bundle, Frankfurt | Accepted, Vercel project not created |
+| [0007](0007-brand-and-motion.md) | Brand tokens package, Baloo 2 and Nunito, Reanimated | Accepted |
+| [0008](0008-no-ai-model.md) | No language model: rule-based recommendation | Accepted |

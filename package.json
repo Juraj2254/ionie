@@ -1,0 +1,17 @@
+{
+  "name": "ionie",
+  "private": true,
+  "packageManager": "pnpm@12.18.0",
+  "scripts": {
+    "mobile": "pnpm --filter @ionie/mobile start",
+    "backend": "pnpm --filter @ionie/backend dev",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "check": "turbo run typecheck lint test"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "typescript": "~6.0.3"
+  }
+}

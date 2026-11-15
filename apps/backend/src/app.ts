@@ -1,0 +1,52 @@
+import { Hono } from 'hono';
+import { bodyLimit } from 'hono/body-limit';
+import { cors } from 'hono/cors';
+import { CheckInRequest, type ApiErrorCode } from '@ionie/contracts';
+import type { Store } from './store.js';
+
+type Env = { Variables: { userId: string; token: string } };
+
+const fail = (reason: ApiErrorCode) => ({ ok: false as const, reason });
+
+/** API for the app. The app never talks to Supabase directly (ADR 0003). */
+export function createApp(options: { store: Store | null; origins?: string[] }) {
+  const app = new Hono<Env>();
+
+  app.use('*', async (c, next) => {
+    c.header('Cache-Control', 'no-store');
+    c.header('X-Content-Type-Options', 'nosniff');
+    await next();
+  });
+  app.use('/api/*', cors({
+    origin: (origin) => (options.origins?.includes(origin) ? origin : undefined),
+    allowMethods: ['GET', 'POST', 'OPTIONS'],
+    allowHeaders: ['Content-Type', 'Authorization'],
+  }));
+  app.use('/api/*', bodyLimit({ maxSize: 16 * 1024, onError: (c) => c.json(fail('invalid'), 413) }));
+
+  app.get('/api/health', (c) => c.json({ ready: !!options.store }));
+
+  // Everything below needs a signed-in participant.
+  app.use('/api/me/*', async (c, next) => {
+    if (!options.store) return c.json(fail('unavailable'), 503);
+    const token = c.req.header('Authorization')?.match(/^Bearer (.+)$/)?.[1];
+    const userId = token ? await options.store.verify(token) : null;
+    if (!token || !userId) return c.json(fail('unauthorized'), 401);
+    c.set('userId', userId);
+    c.set('token', token);
+    await next();
+  });
+
+  // FZ2: energy check-in.
+  app.post('/api/me/check-ins', async (c) => {
+    let raw: unknown;
+    try { raw = await c.req.json(); } catch { return c.json(fail('invalid'), 400); }
+    const parsed = CheckInRequest.safeParse(raw);
+    if (!parsed.success) return c.json(fail('invalid'), 400);
+    const id = await options.store!.insertCheckIn(c.get('token'), c.get('userId'), parsed.data);
+    return c.json({ ok: true as const, id }, 201);
+  });
+
+  app.onError((_error, c) => c.json(fail('unavailable'), 500));
+  return app;
+}
