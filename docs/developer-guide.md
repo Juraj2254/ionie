@@ -57,7 +57,7 @@ Every `/api/me/*` request verifies the token with Supabase Auth and runs the que
 |---|---|---|
 | `SUPABASE_URL` | backend | root `.env` locally, Vercel project variable in production |
 | `SUPABASE_ANON_KEY` | backend | publishable key only; a `sb_secret_` key throws at startup |
-| `ALLOWED_ORIGINS` | backend | comma-separated; default `http://localhost:8081` |
+| `ALLOWED_ORIGINS` | backend | comma-separated; default `http://localhost:8081`; production `https://app.ionie.io` |
 | `RLS_TEST_MAILBOX` | RLS test | optional; real mailbox for plus-addressed test accounts |
 
 `.env` is ignored by Git. `.env.example` lists the names. The service role key is used only for analysis on a trusted machine and never appears in this repository.
@@ -147,6 +147,15 @@ cd apps/mobile && EXPO_NO_DOTENV=1 corepack pnpm exec expo export --platform web
 
 For screen changes also open the web export (or Expo Go) and check the screen on a 390 × 844 viewport. For schema changes run the RLS test.
 
+### Deployed URLs
+
+| URL | Vercel project | Source |
+|---|---|---|
+| <https://app.ionie.io> | `ionie-app` | `apps/mobile` (web export) + `apps/backend` (`/api/*`) |
+| <https://ionie.io> (`www` redirects) | `ionie-landing` | `apps/landing/public` |
+
+Every push to `main` deploys both. Settings and IDs: [ADR 0006](architecture/decisions/0006-deployment.md).
+
 ## Keep this guide current
 
 This guide describes the code as it is, not as it was planned.
@@ -173,4 +182,5 @@ A commit that changes app behaviour without updating this guide is incomplete.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-11-15 | Domains live: `ionie.io` + `www` (new static `apps/landing`) and `app.ionie.io` (Expo web export + API) as two Git-connected Vercel projects; production `ALLOWED_ORIGINS` set | Juraj bought `ionie.io` and asked for the landing and app domains |
 | 2026-11-15 | Took over the hackathon process and stack: pnpm/Turborepo workspace, Expo SDK 58 app with the check-in screen, Hono backend with Supabase store and `POST /api/me/check-ins`, `contracts`/`decisions`/`ui-tokens` packages, Vercel config, ADRs 0001–0008, this guide, project memory and repo-sync skill. Removed the Vite `app/`; moved its engine and RLS test. App icon and favicon set to V4 "Skok energije" | Juraj asked for the hackathon process, its exact tech stack and exact documentation |

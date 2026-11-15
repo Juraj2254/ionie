@@ -18,7 +18,7 @@ The chosen technology for every part of the thesis app, why, and what was reject
 | Database | Supabase Postgres with row-level security, behind the backend | supabase-js 2.119.0 | [0003](decisions/0003-backend-and-data.md) |
 | Authentication | Supabase Auth e-mail one-time code through the backend | — | [0004](decisions/0004-authentication.md) (proposed) |
 | Reminders | Web Push (VAPID, `web-push`) plus a scheduler; e-mail fallback | — | [0005](decisions/0005-notifications.md) (proposed) |
-| Hosting | Vercel, Git-driven, root `apps/mobile`, esbuild server bundle, fra1 | esbuild 0.28.2 | [0006](decisions/0006-deployment.md) |
+| Hosting | Vercel, Git-driven: `ionie-app` (root `apps/mobile`, esbuild server bundle, fra1) on `app.ionie.io`; `ionie-landing` (static `apps/landing`) on `ionie.io` | esbuild 0.28.2 | [0006](decisions/0006-deployment.md) |
 | Brand | `packages/ui-tokens` from `design/brand/tokens.css`; Baloo 2 and Nunito via `@expo-google-fonts` | 0.4.2 | [0007](decisions/0007-brand-and-motion.md) |
 | Motion | Reanimated 4; Skia and Rive when needed; Remotion for video | reanimated 4.7.1 | [0007](decisions/0007-brand-and-motion.md) |
 
@@ -63,7 +63,6 @@ Expo SDK 58 with the same package ranges, Expo Router in `src/app/`, pnpm 12.18.
 | Reminders at 10:00 and 16:00 need a scheduler the hackathon never built | ADR 0005; test on Android and iPhone before recruiting | Before the pilot |
 | iPhone web push needs the app on the home screen | Install guide in the onboarding e-mail; e-mail reminders | Pilot with one iPhone user |
 | Supabase built-in e-mail limit | Custom SMTP before recruiting | Before ADR 0004 is implemented |
-| Vercel project not created yet | Workspace must be committed and pushed to `Juraj2254/ionie-thesis` first | Next session |
 
 ## Rejected options
 
