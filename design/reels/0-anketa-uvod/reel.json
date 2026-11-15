@@ -1,0 +1,393 @@
+{
+ "title": "ionie · survey intro (16:9)",
+ "look": {
+  "base": "explainer",
+  "palette": {
+   "bg": "#1E1409",
+   "sky": [
+    "#140D06",
+    "#1E1409",
+    "#2A1C10"
+   ],
+   "far": "#2A1C10",
+   "mid": "#3B2817",
+   "near": "#140D06",
+   "ground": "#2A1C10",
+   "ink": "#140D06",
+   "paper": "#FFF8E7",
+   "accent": "#FFB81C",
+   "accent2": "#8550F2",
+   "accent3": "#2FA84A",
+   "light": "#FFE9A8",
+   "rim": "#FFF8E7",
+   "text": "#FFF8E7",
+   "mars": "#C9643A"
+  },
+  "fonts": {
+   "hook": "Baloo2-ExtraBold.ttf",
+   "title": "Baloo2-ExtraBold.ttf",
+   "caption": "Nunito-ExtraBold.ttf",
+   "label": "Nunito-ExtraBold.ttf"
+  },
+  "captions": {
+   "style": "plain",
+   "size": 60,
+   "fill": "#FFF8E7",
+   "highlight": "#FFB81C",
+   "stroke": "#140D06",
+   "case": "none"
+  },
+  "post": {
+   "grain": 0.0,
+   "vignette": 0.2,
+   "bloom": 0.3
+  },
+  "music": "wonder"
+ },
+ "fps": 30,
+ "seed": 23,
+ "cast": {
+  "mia": {
+   "build": "slim",
+   "skin": "#C98A62",
+   "hair": {
+    "style": "bob",
+    "color": "#2A1A10"
+   },
+   "top": "#2FA84A",
+   "bottom": "#1670D4",
+   "shoes": "#8550F2"
+  },
+  "luka": {
+   "build": "average",
+   "skin": "#FFCBA3",
+   "hair": {
+    "style": "curly",
+    "color": "#3B2817"
+   },
+   "top": "#1670D4",
+   "bottom": "#3B2817",
+   "shoes": "#FFB81C"
+  },
+  "ana": {
+   "build": "slim",
+   "skin": "#F5B092",
+   "hair": {
+    "style": "long",
+    "color": "#5A2E1A"
+   },
+   "top": "#8550F2",
+   "bottom": "#1670D4",
+   "shoes": "#FFB81C"
+  }
+ },
+ "script": [
+  {
+   "say": "In 2004, NASA landed a rover on Mars built to last ninety days.",
+   "shots": [
+    "landing"
+   ]
+  },
+  {
+   "say": "It lasted almost fifteen years.",
+   "shots": [
+    "counter"
+   ]
+  },
+  {
+   "say": "It ran on sunlight. Good days gave it plenty of power.",
+   "shots": [
+    "panels",
+    "goodday"
+   ]
+  },
+  {
+   "say": "But then dust storms came, and the power dropped to a fraction.",
+   "shots": [
+    "storm"
+   ]
+  },
+  {
+   "say": "So every day, the team checked its energy first, and only then planned what it would do.",
+   "shots": [
+    "plan"
+   ]
+  },
+  {
+   "say": "Strong day: drive. Weak day: rest.",
+   "shots": [
+    "days"
+   ]
+  },
+  {
+   "say": "Now look at how we plan our days.",
+   "shots": [
+    "turn"
+   ]
+  },
+  {
+   "say": "By the clock. The hardest task lands at three p.m., right when most of us run lowest.",
+   "shots": [
+    "clock",
+    "dip"
+   ]
+  },
+  {
+   "say": "But your energy isn't flat. It has levels.",
+   "shots": [
+    "levels"
+   ]
+  },
+  {
+   "say": "In physics, levels are real. An electron jumps up a level, falls back, and gives off light of one exact colour.",
+   "shots": [
+    "bohr",
+    "atom"
+   ]
+  },
+  {
+   "say": "Sodium glows yellow. Potassium, lilac.",
+   "shots": [
+    "flames2"
+   ]
+  },
+  {
+   "say": "And your brain spends its energy moving exactly those two.",
+   "shots": [
+    "ions"
+   ]
+  },
+  {
+   "say": "That's our name: eye-oh-nee.",
+   "shots": [
+    "name"
+   ]
+  },
+  {
+   "say": "A small app that checks your energy for a few seconds a day, and learns when you glow.",
+   "shots": [
+    "learn"
+   ]
+  },
+  {
+   "say": "We're building it for students and young marketers. First, we want to hear from you.",
+   "shots": [
+    "people"
+   ]
+  },
+  {
+   "say": "Seven minutes. How do you plan your day?",
+   "shots": [
+    "ask"
+   ]
+  },
+  {
+   "say": "Find when you glow.",
+   "shots": [
+    "end"
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "id": "landing",
+   "move": "push",
+   "sfx": [
+    {
+     "t": 0.5,
+     "name": "impact",
+     "gain": -10
+    }
+   ],
+   "wide": true
+  },
+  {
+   "id": "counter",
+   "move": "still",
+   "transition": "cut",
+   "sfx": [
+    {
+     "t": 0.8,
+     "name": "tick"
+    },
+    {
+     "t": 1.4,
+     "name": "tick"
+    }
+   ]
+  },
+  {
+   "id": "panels",
+   "move": "pan-right"
+  },
+  {
+   "id": "goodday",
+   "move": "push"
+  },
+  {
+   "id": "storm",
+   "move": "handheld",
+   "transition": "cut",
+   "sfx": [],
+   "wide": true
+  },
+  {
+   "id": "plan",
+   "move": "push"
+  },
+  {
+   "id": "days",
+   "move": "still",
+   "wide": true
+  },
+  {
+   "id": "turn",
+   "move": "push",
+   "transition": "flash"
+  },
+  {
+   "id": "clock",
+   "move": "push"
+  },
+  {
+   "id": "dip",
+   "move": "dolly-right",
+   "sfx": [
+    {
+     "t": 1.0,
+     "name": "impact",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "levels",
+   "move": "pan-right",
+   "transition": "whip",
+   "sfx": [
+    {
+     "t": 0.6,
+     "name": "click"
+    },
+    {
+     "t": 1.2,
+     "name": "click"
+    },
+    {
+     "t": 1.8,
+     "name": "click"
+    }
+   ]
+  },
+  {
+   "id": "bohr",
+   "move": "tilt-up",
+   "transition": "cut",
+   "sfx": [
+    {
+     "t": 1.2,
+     "name": "riser",
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "atom",
+   "move": "push",
+   "sfx": [
+    {
+     "t": 1.6,
+     "name": "pop"
+    }
+   ]
+  },
+  {
+   "id": "flames2",
+   "move": "drift"
+  },
+  {
+   "id": "ions",
+   "move": "pan-left"
+  },
+  {
+   "id": "name",
+   "move": "push",
+   "transition": "dip",
+   "sfx": [
+    {
+     "t": 0.9,
+     "name": "chime"
+    }
+   ]
+  },
+  {
+   "id": "learn",
+   "move": "dolly-right"
+  },
+  {
+   "id": "people",
+   "move": "push",
+   "transition": "cut",
+   "wide": true
+  },
+  {
+   "id": "ask",
+   "move": "still",
+   "sfx": [
+    {
+     "t": 0.5,
+     "name": "ding"
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "move": "pull",
+   "transition": "fade"
+  }
+ ],
+ "voice": {
+  "engine": "kokoro",
+  "id": "warm-woman",
+  "speed": 0.9,
+  "pause": 0.6
+ },
+ "captions": {
+  "size": 60,
+  "y": 985,
+  "style": "plain",
+  "chunk": {
+   "max_words": 7,
+   "max_chars": 44
+  },
+  "emphasis": [
+   "Mars",
+   "energy",
+   "levels",
+   "colour",
+   "glow"
+  ]
+ },
+ "beats": {
+  "twist": 24.74
+ },
+ "music": {
+  "mood": "wonder",
+  "gain": -15
+ },
+ "sound": {
+  "beds": [
+   {
+    "name": "wind",
+    "from": 11.9,
+    "to": 16.1,
+    "gain": -16
+   }
+  ]
+ },
+ "outro": 2.4,
+ "post": {
+  "yt_title": "ionie: find when you glow",
+  "caption": "Mars rovers plan their day by energy. Why do we plan ours by the clock?"
+ }
+}

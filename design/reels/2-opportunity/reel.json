@@ -1,0 +1,261 @@
+{
+  "title": "The rover that planned by power",
+  "look": {
+    "base": "explainer",
+    "palette": {
+      "bg": "#1E1409",
+      "sky": [
+        "#140D06",
+        "#1E1409",
+        "#2A1C10"
+      ],
+      "far": "#2A1C10",
+      "mid": "#3B2817",
+      "near": "#140D06",
+      "ground": "#2A1C10",
+      "ink": "#140D06",
+      "paper": "#FFF8E7",
+      "accent": "#FFB81C",
+      "accent2": "#8550F2",
+      "accent3": "#2FA84A",
+      "light": "#FFE9A8",
+      "rim": "#FFF8E7",
+      "text": "#FFF8E7",
+      "mars": "#C9643A"
+    },
+    "fonts": {
+      "hook": "Baloo2-ExtraBold.ttf",
+      "title": "Baloo2-ExtraBold.ttf",
+      "caption": "Nunito-ExtraBold.ttf",
+      "label": "Nunito-ExtraBold.ttf"
+    },
+    "captions": {
+      "style": "plain",
+      "size": 76,
+      "fill": "#FFF8E7",
+      "highlight": "#FFB81C",
+      "stroke": "#140D06",
+      "case": "none"
+    },
+    "post": {
+      "grain": 0.0,
+      "vignette": 0.25,
+      "bloom": 0.35
+    },
+    "music": "hopeful"
+  },
+  "fps": 30,
+  "seed": 33,
+  "cast": {},
+  "hook": {
+    "text": "Built for 90 days. Lasted almost 15 years.",
+    "to": 2.5,
+    "highlight": [
+      "15",
+      "years"
+    ],
+    "y": 300
+  },
+  "beats": {
+    "twist": 19.0
+  },
+  "shots": [
+    {
+      "id": "landing",
+      "dur": 2.6,
+      "move": "push",
+      "wide": true
+    },
+    {
+      "id": "counter",
+      "dur": 2.8,
+      "move": "still",
+      "transition": "cut",
+      "sfx": [
+        {
+          "t": 0.8,
+          "name": "tick"
+        }
+      ]
+    },
+    {
+      "id": "panels",
+      "dur": 2.6,
+      "move": "tilt-up",
+      "transition": "cut",
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "sparkle"
+        }
+      ]
+    },
+    {
+      "id": "good_day",
+      "dur": 2.6,
+      "move": "push",
+      "transition": "cut",
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "riser"
+        }
+      ]
+    },
+    {
+      "id": "storm",
+      "dur": 3.0,
+      "move": "handheld",
+      "transition": "cut"
+    },
+    {
+      "id": "rest",
+      "dur": 2.8,
+      "move": "still",
+      "transition": "cut"
+    },
+    {
+      "id": "wind",
+      "dur": 2.6,
+      "move": "dolly-right",
+      "transition": "cut",
+      "sfx": [
+        {
+          "t": 0.5,
+          "name": "whoosh"
+        },
+        {
+          "t": 1.4,
+          "name": "chime"
+        }
+      ],
+      "wide": true
+    },
+    {
+      "id": "turn",
+      "dur": 2.8,
+      "move": "push",
+      "transition": "flash"
+    },
+    {
+      "id": "yours",
+      "dur": 3.0,
+      "move": "pull",
+      "transition": "cut",
+      "sfx": [
+        {
+          "t": 1.2,
+          "name": "pop"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "dur": 3.0,
+      "move": "pull",
+      "transition": "fade"
+    }
+  ],
+  "texts": [
+    {
+      "text": "NASA's Opportunity rover.",
+      "from": 2.7,
+      "to": 5.3,
+      "y": 300
+    },
+    {
+      "text": "It ran on sunlight.",
+      "from": 5.5,
+      "to": 8.0,
+      "y": 300,
+      "highlight": [
+        "sunlight"
+      ]
+    },
+    {
+      "text": "A clear day gave it about 900 watt-hours.",
+      "from": 8.1,
+      "to": 10.6,
+      "y": 300,
+      "highlight": [
+        "900"
+      ]
+    },
+    {
+      "text": "A 2007 dust storm dropped it to 128.",
+      "from": 10.8,
+      "to": 13.6,
+      "y": 300,
+      "highlight": [
+        "128"
+      ]
+    },
+    {
+      "text": "So the team fit its day to its power.",
+      "from": 13.8,
+      "to": 16.3,
+      "y": 300
+    },
+    {
+      "text": "Then the wind cleaned its panels. Back to work.",
+      "from": 16.5,
+      "to": 18.9,
+      "y": 300,
+      "highlight": [
+        "wind"
+      ]
+    },
+    {
+      "text": "Its day ran on energy, not the clock.",
+      "from": 19.2,
+      "to": 21.7,
+      "y": 300,
+      "highlight": [
+        "energy"
+      ]
+    },
+    {
+      "text": "Yours can too.",
+      "from": 22.0,
+      "to": 24.7,
+      "y": 300,
+      "highlight": [
+        "Yours"
+      ]
+    }
+  ],
+  "music": {
+    "mood": "hopeful",
+    "gain": -6
+  },
+  "sound": {
+    "beds": [
+      {
+        "name": "wind",
+        "from": 10.6,
+        "to": 19.0,
+        "gain": -18
+      }
+    ],
+    "sfx": [
+      {
+        "t": 19.0,
+        "name": "swell",
+        "gain": -4
+      }
+    ]
+  },
+  "post": {
+    "caption": "Built for 90 days. It kept going for almost 15 years — by planning every day around its power. ☀️",
+    "hashtags": [
+      "#nasa",
+      "#mars",
+      "#opportunityrover",
+      "#productivity",
+      "#energylevels"
+    ],
+    "yt_title": "The Mars rover that planned its day by energy",
+    "alt": "Animated Mars rover on red ground; a counter rolls from 90 to 5,352 Martian days; a dust storm drains its power meter and the wind cleans its solar panels; the rover turns into a glowing mascot called ionie.",
+    "pinned": "Do you plan your day by the clock or by your energy?"
+  }
+}

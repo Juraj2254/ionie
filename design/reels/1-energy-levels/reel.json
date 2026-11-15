@@ -1,0 +1,279 @@
+{
+  "title": "Energy Levels",
+  "look": {
+    "base": "explainer",
+    "palette": {
+      "bg": "#1E1409",
+      "sky": [
+        "#140D06",
+        "#1E1409",
+        "#2A1C10"
+      ],
+      "far": "#2A1C10",
+      "mid": "#3B2817",
+      "near": "#140D06",
+      "ground": "#2A1C10",
+      "ink": "#140D06",
+      "paper": "#FFF8E7",
+      "accent": "#FFB81C",
+      "accent2": "#8550F2",
+      "accent3": "#2FA84A",
+      "light": "#FFE9A8",
+      "rim": "#FFF8E7",
+      "text": "#FFF8E7",
+      "mars": "#C9643A"
+    },
+    "fonts": {
+      "hook": "Baloo2-ExtraBold.ttf",
+      "title": "Baloo2-ExtraBold.ttf",
+      "caption": "Nunito-ExtraBold.ttf",
+      "label": "Nunito-ExtraBold.ttf"
+    },
+    "captions": {
+      "style": "plain",
+      "size": 76,
+      "fill": "#FFF8E7",
+      "highlight": "#FFB81C",
+      "stroke": "#140D06",
+      "case": "none"
+    },
+    "post": {
+      "grain": 0.0,
+      "vignette": 0.25,
+      "bloom": 0.35
+    },
+    "music": "wonder"
+  },
+  "fps": 30,
+  "seed": 21,
+  "cast": {},
+  "hook": {
+    "text": "Every atom glows one exact colour.",
+    "to": 2.6,
+    "highlight": [
+      "colour"
+    ],
+    "y": 300
+  },
+  "beats": {
+    "twist": 16.6
+  },
+  "shots": [
+    {
+      "id": "flame0",
+      "dur": 2.8,
+      "move": "push",
+      "sfx": [
+        {
+          "t": 1.0,
+          "name": "sparkle"
+        }
+      ]
+    },
+    {
+      "id": "sodium",
+      "dur": 2.6,
+      "move": "push",
+      "transition": "cut",
+      "sfx": [
+        {
+          "t": 0.1,
+          "name": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "potassium",
+      "dur": 2.4,
+      "move": "drift",
+      "transition": "whip"
+    },
+    {
+      "id": "barium",
+      "dur": 2.4,
+      "move": "pull",
+      "transition": "whip"
+    },
+    {
+      "id": "atom",
+      "dur": 3.6,
+      "move": "push",
+      "transition": "cut",
+      "sfx": [
+        {
+          "t": 1.0,
+          "name": "riser"
+        },
+        {
+          "t": 2.3,
+          "name": "pop"
+        }
+      ]
+    },
+    {
+      "id": "mars",
+      "dur": 2.8,
+      "move": "crash-zoom",
+      "transition": "cut",
+      "sfx": [
+        {
+          "t": 0.6,
+          "name": "glitch"
+        },
+        {
+          "t": 1.0,
+          "name": "tick"
+        }
+      ],
+      "wide": true
+    },
+    {
+      "id": "turn",
+      "dur": 2.8,
+      "move": "push",
+      "transition": "flash"
+    },
+    {
+      "id": "curve",
+      "dur": 3.4,
+      "move": "dolly-right",
+      "transition": "cut",
+      "sfx": [
+        {
+          "t": 1.0,
+          "name": "tick"
+        },
+        {
+          "t": 1.8,
+          "name": "tick"
+        }
+      ]
+    },
+    {
+      "id": "yours",
+      "dur": 3.0,
+      "move": "still",
+      "transition": "cut",
+      "sfx": [
+        {
+          "t": 1.4,
+          "name": "chime"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "dur": 3.4,
+      "move": "pull",
+      "transition": "fade"
+    }
+  ],
+  "texts": [
+    {
+      "text": "Sodium burns yellow.",
+      "from": 2.9,
+      "to": 5.3,
+      "y": 300,
+      "highlight": [
+        "yellow"
+      ]
+    },
+    {
+      "text": "Potassium: lilac.",
+      "from": 5.5,
+      "to": 7.7,
+      "y": 300,
+      "highlight": [
+        "lilac"
+      ]
+    },
+    {
+      "text": "Barium: green.",
+      "from": 7.9,
+      "to": 10.1,
+      "y": 300,
+      "highlight": [
+        "green"
+      ]
+    },
+    {
+      "text": "Heat lifts its electrons up a level…",
+      "from": 10.3,
+      "to": 12.2,
+      "y": 300
+    },
+    {
+      "text": "…they fall back and give off light.",
+      "from": 12.2,
+      "to": 13.7,
+      "y": 300,
+      "highlight": [
+        "light"
+      ]
+    },
+    {
+      "text": "Mars rovers zap rocks and read the glow.",
+      "from": 13.9,
+      "to": 16.5,
+      "y": 300,
+      "highlight": [
+        "glow"
+      ]
+    },
+    {
+      "text": "You have energy levels too.",
+      "from": 17.0,
+      "to": 19.3,
+      "y": 330,
+      "highlight": [
+        "energy",
+        "levels"
+      ]
+    },
+    {
+      "text": "Most people: morning peak, afternoon dip.",
+      "from": 19.5,
+      "to": 22.7,
+      "y": 300,
+      "highlight": [
+        "peak",
+        "dip"
+      ]
+    },
+    {
+      "text": "But your peak is your own.",
+      "from": 22.9,
+      "to": 25.7,
+      "y": 300,
+      "highlight": [
+        "your"
+      ]
+    }
+  ],
+  "music": {
+    "mood": "wonder",
+    "gain": -6
+  },
+  "sound": {
+    "sfx": [
+      {
+        "t": 17.0,
+        "name": "swell",
+        "gain": -4
+      }
+    ]
+  },
+  "post": {
+    "caption": "Sodium burns yellow. Potassium burns lilac. You? You have energy levels too. ⚡",
+    "hashtags": [
+      "#energylevels",
+      "#flametest",
+      "#chemistry",
+      "#productivity",
+      "#studytips"
+    ],
+    "yt_title": "Every atom glows one colour (so do you)",
+    "alt": "Animated flame changes yellow, lilac and green; an atom's electron jumps and glows; a Mars rover zaps a rock; a small glowing mascot called ionie marks the peak of a daily energy curve.",
+    "pinned": "When does your energy peak — morning or night?"
+  }
+}

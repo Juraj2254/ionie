@@ -1,0 +1,96 @@
+{
+ "mood": "hopeful",
+ "music": "hopeful-wonders: Wonders [cinematic background music][107 bpm] by Seth_Makes_Sounds \u2014 https://freesound.org/people/Seth_Makes_Sounds/sounds/814843/ (CC0)",
+ "events": [
+  {
+   "t": 10.6,
+   "name": "wind",
+   "kind": "bed",
+   "to": 19.0
+  },
+  {
+   "t": 19.0,
+   "name": "swell",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -4
+  },
+  {
+   "t": 3.4000000000000004,
+   "name": "tick",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 5.7,
+   "name": "sparkle",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 8.3,
+   "name": "riser",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 16.9,
+   "name": "whoosh",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 17.799999999999997,
+   "name": "chime",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 18.95,
+   "name": "impact",
+   "kind": "sfx",
+   "auto": true,
+   "gain": -6
+  },
+  {
+   "t": 23.0,
+   "name": "pop",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 24.400000000000002,
+   "name": "whoosh",
+   "kind": "sfx",
+   "auto": true,
+   "gain": -14
+  },
+  {
+   "t": 0.0,
+   "name": "sting",
+   "kind": "sfx",
+   "auto": true,
+   "gain": -8
+  }
+ ],
+ "voiced": false,
+ "loudness": {
+  "input_i": "-16.12",
+  "input_tp": "-1.01",
+  "input_lra": "13.90",
+  "input_thresh": "-27.46",
+  "output_i": "-16.74",
+  "output_tp": "-1.50",
+  "output_lra": "10.30",
+  "output_thresh": "-27.60",
+  "normalization_type": "dynamic",
+  "target_offset": "0.74"
+ },
+ "total": 27.8
+}

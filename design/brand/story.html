@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ionie — Energy Levels</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+	* { box-sizing: border-box; margin: 0; }
+	body { background: var(--cosmic-latte); color: var(--carbon); font-family: var(--font-text); width: 1600px; padding: 56px 64px 64px; }
+	.hero { display: grid; grid-template-columns: 1fr 520px; align-items: center; gap: 40px; background: var(--carbon); border-radius: 32px; padding: 56px 64px; color: var(--cosmic-latte); }
+	.word { font-family: var(--font-display); font-weight: 800; font-size: 168px; line-height: .85; color: var(--sodium); letter-spacing: -.01em; }
+	.tag { font-family: var(--font-display); font-weight: 700; font-size: 40px; margin-top: 18px; }
+	.sub { font-size: 20px; font-weight: 700; color: var(--stardust); opacity: .8; margin-top: 14px; max-width: 640px; line-height: 1.45; }
+	h2 { font-family: var(--font-display); font-weight: 800; font-size: 34px; margin: 44px 0 16px; }
+	.levels { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; background: var(--white); border: 2px solid var(--stardust); border-bottom-width: 6px; border-radius: 28px; padding: 28px 24px 18px; }
+	.lvl { text-align: center; }
+	.lvl svg { width: 150px; height: 150px; }
+	.lvl b { display: block; font-family: var(--font-display); font-size: 30px; }
+	.lvl span { font-size: 14px; font-weight: 800; color: var(--regolith); text-transform: uppercase; letter-spacing: .06em; }
+	.pal { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; gap: 18px; }
+	.sw { background: var(--white); border: 2px solid var(--stardust); border-radius: 24px; overflow: hidden; }
+	.sw .c { height: 170px; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px 20px; font-family: var(--font-display); font-weight: 800; font-size: 32px; line-height: 1; position: relative; }
+	.sw .c small { font-family: var(--font-text); font-size: 14px; font-weight: 800; opacity: .85; margin-top: 6px; letter-spacing: .04em; }
+	.sw .lip { height: 14px; }
+	.sw .meta { padding: 14px 18px 18px; font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--regolith); }
+	.sw .meta b { color: var(--carbon); }
+	.neu { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 18px; }
+	.neu .c { height: 96px; font-size: 26px; }
+	.btns { display: flex; gap: 20px; flex-wrap: wrap; }
+	.btn { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: 20px; border-radius: var(--radius); padding: 16px 30px; margin-bottom: 4px; }
+	.b1 { background: var(--sodium); color: var(--carbon); box-shadow: 0 4px 0 var(--sodium-lip); }
+	.b2 { background: var(--xenon); color: #fff; box-shadow: 0 4px 0 var(--xenon-lip); }
+	.b3 { background: var(--potassium); color: #fff; box-shadow: 0 4px 0 var(--potassium-lip); }
+	.b4 { background: var(--barium); color: var(--carbon); box-shadow: 0 4px 0 var(--barium-lip); }
+	.b5 { background: var(--white); color: var(--xenon); border: 2px solid var(--stardust); box-shadow: 0 4px 0 var(--stardust); }
+</style>
+</head>
+<body>
+	<!-- Ionie: a charged particle with one orbit. Glow level drives halo size and core colour. -->
+	<svg width="0" height="0" style="position:absolute">
+		<defs>
+			<symbol id="ionie" viewBox="0 0 200 200">
+				<ellipse cx="100" cy="104" rx="88" ry="30" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity=".55" transform="rotate(-18 100 104)"/>
+				<circle cx="100" cy="100" r="52" fill="currentColor"/>
+				<ellipse cx="82" cy="96" rx="7" ry="10" fill="#3b2817"/>
+				<ellipse cx="118" cy="96" rx="7" ry="10" fill="#3b2817"/>
+				<circle cx="85" cy="92" r="2.6" fill="#fff"/>
+				<circle cx="121" cy="92" r="2.6" fill="#fff"/>
+				<path d="M88 116 Q100 126 112 116" fill="none" stroke="#3b2817" stroke-width="5" stroke-linecap="round"/>
+				<circle cx="176" cy="78" r="9" fill="currentColor"/>
+			</symbol>
+			<radialGradient id="halo"><stop offset="0" stop-color="#ffb81c" stop-opacity=".75"/><stop offset="1" stop-color="#ffb81c" stop-opacity="0"/></radialGradient>
+		</defs>
+	</svg>
+
+	<div class="hero">
+		<div>
+			<div class="word">ionie</div>
+			<div class="tag">Find when you glow.</div>
+			<p class="sub">Push an atom to a higher energy level and it gives off light of one exact colour. Every colour here is one of those — and so is the little one on the right.</p>
+		</div>
+		<svg viewBox="0 0 260 260" width="520" height="520">
+			<circle cx="130" cy="130" r="128" fill="url(#halo)"/>
+			<use href="#ionie" x="30" y="30" width="200" height="200" style="color:#ffb81c"/>
+		</svg>
+	</div>
+
+	<h2>Glow 1–7 — the energy check-in</h2>
+	<div class="levels">
+		<div class="lvl"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="40" fill="url(#halo)" opacity=".15"/><use href="#ionie" width="200" height="200" style="color:#fff4d6"/></svg><b>1</b><span>Running on empty</span></div>
+		<div class="lvl"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="60" fill="url(#halo)" opacity=".25"/><use href="#ionie" width="200" height="200" style="color:#ffe9a8"/></svg><b>2</b><span>&nbsp;</span></div>
+		<div class="lvl"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="72" fill="url(#halo)" opacity=".4"/><use href="#ionie" width="200" height="200" style="color:#ffdc75"/></svg><b>3</b><span>&nbsp;</span></div>
+		<div class="lvl"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" fill="url(#halo)" opacity=".55"/><use href="#ionie" width="200" height="200" style="color:#ffcd47"/></svg><b>4</b><span>Steady</span></div>
+		<div class="lvl"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="url(#halo)" opacity=".7"/><use href="#ionie" width="200" height="200" style="color:#ffc229"/></svg><b>5</b><span>&nbsp;</span></div>
+		<div class="lvl"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="url(#halo)" opacity=".85"/><use href="#ionie" width="200" height="200" style="color:#ffb81c"/></svg><b>6</b><span>&nbsp;</span></div>
+		<div class="lvl"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="url(#halo)"/><use href="#ionie" width="200" height="200" style="color:#ffb81c"/></svg><b>7</b><span>Fully charged</span></div>
+	</div>
+
+	<h2>Colours — every one is a real emission</h2>
+	<div class="pal">
+		<div class="sw"><div class="c" style="background:var(--sodium)">Sodium<small>#FFB81C · 589 NM</small></div><div class="lip" style="background:var(--sodium-lip)"></div>
+			<div class="meta"><b>Primary. When in doubt, sodium.</b> So bright that a fingerprint of it turns a whole flame yellow. Astronomers fire it 90 km up to make an artificial guide star.</div></div>
+		<div class="sw"><div class="c" style="background:var(--xenon);color:#fff">Xenon<small>#1670D4</small></div><div class="lip" style="background:var(--xenon-lip)"></div>
+			<div class="meta"><b>Info, links.</b> The blue beam of NASA Dawn's ion engine — slow, steady, and the only craft to orbit two worlds.</div></div>
+		<div class="sw"><div class="c" style="background:var(--potassium);color:#fff">Potassium<small>#8550F2</small></div><div class="lip" style="background:var(--potassium-lip)"></div>
+			<div class="meta"><b>Evening, rest, weekly glow.</b> The lilac flame — and, with sodium, the ion your brain spends its energy moving.</div></div>
+		<div class="sw"><div class="c" style="background:var(--barium)">Barium<small>#2FA84A</small></div><div class="lip" style="background:var(--barium-lip)"></div>
+			<div class="meta"><b>Done in the slot.</b> The apple-green flame. A confirmation, never a grade.</div></div>
+		<div class="sw"><div class="c" style="background:var(--strontium);color:#fff">Strontium<small>#D93A31</small></div><div class="lip" style="background:var(--strontium-lip)"></div>
+			<div class="meta"><b>Form errors only.</b> The crimson flame. Never for low energy.</div></div>
+	</div>
+	<div class="neu">
+		<div class="sw"><div class="c" style="background:var(--carbon);color:var(--cosmic-latte)">Carbon<small>#3B2817 · ALL TEXT</small></div></div>
+		<div class="sw"><div class="c" style="background:var(--regolith);color:var(--cosmic-latte)">Regolith<small>#76603F · SECONDARY TEXT</small></div></div>
+		<div class="sw"><div class="c" style="background:var(--stardust)">Stardust<small>#F0E4C8 · BORDERS</small></div></div>
+		<div class="sw"><div class="c" style="background:var(--cosmic-latte)">Cosmic Latte<small>#FFF8E7 · THE AVERAGE COLOUR OF THE UNIVERSE</small></div></div>
+	</div>
+
+	<h2>Buttons</h2>
+	<div class="btns">
+		<span class="btn b1">Check my energy</span>
+		<span class="btn b2">Plan my day</span>
+		<span class="btn b3">Weekly glow</span>
+		<span class="btn b4">Done</span>
+		<span class="btn b5">Later</span>
+	</div>
+</body>
+</html>

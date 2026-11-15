@@ -1,6 +1,6 @@
 # Upit mentoru — potvrda mjernih instrumenata
 
-**Status:** nacrt, za slanje
+**Status:** zamijenjeno — vidi `mentor-metodologija.md`
 **Prima:** doc. Tomislav Krištof
 **Predmet:** Završni rad — potvrda mjernih instrumenata za empirijski dio
 

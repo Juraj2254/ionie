@@ -1,0 +1,125 @@
+{
+ "mood": "wonder",
+ "music": "wonder-emotional-piano: Awesome Emotional Piano by Endersniper123 \u2014 https://freesound.org/people/Endersniper123/sounds/215767/ (CC0)",
+ "events": [
+  {
+   "t": 17.0,
+   "name": "swell",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -4
+  },
+  {
+   "t": 1.0,
+   "name": "sparkle",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 2.9,
+   "name": "whoosh",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 5.23,
+   "name": "whip",
+   "kind": "sfx",
+   "auto": true,
+   "gain": -4
+  },
+  {
+   "t": 7.630000000000001,
+   "name": "whip",
+   "kind": "sfx",
+   "auto": true,
+   "gain": -4
+  },
+  {
+   "t": 11.200000000000001,
+   "name": "riser",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 12.5,
+   "name": "pop",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 14.4,
+   "name": "glitch",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 14.8,
+   "name": "tick",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 16.55,
+   "name": "impact",
+   "kind": "sfx",
+   "auto": true,
+   "gain": -6
+  },
+  {
+   "t": 20.400000000000002,
+   "name": "tick",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 21.200000000000003,
+   "name": "tick",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 24.2,
+   "name": "chime",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 25.400000000000002,
+   "name": "whoosh",
+   "kind": "sfx",
+   "auto": true,
+   "gain": -14
+  },
+  {
+   "t": 0.0,
+   "name": "sting",
+   "kind": "sfx",
+   "auto": true,
+   "gain": -8
+  }
+ ],
+ "voiced": false,
+ "loudness": {
+  "input_i": "-16.70",
+  "input_tp": "-1.01",
+  "input_lra": "9.00",
+  "input_thresh": "-26.90",
+  "output_i": "-16.50",
+  "output_tp": "-1.50",
+  "output_lra": "6.40",
+  "output_thresh": "-26.61",
+  "normalization_type": "dynamic",
+  "target_offset": "0.50"
+ },
+ "total": 29.2
+}

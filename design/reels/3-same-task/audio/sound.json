@@ -1,0 +1,103 @@
+{
+ "mood": "lofi",
+ "music": "lofi-loop: Lofi Hip Hop Loop by TheWandermiles \u2014 https://freesound.org/people/TheWandermiles/sounds/708776/ (CC0)",
+ "events": [
+  {
+   "t": 0.0,
+   "name": "room",
+   "kind": "bed",
+   "to": 14.6
+  },
+  {
+   "t": 14.6,
+   "name": "swell",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -4
+  },
+  {
+   "t": 2.9,
+   "name": "type",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 6.199999999999999,
+   "name": "pop",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 6.699999999999999,
+   "name": "pop",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 7.199999999999999,
+   "name": "pop",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 8.999999999999998,
+   "name": "ding",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 11.03,
+   "name": "whip",
+   "kind": "sfx",
+   "auto": true,
+   "gain": -4
+  },
+  {
+   "t": 14.549999999999999,
+   "name": "impact",
+   "kind": "sfx",
+   "auto": true,
+   "gain": -6
+  },
+  {
+   "t": 18.799999999999997,
+   "name": "chime",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 20.0,
+   "name": "whoosh",
+   "kind": "sfx",
+   "auto": true,
+   "gain": -14
+  },
+  {
+   "t": 0.0,
+   "name": "sting",
+   "kind": "sfx",
+   "auto": true,
+   "gain": -8
+  }
+ ],
+ "voiced": false,
+ "loudness": {
+  "input_i": "-13.93",
+  "input_tp": "-1.01",
+  "input_lra": "17.90",
+  "input_thresh": "-25.72",
+  "output_i": "-15.34",
+  "output_tp": "-1.50",
+  "output_lra": "8.80",
+  "output_thresh": "-26.40",
+  "normalization_type": "dynamic",
+  "target_offset": "-0.66"
+ },
+ "total": 23.4
+}

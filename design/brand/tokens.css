@@ -1,0 +1,64 @@
+/*
+ * Brand tokens — v2 "Energy Levels", 26 Oct 2026.
+ *
+ * Every colour is a real emission colour: when an atom's electrons are pushed
+ * to a higher energy level they fall back and give off light of one exact
+ * colour. Story and sources: research/brand-story.md.
+ *
+ * System borrowed from Duolingo: one dominant colour ("when in doubt,
+ * sodium"), every colour has a darker lip for 3D buttons and a light tint.
+ *
+ * Contrast (WCAG 2.x): text on Sodium is always Carbon (8.1:1). White text
+ * only on Xenon (4.9), Potassium (4.7), Strontium (4.6) and every lip (>= 5.0).
+ * Barium carries Carbon text (4.5). Sodium is never a text colour on light.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap');
+
+:root {
+	/* Primary — sodium D-line, 589 nm: street lamps, flame tests, laser guide stars */
+	--sodium: #ffb81c;
+	--sodium-lip: #d98c00;
+	--sodium-tint: #ffedc2;
+
+	/* Accents — flame-test and plasma colours */
+	--xenon: #1670d4;        /* Dawn's ion-engine beam */
+	--xenon-lip: #0f57ad;
+	--xenon-tint: #dcebff;
+
+	--potassium: #8550f2;    /* lilac flame */
+	--potassium-lip: #6633d1;
+	--potassium-tint: #ede4ff;
+
+	--barium: #2fa84a;       /* apple-green flame */
+	--barium-lip: #1f7f36;
+	--barium-tint: #ddf5e2;
+
+	--strontium: #d93a31;    /* crimson flame — form errors only */
+	--strontium-lip: #a82820;
+	--strontium-tint: #ffe1de;
+
+	/* Neutrals */
+	--carbon: #3b2817;       /* all text, instead of black */
+	--regolith: #76603f;     /* secondary text */
+	--stardust: #f0e4c8;     /* borders and rules */
+	--cosmic-latte: #fff8e7; /* background — the average colour of the universe */
+	--white: #ffffff;        /* cards only */
+
+	/* Glow scale 1–7 — the energy check-in. Pale to full sodium; 6 and 7 differ by halo size, not by a darker core. Never a traffic light. */
+	--glow-1: #fff4d6;
+	--glow-2: #ffe9a8;
+	--glow-3: #ffdc75;
+	--glow-4: #ffcd47;
+	--glow-5: #ffc229;
+	--glow-6: #ffb81c;
+	--glow-7: #ffb81c;
+
+	/* Type */
+	--font-display: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+	--font-text: 'Nunito', system-ui, sans-serif;
+
+	/* Shape */
+	--radius: 16px;
+	--lip: 4px;
+}

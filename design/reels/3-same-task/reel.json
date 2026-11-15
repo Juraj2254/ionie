@@ -1,0 +1,254 @@
+{
+  "title": "Same task, different hour",
+  "look": {
+    "base": "explainer",
+    "palette": {
+      "bg": "#1E1409",
+      "sky": [
+        "#140D06",
+        "#1E1409",
+        "#2A1C10"
+      ],
+      "far": "#2A1C10",
+      "mid": "#3B2817",
+      "near": "#140D06",
+      "ground": "#2A1C10",
+      "ink": "#140D06",
+      "paper": "#FFF8E7",
+      "accent": "#FFB81C",
+      "accent2": "#8550F2",
+      "accent3": "#2FA84A",
+      "light": "#FFE9A8",
+      "rim": "#FFF8E7",
+      "text": "#FFF8E7",
+      "mars": "#C9643A"
+    },
+    "fonts": {
+      "hook": "Baloo2-ExtraBold.ttf",
+      "title": "Baloo2-ExtraBold.ttf",
+      "caption": "Nunito-ExtraBold.ttf",
+      "label": "Nunito-ExtraBold.ttf"
+    },
+    "captions": {
+      "style": "plain",
+      "size": 76,
+      "fill": "#FFF8E7",
+      "highlight": "#FFB81C",
+      "stroke": "#140D06",
+      "case": "none"
+    },
+    "post": {
+      "grain": 0.0,
+      "vignette": 0.25,
+      "bloom": 0.35
+    },
+    "music": "lofi"
+  },
+  "fps": 30,
+  "seed": 45,
+  "cast": {
+    "mia": {
+      "build": "slim",
+      "skin": "#E0B08A",
+      "hair": {
+        "style": "bob",
+        "color": "#2B1D14"
+      },
+      "top": "#8550F2",
+      "bottom": "#2A2F3A",
+      "shoes": "#140D06"
+    }
+  },
+  "hook": {
+    "text": "Your 3 pm brain is different.",
+    "to": 2.5,
+    "highlight": [
+      "3",
+      "pm"
+    ],
+    "y": 260
+  },
+  "beats": {
+    "twist": 14.6
+  },
+  "shots": [
+    {
+      "id": "slump",
+      "dur": 2.6,
+      "move": "push"
+    },
+    {
+      "id": "morning",
+      "dur": 3.0,
+      "move": "dolly-left",
+      "transition": "cut",
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "type"
+        }
+      ]
+    },
+    {
+      "id": "dip",
+      "dur": 2.8,
+      "move": "pull",
+      "transition": "cut",
+      "sfx": [
+        {
+          "t": 0.6,
+          "name": "pop"
+        },
+        {
+          "t": 1.1,
+          "name": "pop"
+        },
+        {
+          "t": 1.6,
+          "name": "pop"
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "dur": 2.8,
+      "move": "push",
+      "transition": "cut",
+      "sfx": [
+        {
+          "t": 0.6,
+          "name": "ding"
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "dur": 3.4,
+      "move": "still",
+      "transition": "whip",
+      "recipe": "list",
+      "with": {
+        "items": [
+          {
+            "icon": "bolt",
+            "text": "Peak → focus work"
+          },
+          {
+            "icon": "check",
+            "text": "Dip → easy tasks"
+          },
+          {
+            "icon": "bulb",
+            "text": "Recovery → ideas"
+          }
+        ],
+        "title": "Task × hour"
+      }
+    },
+    {
+      "id": "night",
+      "dur": 2.8,
+      "move": "push",
+      "transition": "flash"
+    },
+    {
+      "id": "yours",
+      "dur": 3.0,
+      "move": "still",
+      "transition": "cut",
+      "sfx": [
+        {
+          "t": 1.4,
+          "name": "chime"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "dur": 3.0,
+      "move": "pull",
+      "transition": "fade"
+    }
+  ],
+  "texts": [
+    {
+      "text": "Morning peak: do the focus work.",
+      "from": 2.7,
+      "to": 5.5,
+      "y": 260,
+      "highlight": [
+        "peak"
+      ]
+    },
+    {
+      "text": "After lunch, the dip: easy tasks.",
+      "from": 5.7,
+      "to": 8.3,
+      "y": 260,
+      "highlight": [
+        "dip"
+      ]
+    },
+    {
+      "text": "Evening: mood is back. Good for ideas.",
+      "from": 8.5,
+      "to": 11.1,
+      "y": 260,
+      "highlight": [
+        "ideas"
+      ]
+    },
+    {
+      "text": "But for about 1 in 5, it runs backwards.",
+      "from": 14.8,
+      "to": 17.3,
+      "y": 260,
+      "highlight": [
+        "backwards"
+      ]
+    },
+    {
+      "text": "Your order is your own.",
+      "from": 17.6,
+      "to": 20.3,
+      "y": 260,
+      "highlight": [
+        "own"
+      ]
+    }
+  ],
+  "music": {
+    "mood": "lofi",
+    "gain": -6
+  },
+  "sound": {
+    "beds": [
+      {
+        "name": "room",
+        "from": 0,
+        "to": 14.6,
+        "gain": -20
+      }
+    ],
+    "sfx": [
+      {
+        "t": 14.6,
+        "name": "swell",
+        "gain": -4
+      }
+    ]
+  },
+  "post": {
+    "caption": "Same task, different hour, different result. Most brains peak in the morning — about 1 in 5 run the other way. 🌙 (Pink, 2018, When)",
+    "hashtags": [
+      "#studytips",
+      "#productivity",
+      "#nightowl",
+      "#deepwork",
+      "#energylevels"
+    ],
+    "yt_title": "Your 3 pm brain is a different brain",
+    "alt": "Animated student at a desk at 10 am, 2 pm, 6 pm and 10 pm: focused in the morning, slumped after lunch, full of ideas in the evening; then a night owl working best at 10 pm, and a glowing mascot called ionie marking a later energy peak.",
+    "pinned": "Morning person or night owl?"
+  }
+}
