@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ionie — find when you glow</title>
+  <meta name="description" content="ionie learns when your energy peaks and tells you when to do the day's hardest task.">
+  <meta name="theme-color" content="#fff8e7">
+  <link rel="icon" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <meta property="og:title" content="ionie — find when you glow">
+  <meta property="og:description" content="ionie learns when your energy peaks and tells you when to do the day's hardest task.">
+  <meta property="og:image" content="https://ionie.io/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sodium: #ffb81c; --sodium-lip: #d98c00;
+      --carbon: #3b2817; --cosmic-latte: #fff8e7;
+      --font-display: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+      --font-text: 'Nunito', system-ui, sans-serif;
+      --radius: 16px; --lip: 4px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: var(--cosmic-latte); color: var(--carbon);
+      font: 700 1.125rem/1.5 var(--font-text);
+      display: grid; place-items: center; padding: 2rem 1.5rem;
+    }
+    main { max-width: 36rem; text-align: center; }
+    .mark { width: 96px; height: 96px; border-radius: 24px; }
+    h1 {
+      font: 800 clamp(2.5rem, 8vw, 4.5rem)/1.05 var(--font-display);
+      margin: 1.5rem 0 1rem; letter-spacing: -0.01em;
+    }
+    p { margin: 0 0 2rem; font-size: 1.25rem; }
+    .cta {
+      display: inline-block; min-height: 48px; padding: 0.875rem 2rem;
+      background: var(--sodium); color: var(--carbon);
+      font: 800 1.125rem/1.2 var(--font-text); text-decoration: none;
+      border-radius: var(--radius); box-shadow: 0 var(--lip) 0 var(--sodium-lip);
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+    .cta:hover { transform: translateY(-1px); box-shadow: 0 calc(var(--lip) + 1px) 0 var(--sodium-lip); }
+    .cta:active { transform: translateY(var(--lip)); box-shadow: 0 0 0 var(--sodium-lip); }
+    .cta:focus-visible { outline: 3px solid var(--carbon); outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) { .cta { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="mark" src="/icon.png" alt="" width="96" height="96">
+    <h1>Find when you glow.</h1>
+    <p>ionie learns when your energy peaks and tells you when to do the day's hardest task.</p>
+    <a class="cta" href="https://app.ionie.io">Open ionie</a>
+  </main>
+</body>
+</html>
