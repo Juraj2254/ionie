@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>Pčelica + ionie — skica spoja</title>
+<link rel="stylesheet" href="../brand/tokens.css">
+<style>
+	* { box-sizing: border-box; margin: 0; }
+	body { background: var(--cosmic-latte); color: var(--carbon); font: 600 17px/1.45 var(--font-text); padding: 48px; width: 1500px; }
+	h2 { font: 800 28px/1.1 var(--font-display); margin-bottom: 12px; }
+	.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+	.tile { background: var(--white); border: 2px solid var(--stardust); border-bottom-width: 6px; border-radius: 28px; padding: 28px; }
+	.label { display: inline-block; font: 900 12px/1 var(--font-text); letter-spacing: .1em; text-transform: uppercase; padding: 7px 11px; border-radius: 99px; margin-bottom: 12px; background: var(--sodium-tint); color: #8a5a00; }
+	.c12 { grid-column: span 12; } .c7 { grid-column: span 7; } .c5 { grid-column: span 5; } .c6 { grid-column: span 6; }
+	.hero { background: var(--carbon); color: var(--cosmic-latte); border: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+	.hero .word { font: 800 120px/0.9 var(--font-display); color: var(--sodium); }
+	.hero .tag { font: 800 36px/1.1 var(--font-display); margin: 12px 0 16px; }
+	.hero p { color: #e9dcbf; max-width: 560px; }
+	.states { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+	.states b { display: block; font: 800 22px/1 var(--font-display); }
+	.states span { font-size: 14px; color: var(--regolith); }
+	.voice { display: grid; gap: 12px; }
+	.bubble { border-radius: 20px; padding: 14px 16px; font-size: 16px; }
+	.yes { background: var(--sodium-tint); }
+	.no { background: var(--potassium-tint); color: var(--potassium-lip); }
+	.no s { color: var(--regolith); }
+	.hc-legend { display: flex; justify-content: space-between; font-size: 13px; color: var(--regolith); margin-top: 8px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+	<radialGradient id="halo"><stop offset="0" stop-color="#ffb81c" stop-opacity=".75"/><stop offset="1" stop-color="#ffb81c" stop-opacity="0"/></radialGradient>
+	<clipPath id="bodyclip"><rect x="-70" y="-42" width="140" height="84" rx="42"/></clipPath>
+</defs></svg>
+
+<div class="grid">
+	<section class="tile hero c12">
+		<div>
+			<div class="word">ionie</div>
+			<div class="tag">Pčelica nije pobjegla.<br>Kruži oko tvoje energije.</div>
+			<p>Mali elektron u znaku postaje pčela. Svjetleća kugla je tvoja energija, a pčela je ta koja uči kada svijetli najjače. To je Beling 1929.: pčele pamte doba dana.</p>
+		</div>
+		<svg viewBox="0 0 300 300" width="560" height="560" id="logo"></svg>
+	</section>
+
+	<section class="tile c7">
+		<span class="label">Lik · stanja prema skali 1–7</span>
+		<div class="states" id="states"></div>
+	</section>
+
+	<section class="tile c5">
+		<span class="label">Glas maskote</span>
+		<div class="voice">
+			<div class="bubble yes">„Med ti je najgušći oko 10 h. Čuvam ti tu ćeliju za prezentaciju.”</div>
+			<div class="bubble yes">„Danas je 2/7. U redu je, odmor je također podatak.”</div>
+			<div class="bubble no"><s>„Ovi podsjetnici očito ne rade.”</s> Duolingov ton krivnje ne preuzimamo. Mjerimo dobrobit, a pčela nikad ne posramljuje.</div>
+		</div>
+	</section>
+
+	<section class="tile c12">
+		<span class="label">Tjedni pregled · saće popunjeno medom</span>
+		<svg viewBox="0 0 1400 500" width="100%" id="comb"></svg>
+		<div class="hc-legend"><span>stupci: dani · redovi: jutro, sredina dana, poslijepodne, večer</span><span>bljeđe = manje energije · zlatno = više</span></div>
+	</section>
+</div>
+
+<script>
+const C = { carbon: '#3b2817', wingA: '#dcebff', wingB: '#c4dcfb', white: '#fff' };
+const GLOW = ['#fff4d6', '#ffe9a8', '#ffdc75', '#ffcd47', '#ffc229', '#ffb81c', '#ffb81c'];
+
+// Pčela: jedna kapsula (tijelo i glava u jednom, kao Duo), dvije pruge, dva krila, pill oči.
+function bee({ color = '#ffb81c', mood = 'calm', wings = 'up' } = {}) {
+	const wingRot = wings === 'down' ? [25, 45] : [-25, 10];
+	const eyes = [26, 48].map(x => `<rect x="${x}" y="-24" width="17" height="26" rx="8.5" fill="${C.white}"/>`).join('');
+	const pupils = [31, 53].map(x => `<rect x="${x}" y="-21" width="9" height="13" rx="4.5" fill="${C.carbon}"/><circle cx="${x + 6}" cy="-17" r="2" fill="${C.white}"/>`).join('');
+	let lids = '', mouth;
+	if (mood === 'sleepy') {
+		lids = `<rect x="22" y="-30" width="48" height="19" fill="${color}"/>`;
+		mouth = `<path d="M40 16 L52 16" stroke="${C.carbon}" stroke-width="4" stroke-linecap="round"/>`;
+	} else if (mood === 'happy') {
+		lids = `<rect x="22" y="-3" width="48" height="12" rx="6" fill="${color}"/>`;
+		mouth = `<path d="M34 10 Q46 26 58 10 Z" fill="#B03A3A"/><path d="M36 10 L56 10" stroke="${C.white}" stroke-width="4" stroke-linecap="round"/>`;
+	} else {
+		mouth = `<path d="M38 13 Q46 20 54 13" fill="none" stroke="${C.carbon}" stroke-width="4" stroke-linecap="round"/>`;
+	}
+	return `
+		<rect x="-40" y="-92" width="34" height="58" rx="17" fill="${C.wingB}" transform="rotate(${wingRot[0]} -23 -38)"/>
+		<rect x="-14" y="-96" width="34" height="62" rx="17" fill="${C.wingA}" transform="rotate(${wingRot[1]} 3 -38)"/>
+		<rect x="-70" y="-42" width="140" height="84" rx="42" fill="${color}"/>
+		<g clip-path="url(#bodyclip)"><rect x="-46" y="-50" width="17" height="100" rx="8" fill="${C.carbon}"/><rect x="-18" y="-50" width="17" height="100" rx="8" fill="${C.carbon}"/></g>
+		<path d="M40 -38 L48 -64" stroke="${C.carbon}" stroke-width="6" stroke-linecap="round"/><circle cx="48" cy="-66" r="7" fill="${C.carbon}"/>
+		<path d="M56 -34 L70 -56" stroke="${C.carbon}" stroke-width="6" stroke-linecap="round"/><circle cx="71" cy="-58" r="7" fill="${C.carbon}"/>
+		${eyes}${pupils}${lids}${mouth}`;
+}
+
+// Znak: kugla energije (bez lica: jedan lik je pčela), orbita, a na mjestu elektrona pčela.
+document.getElementById('logo').innerHTML = `
+	<circle cx="150" cy="150" r="148" fill="url(#halo)"/>
+	<ellipse cx="150" cy="156" rx="132" ry="45" fill="none" stroke="#ffb81c" stroke-width="7" stroke-linecap="round" opacity=".55" transform="rotate(-18 150 156)"/>
+	<circle cx="150" cy="150" r="70" fill="#ffb81c"/>
+	<g transform="translate(262 104) scale(.42) rotate(-28)">${bee({ mood: 'happy' })}</g>`;
+
+document.getElementById('states').innerHTML = [
+	[1, 'sleepy', 'down', 'Potpuno iscrpljen'],
+	[4, 'calm', 'up', 'Mirno'],
+	[7, 'happy', 'up', 'Potpuno odmoran'],
+].map(([lvl, mood, wings, txt]) => `
+	<div><svg viewBox="-130 -140 260 240" width="250">
+		<circle cx="0" cy="-10" r="${36 + lvl * 10}" fill="url(#halo)" opacity="${0.15 + lvl * 0.12}"/>
+		<rect x="-56" y="58" width="112" height="14" rx="7" fill="#f0e4c8"/>
+		<g transform="translate(-6 0)">${bee({ color: GLOW[lvl - 1], mood, wings })}</g>
+	</svg><b>${lvl}</b><span>${txt}</span></div>`).join('');
+
+// Saće: 7 dana × 4 dijela dana, ispuna prema razini energije (izmišljeni primjer).
+const week = [
+	[5, 6, 4, 6, 5, 3, 4],
+	[3, 4, 3, 4, 3, 4, 5],
+	[2, 3, 2, 2, 3, 5, 5],
+	[3, 2, 4, 3, 2, 6, 4],
+];
+const hex = (cx, cy, r) => Array.from({ length: 6 }, (_, i) => {
+	const a = Math.PI / 180 * (60 * i - 30);
+	return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+}).join(' ');
+const R = 64, W = Math.sqrt(3) * R, X0 = (1400 - 7.5 * W) / 2 + W / 2;
+let comb = '';
+week.forEach((row, r) => row.forEach((lvl, d) => {
+	const cx = X0 + d * W + (r % 2) * W * 0.5;
+	const cy = 70 + r * R * 1.5;
+	const fill = GLOW[lvl - 1];
+	comb += `<polygon points="${hex(cx, cy, R - 9)}" fill="${fill}" stroke="${fill}" stroke-width="8" stroke-linejoin="round"/>`;
+	if (r === 0 && d === 1) comb += `<g transform="translate(${cx - 4} ${cy + 6}) scale(.42)">${bee({ mood: 'happy' })}</g>`;
+}));
+comb += ['Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub', 'Ned'].map((t, d) => `<text x="${X0 + d * W + W * 0.25}" y="488" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="18" fill="#76603f">${t}</text>`).join('');
+document.getElementById('comb').innerHTML = comb;
+</script>
+</body>
+</html>

@@ -35,3 +35,24 @@ yarn-error.log*
 ~$*.docx
 ~$*.doc
 *.tmp
+
+# Workspace task caches
+.turbo/
+*.tsbuildinfo
+.expo/
+
+# Generated server-only backend bundle (ADR 0006)
+/apps/mobile/.server/
+
+# Browser automation artefacts
+.playwright-mcp/
+
+# Raw participant data — never committed (AGENTS.md, "Where new work goes")
+thesis/istrazivanje/sirovi-podaci/
+
+# Python caches
+__pycache__/
+
+# Regenerable media and build output (design/reels/*/scenes.py and the wireframe build recreate them)
+design/reels/*/audio/*.wav
+design/wireframe/dist-single/

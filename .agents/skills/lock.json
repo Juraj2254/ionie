@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "skills": {
+    "repo-sync": {
+      "source": "https://github.com/Juraj2254/healthcare-hackaton-idea",
+      "source_path": ".bb/skills/repo-sync",
+      "revision": "e91f1939034570fd4b700da225b1d6cd59747fe0",
+      "local_modifications": "none"
+    },
+    "duolingo-character-style": { "source": "unknown", "source_path": ".agents/skills/duolingo-character-style", "revision": "unrecorded — provenance not yet verified" },
+    "rossark-motion-skill": { "source": "unknown", "source_path": ".agents/skills/rossark-motion-skill", "revision": "unrecorded — provenance not yet verified" },
+    "supabase": { "source": "unknown", "source_path": ".agents/skills/supabase", "revision": "unrecorded — provenance not yet verified" }
+  }
+}

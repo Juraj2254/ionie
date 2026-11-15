@@ -1,5 +1,7 @@
 # Goal chain for this project
 
+> **Superseded 26. 10. 2026.** Obrazac za prijavu teme je problemska izjava; lanac ciljeva ispod više nije preduvjet izradi. Vidi `thesis/PLAN.md` §8.
+
 `/goal` sets a completion condition; after every turn a small fast model reads the transcript and decides whether it holds. "No" makes Claude keep working without you re-prompting. "Yes" clears the goal.
 
 **One goal per session.** Run these in order, as separate sessions. Do not set a later goal before the earlier one's output file exists.

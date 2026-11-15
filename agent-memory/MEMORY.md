@@ -1,0 +1,26 @@
+# Project memory
+
+Durable context for Juraj and his agents. Session records under `sessions/` hold task details; Git holds exact diffs. Project rules and the thesis context live in `AGENTS.md`.
+
+## Project
+
+- Owner: Juraj Vešligaj (`Juraj2254`). Thesis: workday planning by energy levels; brand ionie.
+- Remote: private `https://github.com/Juraj2254/ionie-thesis`, created 15 Nov 2026; existing 12 commits pushed. Must stay private (JMBAG, participant data). The older empty public repo `Juraj2254/Energy-planner-on-steroids` is unused.
+
+## Durable decisions
+
+- 15 Nov 2026: adopted the `repo-sync` workflow from the Healthcare Hackaton repo. Skills live in `.agents/skills/` (`skills/` is a symlink), provenance in `skills/lock.json`. `AGENTS.md` is canonical, `CLAUDE.md` points to it. Juraj pre-authorised routine commits and pushes to `main` for every completed atomic change.
+- Language rule (Juraj, 15 Nov 2026): language follows the reader. Croatian only for what the committee, mentor or research participants read, and it lives in `thesis/`; everything else (code, docs, memory, README, research/analysis notes, product, brand) is English, with English file names. Exception: `design/wireframe/` board content is Croatian (for chapter 2.3). Full rule and the "where new work goes" table in `AGENTS.md`.
+- Repo structure (15 Nov 2026): short root `README.md`; `thesis/README.md` indexes the Croatian side; superseded material lives in `archive/` with `archive/README.md`; raw participant data goes to the git-ignored `thesis/istrazivanje/sirovi-podaci/`.
+
+- 15 Nov 2026: Juraj took over the Healthcare Hackathon (Dozy) tech stack and process. Canonical app is `apps/mobile` (Expo SDK 58, Expo Router) + `apps/backend` (Hono) in a pnpm 12.18.0/Turborepo workspace with `packages/contracts|decisions|ui-tokens`. The Vite `app/` was removed (engine → `packages/decisions`, RLS test → `apps/backend`); `v0/` is superseded. Stack and reasons: `docs/architecture/tech-stack.md`, ADRs 0001–0008.
+- Database (Juraj, 15 Nov): Supabase stays, **behind Hono**. The app holds no keys; the backend uses the publishable key and forwards each participant's token so RLS applies. Secret keys are refused. Local secrets in the ignored root `.env` (moved from the old `app/.env.local`).
+- `docs/developer-guide.md` is the living developer documentation: every code/app change updates it in the same commit (sections, change-log row, "Last reviewed"). New technology needs an ADR in `docs/architecture/decisions/` plus a tech-stack update.
+- Not yet done (15 Nov): migration `supabase/migrations/20261115000000_check_ins_energy.sql` is unapplied (Supabase MCP unauthenticated), so `POST /api/me/check-ins` fails against the live DB until it runs; Vercel project not created (workspace not yet committed/pushed); sign-in (ADR 0004) and reminders/scheduler (ADR 0005) are proposed only.
+- Participants get the Expo web export (Vercel, fra1, `app.ionie.io` planned); Expo Go is for development. Vercel lessons from the hackathon: Hobby rate-limits after many pushes; commits by authors without Vercel access are rejected.
+
+- 15 Nov 2026: literature check (`thesis/literatura-provjera.md`): all 9 topic-form sources still hold, but cover only ch. 2.1–2.2 and 3.4/3.6. Chapter 4 (main focus) had no source; 16 Crossref-verified candidates proposed, not yet accepted by Juraj or the mentor. Every new source must pass a Crossref/catalogue check before it enters the thesis.
+
+## Open questions
+
+- Personas (4), accessibility as the leading design constraint, and a possible AI / TypeSafe Jev role are being defined with Juraj (session 15 Nov). `thesis/PLAN.md` §3 currently says the recommendation logic uses no AI.
