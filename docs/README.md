@@ -26,7 +26,7 @@ Start here to find any document outside `thesis/`. Documents inside `thesis/` ar
 | [../thesis/zapis-ui.md](../thesis/zapis-ui.md) | AI-use log for the authorship statement |
 | [../thesis/istrazivanje/](../thesis/istrazivanje/) | Research package: survey, protocol, questionnaires, data and analysis sheets |
 | [../thesis/mentor-metodologija.md](../thesis/mentor-metodologija.md) | Methodology notes for the mentor |
-| [../thesis/literatura-provjera.md](../thesis/literatura-provjera.md) | Which topic-form sources still hold, gaps per chapter, verified candidate sources |
+| [../thesis/izvori.md](../thesis/izvori.md) | Verified sources: each project claim, the source that proves it, evidence strength, ready Harvard list |
 
 ## Research and brand
 
