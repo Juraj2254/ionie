@@ -17,7 +17,7 @@ corepack pnpm --filter @ionie/mobile web                        # browser on :80
 
 ## Web deployment
 
-`vercel.json` builds the backend bundle, then the web export into `dist`, in region fra1. `api/index.js` loads the server-only bundle from `.server/api.cjs` (generated, ignored). The Vercel project (from `Juraj2254/ionie-thesis`) is not created yet: see [ADR 0006](../../docs/architecture/decisions/0006-deployment.md).
+`vercel.json` builds the backend bundle, then the web export into `dist`, in region fra1. `api/index.js` loads the server-only bundle from `.server/api.cjs` (generated, ignored). The Vercel project `ionie-app` deploys `main` of `Juraj2254/ionie` to <https://app.ionie.io> ([ADR 0006](../../docs/architecture/decisions/0006-deployment.md)).
 
 ## Check
 

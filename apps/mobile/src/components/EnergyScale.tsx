@@ -5,7 +5,7 @@ import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 const values = Array.from({ length: ENERGY_MAX - ENERGY_MIN + 1 }, (_, i) => ENERGY_MIN + i);
 
-/** FZ2: one 1–7 energy row with described end points (PLAN O3). */
+/** FR2: one 1–7 energy row with described end points. */
 export function EnergyScale({ label, value, onChange }: { label: string; value: number | null; onChange: (value: number) => void }) {
   return (
     <View accessibilityRole="radiogroup" accessibilityLabel={label} style={styles.group}>

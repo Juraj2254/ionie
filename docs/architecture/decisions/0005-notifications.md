@@ -5,7 +5,7 @@
 
 ## Context
 
-FZ3 and FZ9 require two daily reminders (10:00 and 16:00) and a reminder for the recommended slot. Participants use the web build (ADR 0001). The hackathon (its ADR 0020) sent Web Push from a stateless Vercel route with `web-push` and VAPID keys, but never chose a scheduler, so it could only send reminders a few seconds ahead. Web apps cannot schedule local notifications.
+FR3 and FR9 require two daily reminders (10:00 and 16:00) and a reminder for the recommended slot. Participants use the web build (ADR 0001). The hackathon (its ADR 0020) sent Web Push from a stateless Vercel route with `web-push` and VAPID keys, but never chose a scheduler, so it could only send reminders a few seconds ahead. Web apps cannot schedule local notifications.
 
 ## Decision (proposed)
 

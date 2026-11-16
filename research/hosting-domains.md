@@ -78,7 +78,7 @@ DNS translates a human-readable domain name into the address of the server that 
 
 ## Recommended architecture for you
 
-For your thesis MVP, I’d use this:
+For the MVP, I’d use this:
 
 
 | Part | Recommended place | Why |
@@ -164,7 +164,7 @@ That is the lowest-complexity option. Only create `app.yourbrand.com` if you pre
 
 Open the CyberFolks client panel and check the exact hosting package name and its domain quota. The practical decision depends on one thing: **does the plan include additional domains, or only the primary domain plus unlimited subdomains?** CyberFolks clearly supports adding additional domains through cPanel, but its public documentation does not prove your specific package’s quota.[^1]
 
-For your thesis, I’d choose **one domain + `app.` subdomain**, rather than two separate domains.
+For ionie, I’d choose **one domain + `app.` subdomain**, rather than two separate domains.
 <span style="display:none">[^10][^11][^12][^13][^14][^15][^7][^8][^9]</span>
 
 <div align="center">⁂</div>

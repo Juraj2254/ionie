@@ -11,8 +11,8 @@ create table if not exists public.waitlist (
 	email                text        not null,
 	would_try_october    boolean     not null default false,
 	consent              boolean     not null,
-	-- Which consent wording this person actually agreed to. Ethics approval is
-	-- still open; if the committee requires different text later, this column is
+	-- Which consent wording this person actually agreed to. Consent wording may
+	-- still change; if it does, this column is
 	-- the only way to tell the two groups apart. It cannot be backfilled.
 	consent_text_version text        not null,
 	source               text,

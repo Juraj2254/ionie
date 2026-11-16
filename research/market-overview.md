@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-Digital products focused on burnout prevention, energy management, and workplace wellbeing form a fast‑growing subsegment of the broader wellness and employee‑experience markets.[^1][^2][^3] Offerings range from consumer self‑help apps to enterprise platforms with analytics and HR integrations, with increasing use of AI, daily check‑ins, and micro‑interventions specifically designed for knowledge workers and professionals.[^4][^5][^6] For your planned thesis project and global business, this market provides both strong demand tailwinds and a crowded, somewhat fragmented competitive landscape where clear positioning around “energy‑centric” design could be differentiated.
+Digital products focused on burnout prevention, energy management, and workplace wellbeing form a fast‑growing subsegment of the broader wellness and employee‑experience markets.[^1][^2][^3] Offerings range from consumer self‑help apps to enterprise platforms with analytics and HR integrations, with increasing use of AI, daily check‑ins, and micro‑interventions specifically designed for knowledge workers and professionals.[^4][^5][^6] For ionie as a product, this market provides both strong demand tailwinds and a crowded, somewhat fragmented competitive landscape where clear positioning around “energy‑centric” design could be differentiated.
 
 ## 1. Macro Market Size and Growth
 
@@ -124,7 +124,7 @@ A large portion of burnout‑focused products sell to employers, insurers, and b
 - Apps like IvyMindCare, Mind Pulse, WellWise, Workplace Wellness, FitPros, and MyWorkBALANCE provide employer dashboards and team‑level analytics, with employees accessing mobile or web companions under company accounts.[^13][^14][^16][^20][^6]
 - BOA (Burnout Aid) is explicitly marketed as a B2B solution for company‑level burnout prevention using CBT modules.[^11]
 
-This model is attractive for a thesis project about professional burnout: employers pay for licenses, and employees benefit from structured programmes and energy diagnostics.
+This model is attractive for a product about professional burnout: employers pay for licenses, and employees benefit from structured programmes and energy diagnostics.
 
 ### 4.3 Hybrid Models: Web + Mobile
 
@@ -157,7 +157,7 @@ The following high‑level table summarises representative apps focused on burno
 
 Recent years have seen burnout framed less as an individual weakness and more as a systemic and organisational problem, pushing companies to adopt formal tools.[^2][^23] Employee wellbeing platforms and burnout‑analytics apps explicitly position themselves as productivity and retention solutions, not mere wellness perks.[^20][^6]
 
-This supports a thesis and product narrative that treating energy management as part of work design is strategically valuable, particularly for knowledge workers.
+This supports a product narrative that treating energy management as part of work design is strategically valuable, particularly for knowledge workers.
 
 ### 6.2 Movement from Generic Wellness to Contextual Work‑Day Tools
 
@@ -174,9 +174,9 @@ Because many tools monitor mood and mental health, privacy and ethical design ar
 
 - IvyMindCare and similar platforms emphasise anonymised team‑level dashboards and privacy‑preserving analytics for HR, preventing individual‑level surveillance.[^6][^22]
 
-Any product you design should explicitly address privacy, data control, and opt‑in design, which can be an interesting focus in your thesis discussion.
+Any product in this space should explicitly address privacy, data control, and opt‑in design.
 
-## 7. Implications for Your Thesis Project
+## 7. Implications for ionie
 
 ### 7.1 Differentiation Space
 
@@ -193,15 +193,15 @@ However, there is still room for a product that:
 - Bridges **individual and organisational views** without compromising privacy—personal energy dashboard plus anonymised team signals.
 - Focuses on **micro‑decisions during the workday** (what to drop, when to rest, how to adjust workload) rather than only education or generic exercises.
 
-### 7.2 Thesis Angles You Could Explore
+### 7.2 Angles Worth Exploring
 
-Potential academic or practical angles include:
+Potential product and research angles include:
 
 - Comparative analysis of burnout‑prevention app designs and their theoretical frameworks (CBT, JD‑R model, self‑determination theory, etc.) using examples like Bonsai, Neboo, and IvyMindCare.[^10][^4][^6][^18]
 - UX and behavioural design principles for energy‑centric workplace apps—how daily check‑in flows, micro‑interventions, and analytics are presented to avoid guilt or surveillance while encouraging healthy change.[^5][^6][^22]
 - Business‑model evaluation: D2C vs B2B2C vs pure B2B and implications for adoption, engagement, and impact, drawing on the mix of consumer apps and enterprise platforms.[^13][^14][^16][^20][^11]
 
-This market overview should give you a solid starting point to refine your concept, position your thesis, and decide whether you focus on designing a new solution, evaluating existing ones, or building a prototype.
+This market overview is a starting point to refine the concept and its positioning.
 
 ---
 

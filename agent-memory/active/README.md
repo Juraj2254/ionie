@@ -7,7 +7,7 @@ File name: `$BB_THREAD_ID.md` in bb, otherwise `AGENT-TIMESTAMP.md`. Content:
 ```
 agent: claude-code (model)
 task: one line
-paths: AGENTS.md, thesis/grada/
+paths: apps/mobile/src/app/, docs/developer-guide.md
 since: 2026-11-15T17:20Z
 ```
 

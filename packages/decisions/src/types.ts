@@ -3,7 +3,7 @@
  *
  * No Croatian strings here or anywhere else in this directory. Reasons are
  * returned as structured data and rendered by the UI through i18n, so the
- * engine stays language-agnostic (CONTEXT.md §2).
+ * engine stays language-agnostic.
  */
 
 /** What kind of work is being recommended. */
@@ -12,11 +12,11 @@ export type TaskType = 'deep' | 'shallow' | 'admin' | 'recovery'
 /**
  * Circadian phase, after Pink (2018): peak, trough, rebound.
  *
- * LIMITATION, carried into Ch 2.4: Pink describes this ordering for morning
+ * LIMITATION, stated in the docs: Pink describes this ordering for morning
  * and intermediate chronotypes, roughly four in five people. Evening types run
  * closer to the reverse. Phase 0 assumes the common pattern and does not ask
- * for chronotype, which is a known weakness for the nightlife segment in
- * research/audience-research.md §3. Do not present it as universal.
+ * for chronotype, which is a known weakness for evening-type users (desk
+ * audience research, July 2026). Do not present it as universal.
  */
 export type Phase = 'peak' | 'trough' | 'rebound' | 'night'
 
@@ -45,7 +45,7 @@ export interface Reason {
 
 export interface Recommendation {
   taskType: TaskType
-  /** Which rule fired. Stored per recommendation so Ch 3 can report frequencies. */
+  /** Which rule fired. Stored per recommendation so pilot results can report frequencies. */
   ruleId: string
   /** Modifiers applied after the matched rule, e.g. sleep demotion. */
   modifiers: string[]
@@ -54,7 +54,7 @@ export interface Recommendation {
   reasons: Reason[]
 }
 
-/** A rule in the table. Declarative so the table can be printed into the thesis. */
+/** A rule in the table. Declarative so the table can be published in the docs. */
 export interface Rule {
   id: string
   /** Short English label for documentation. UI never renders this. */

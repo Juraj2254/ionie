@@ -1,56 +1,41 @@
 # Documentation index
 
-Start here to find any document outside `thesis/`. Documents inside `thesis/` are Croatian and indexed in [`thesis/README.md`](../thesis/README.md); everything else is English (language rule in [`AGENTS.md`](../AGENTS.md)). Every new document gets a row here or there.
+Start here to find any document in this repository. Everything is English (language rule in [`AGENTS.md`](../AGENTS.md)). Every new document gets a row here.
 
-## Build the app (English)
+## Product
 
 | Document | Use it for |
 |---|---|
-| [developer-guide.md](developer-guide.md) | Living rules: research constraints, architecture, API, screens, FZ status, recommendation logic, data, accessibility, checklist, change log |
+| [product/requirements.md](product/requirements.md) | What ionie must do: FR1–FR12, product decisions, known risks |
+| [product/pilot-study.md](product/pilot-study.md) | The 17-day pilot the app must implement: calendar, time windows, recommendation rules v1, instrument text, data and deletion, code status |
+
+## Build the app
+
+| Document | Use it for |
+|---|---|
+| [developer-guide.md](developer-guide.md) | Living rules: product constraints, architecture, API, screens, FR status, recommendation logic, data, accessibility, React rules, checklist, change log |
 | [architecture/tech-stack.md](architecture/tech-stack.md) | Technology per area with resolved versions, what matches and differs from the hackathon, risks, rejected options |
 | [architecture/decisions/](architecture/decisions/README.md) | One record per technical decision (0001–0010) |
 | [../apps/mobile/README.md](../apps/mobile/README.md) | Run the Expo app on a phone or in the browser, web export |
 | [../apps/mobile/AGENTS.md](../apps/mobile/AGENTS.md) | Expo instructions and React rules for agents |
 | [../apps/backend/README.md](../apps/backend/README.md) | Run and configure the Hono API, tests, Vercel bundle |
+| [../apps/landing/README.md](../apps/landing/README.md) | The static landing page on ionie.io |
 | [../packages/README.md](../packages/README.md) | Shared contracts, decisions and tokens |
 | [../supabase/](../supabase/) | Schema, RLS policies, migrations |
-
-## Thesis (Croatian)
-
-| Document | Use it for |
-|---|---|
-| [../thesis/prijava-teme.md](../thesis/prijava-teme.md) | Approved topic form, the source of truth |
-| [../thesis/PLAN.md](../thesis/PLAN.md) | Working plan: FZ1–FZ12, study design, decisions O1–O12, deviation log |
-| [../thesis/poglavlja/](../thesis/poglavlja/README.md) | Chapter text: Juraj's, and agent drafts on request |
-| [../thesis/grada/](../thesis/grada/README.md) | Agent-prepared material per chapter (bullets, sources, numbers) and the chapter → files map |
-| [../thesis/zapis-ui.md](../thesis/zapis-ui.md) | AI-use log for the authorship statement |
-| [../thesis/istrazivanje/](../thesis/istrazivanje/) | Research package: survey, protocol, questionnaires, data and analysis sheets |
-| [../thesis/mentor-metodologija.md](../thesis/mentor-metodologija.md) | Methodology notes for the mentor |
-| [../thesis/izvori.md](../thesis/izvori.md) | Verified sources: each project claim, the source that proves it, evidence strength, ready Harvard list |
 
 ## Research and brand
 
 | Document | Use it for |
 |---|---|
 | [../research/market-overview.md](../research/market-overview.md) | Market and competitor research (not audience research) |
-| [../research/audience-research.md](../research/audience-research.md) | Audience research notes |
+| [../research/competitors/](../research/competitors/) | Competitor screenshots |
+| [../analysis/focuzed-teardown.md](../analysis/focuzed-teardown.md) | Teardown of the closest competitor, Focuzed |
 | [../research/brand-story.md](../research/brand-story.md) | ionie "Energy Levels" brand story |
-| [../research/newsletter-tooling.md](../research/newsletter-tooling.md) | Open-source newsletter tooling for after the study: listmonk, SES, React Email, GIF animation rules, costs, metrics |
+| [../research/newsletter-tooling.md](../research/newsletter-tooling.md) | Newsletter tooling for after the pilot: Brevo, listmonk, SES, React Email, GIF rules, costs, metrics |
 | [../research/hosting-domains.md](../research/hosting-domains.md) | Settled hosting and domain setup |
 | [../design/brand/tokens.css](../design/brand/tokens.css) | Canonical brand tokens |
-
-## Design
-
-| Document | Use it for |
-|---|---|
-| [../design/wireframe/README.md](../design/wireframe/README.md) | Phase-0 planning board (board content Croatian, for chapter 2.3) |
-| [../design/survey-visuals/README.md](../design/survey-visuals/README.md) | Survey intro video and section images |
-
-## Archive
-
-| Document | Use it for |
-|---|---|
-| [../archive/README.md](../archive/README.md) | What was superseded, by what, and when |
+| [../design/app-icons/](../design/app-icons/) | App icon source and exports |
+| [../design/reels/bible.md](../design/reels/bible.md) | Reel series rules; one folder per video |
 
 ## Project memory
 

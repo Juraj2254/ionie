@@ -2,7 +2,7 @@
 
 **Source:** 19 screenshots captured 10 August 2026, Android, free trial through to expiry.
 **Status:** PRIMARY EVIDENCE — direct observation of a competitor product, not a secondary source.
-**Purpose:** design input for Ch 2.3 (funkcionalni zahtjevi) and Ch 2.4 (logika preporuke); funnel analysis for Ch 4.1–4.2.
+**Purpose:** design input for the functional requirements and the recommendation logic; funnel analysis for acquisition and channels.
 
 ---
 
@@ -42,7 +42,7 @@ A separate pricing screen adds manufactured scarcity: *"Earlybird lifetime deal.
 
 The trial expires into a hard gate: *"Trial ended. Upgrade to continue."*
 
-**Funnel anatomy:** value proposition → problem elicitation → manufactured insight → anxiety → transformation promise → scarcity → paywall. This is a textbook conversion sequence and it is directly analysable in Ch 4.1.
+**Funnel anatomy:** value proposition → problem elicitation → manufactured insight → anxiety → transformation promise → scarcity → paywall. This is a textbook conversion sequence, worth analysing before ionie designs its own acquisition funnel.
 
 ---
 
@@ -58,7 +58,7 @@ This is exactly the transparent explanation the project requires — the reasoni
 
 **It also gives away the game.** Sunset time plus wake time plus circadian rhythm is a formula, not a model. The product markets itself as an "AI productivity coach" while showing the user a deterministic rule.
 
-That observation is worth a paragraph in Ch 2.4: **a transparent rules engine is not a downgrade from AI — in this category it is what is already happening underneath the branding.** The difference is disclosure.
+That observation is worth stating in the product docs: **a transparent rules engine is not a downgrade from AI — in this category it is what is already happening underneath the branding.** The difference is disclosure.
 
 ---
 
@@ -77,7 +77,7 @@ Nearly every constraint in the project's own guidance is violated somewhere in t
 | "LIMIT 100. **98 LEFT**" | No manufactured scarcity |
 | Paywall before first use | Free for participants; the study is not a business |
 
-The efficacy-claims row matters most. This project's whole reason for existing is to *measure* whether energy-matched scheduling moves WHO-5 and Karolinska scores. Focuzed asserts the numbers; the thesis has to earn them, and report them even if they come out flat.
+The efficacy-claims row matters most. This project's whole reason for existing is to *measure* whether energy-matched scheduling moves WHO-5 and Karolinska scores. Focuzed asserts the numbers; ionie has to earn them in the pilot study, and report them even if they come out flat.
 
 ---
 
@@ -95,13 +95,13 @@ This converts the project's differentiation from a positioning claim into a stru
 |---|---|---|
 | Energy signal | Inferred from wearable/health data | Self-reported, daily |
 | Works without hardware | No — degrades to sample data | Yes |
-| Recommendation basis | Marketed as AI, shown as a formula | Stated as rules, published in Ch 2.4 |
+| Recommendation basis | Marketed as AI, shown as a formula | Stated as rules, published in the docs |
 | Daily ritual | None | The whole product |
 | Cost to participant | $9.99/mo after trial | Free |
 
-CLAUDE.md's two-questions rule still applies: this is a defensible **thesis** differentiation. Whether it is a defensible business is a separate question this document does not answer.
+The two-questions rule still applies: this is a defensible **research** differentiation. Whether it is a defensible business is a separate question this document does not answer.
 
-**4. A concrete intervention vocabulary exists and is worth borrowing.** Focuzed's circadian tools screen splits actions into *Stimulators* (caffeine, cold shower, stretch, light snack, walking) and *Soothers* (dim lights, sunlight). Useful as a recommendation vocabulary — and it aligns with the finding in `research/audience-research.md` §4 that movement worked for people where meditation did not.
+**4. A concrete intervention vocabulary exists and is worth borrowing.** Focuzed's circadian tools screen splits actions into *Stimulators* (caffeine, cold shower, stretch, light snack, walking) and *Soothers* (dim lights, sunlight). Useful as a recommendation vocabulary — and it aligns with earlier desk audience research (July 2026) in which movement worked for people where meditation did not.
 
 ---
 
@@ -115,7 +115,7 @@ Derived from the above, not copied from it.
 | **Daily entry** | One Karolinska question | Ten seconds. Nothing else on screen. The thing Focuzed does not have |
 | **Recommendation** | Suggestion + a "BASED ON" block | Pattern from screen 7. Stores the `rule_id` that fired |
 | **Adherence** | Did you do it then? Yes / No / Partly | Next session. The only place behaviour change is observed |
-| **WHO-5** | Twice — baseline and end of week 3 | Pending mentor confirmation |
+| **WHO-5** | Twice — baseline and end of the study | Instrument text confirmed before the pilot starts |
 
 No task list. No timeline. No integrations. No pomodoro. The app recommends a *type* of work; it does not manage the work.
 

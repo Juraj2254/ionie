@@ -1,7 +1,7 @@
--- FZ2 (thesis/PLAN.md §3): a check-in rates cognitive and physical energy on
--- 1–7, several times a day; Karolinska (1–9) is asked only on study days 1–3
--- and 12–14; sleep quality is no longer collected (the topic form does not
--- mention it). Existing rows keep their values. NOT YET APPLIED to the
+-- FR2 (docs/product/requirements.md): a check-in rates cognitive and physical energy on
+-- 1–7, several times a day; Karolinska (1–9) is asked only on pilot-study
+-- measurement days; sleep quality is no longer collected (not in the
+-- requirements). Existing rows keep their values. NOT YET APPLIED to the
 -- Supabase project: run it in the SQL editor, then re-run the RLS test.
 
 alter table public.check_ins

@@ -7,7 +7,7 @@ import { Button } from '@/components/Button';
 import { EnergyScale } from '@/components/EnergyScale';
 
 /**
- * FZ2 energy check-in. Not yet sent to the backend: sign-in (FZ1) comes first,
+ * FR2 energy check-in. Not yet sent to the backend: sign-in (FR1) comes first,
  * then POST /api/me/check-ins. See docs/developer-guide.md §3.
  */
 export default function CheckIn() {

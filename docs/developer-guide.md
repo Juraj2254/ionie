@@ -1,31 +1,31 @@
 # ionie developer guide
 
-How the thesis app is built and which rules keep it valid as a research instrument. The process is the one used for the Healthcare Hackathon app (Dozy): one living guide, decision records, project memory in the repository and one commit per atomic change.
+How the ionie app is built and which rules keep it valid during the pilot study. The process is the one used for the Healthcare Hackathon app (Dozy): one living guide, decision records, project memory in the repository and one commit per atomic change.
 
 **Status:** living document. Every change to the code or the app updates the affected sections in the same commit. See [Keep this guide current](#keep-this-guide-current).
 
 | | |
 |---|---|
 | Product | ionie: several short energy check-ins a day → individual energy pattern → recommended time slot for the day's most important task |
-| Role | Research instrument for the thesis (14-day longitudinal study), not a commercial product |
+| Stage | Pilot: a 17-day study with real users ([pilot-study.md](product/pilot-study.md)); built to continue as a product afterwards |
 | Platform | Expo SDK 58 app; participants use the web export, developers use Expo Go |
 | AI models | None ([ADR 0008](architecture/decisions/0008-no-ai-model.md)) |
-| Source of truth | `thesis/prijava-teme.md`, then `thesis/PLAN.md` (FZ1–FZ12, §4 study design) |
+| Source of truth | [product/requirements.md](product/requirements.md) (FR1–FR12), then [product/pilot-study.md](product/pilot-study.md) |
 | Last reviewed | 2026-11-16 |
 
 ## 1. Rules that constrain the code
 
-These come from the approved topic form, thesis/PLAN.md and the research design. Code must not break them.
+These come from the product requirements and the pilot-study protocol. Code must not break them.
 
 1. **Measurements are never edited.** Check-ins, WHO-5, Karolinska and adherence answers are insert-only. There is no UPDATE or DELETE policy on measurement tables, and the app offers no edit. An edited answer would silently corrupt the research record.
 2. **Out-of-range input is rejected, never clamped.** Zod schemas in `packages/contracts` and the engine both throw or return 400.
-3. **Days 1–3 show no recommendations** (FZ12). `showsRecommendations(day)` in `packages/decisions` is the only switch. Day 1 is the enrolment date, never the first check-in.
-4. **Karolinska only on days 1–3 and 12–14**, at the same time slots (`asksKss(day)`).
+3. **Days 1–3 show no recommendations** (FR12). `showsRecommendations(day)` in `packages/decisions` is the only switch. Day 1 is the enrolment date, never the first check-in.
+4. **Karolinska on the measurement days (1–3 and 15–17)**, in the same time windows (`asksKss(day)`; the code still says 12–14, see [pilot-study.md](product/pilot-study.md#status-in-the-code-16-nov-2026)).
 5. **Only the two WHO-5s are mandatory.** Daily use is optional and measured (H3), so the app must never block or nag beyond the two reminders.
-6. **Every recommendation stores its rule id** (`rule_id`) so chapter 3 can report frequencies.
-7. **Rules, not models.** Recommendation logic is pure, deterministic and printable in chapter 2.4.
-8. **No health claims.** Nothing may suggest detection, diagnosis, screening or treatment. No severity or risk language (`research/audience-research.md`).
-9. **No gamification during the study** (rewards, streaks). It would mix with the effect of the recommendation (PLAN O1).
+6. **Every recommendation stores its rule id** (`rule_id`) so pilot results can report how many recommendations rested on the user's own data.
+7. **Rules, not models.** Recommendation logic is pure, deterministic and publishable.
+8. **No health claims.** Nothing may suggest detection, diagnosis, screening or treatment. No severity or risk language.
+9. **No gamification during the study** (rewards, streaks). It would mix with the effect of the recommendation.
 10. **Language split.** Product UI is English. Research items inside the app (Karolinska item, adherence question, WHO-5 if in-app) stay Croatian for instrument validity.
 
 ## 2. Architecture
@@ -68,42 +68,42 @@ Every `/api/me/*` request verifies the token with Supabase Auth and runs the que
 
 | Route | Screen | What it does |
 |---|---|---|
-| `/` (`src/app/index.tsx`) | Energy check-in | Two 1–7 scales (mental, physical) with "Drained" and "Fully rested" end labels, glow colours from `ui-tokens`, Save validates with `CheckInRequest`. Not yet sent to the backend, because sign-in (FZ1) does not exist. |
+| `/` (`src/app/index.tsx`) | Energy check-in | Two 1–7 scales (mental, physical) with "Drained" and "Fully rested" end labels, glow colours from `ui-tokens`, Save validates with `CheckInRequest`. Not yet sent to the backend, because sign-in (FR1) does not exist. |
 
 Components: `EnergyScale` (radio group, 44 pt targets, haptic tick on native, 6 and 7 differ by halo scale, not colour), `Button` (sodium face, darker lip, carbon text).
 
 ### Functional requirements status
 
-| FZ | Requirement (PLAN §3) | Status |
+| FR | Requirement ([requirements](product/requirements.md)) | Status |
 |---|---|---|
-| FZ1 | Registration, sign-in, consent | Proposed, ADR 0004 |
-| FZ2 | Check-in: cognitive and physical 1–7, Karolinska as research item, ≤ 15 s | Screen and API done; KSS item, sending and migration pending |
-| FZ3 | Reminders 10:00 and 16:00, extra check-in any time | Proposed, ADR 0005 |
-| FZ4 | Most important task, one line | Contract `DailyTaskRequest` only |
-| FZ5 | Recommended slot with "Based on …" | Slot logic not built (see §4) |
-| FZ6 | Individual energy profile per day part | Not started |
-| FZ7 | One-tap adherence question | Contract `AdherenceRequest` only |
-| FZ8 | Weekly summary on days 7 and 14 | Not started |
-| FZ9 | Personalised notifications | Proposed, ADR 0005 |
-| FZ10 | WHO-5 at T0 and T1 | Contract `Who5Request` and `who5Percent` |
-| FZ11 | Usage log with timestamps | Contract `UsageEvent` only |
-| FZ12 | Study phase per participant | Done: `studyDay`, `studyPhase`, `showsRecommendations`, `asksKss` |
+| FR1 | Registration, sign-in, consent | Proposed, ADR 0004 |
+| FR2 | Check-in: cognitive and physical 1–7, Karolinska as research item, ≤ 15 s | Screen and API done; KSS item, sending and migration pending |
+| FR3 | Reminders 10:00 and 16:00, extra check-in any time | Proposed, ADR 0005 |
+| FR4 | Most important task, one line | Contract `DailyTaskRequest` only |
+| FR5 | Recommended slot with "Based on …" | Slot logic not built (see §4) |
+| FR6 | Individual energy profile per day part | Not started |
+| FR7 | One-tap adherence question | Contract `AdherenceRequest` only |
+| FR8 | Weekly summary (pilot: days 7 and 14) | Not started |
+| FR9 | Personalised notifications | Proposed, ADR 0005 |
+| FR10 | WHO-5 at T0 and T1 | Contract `Who5Request` and `who5Percent` |
+| FR11 | Usage log with timestamps | Contract `UsageEvent` only |
+| FR12 | Pilot phase per participant | Done for the old 14-day version: `studyDay`, `studyPhase`, `showsRecommendations`, `asksKss`; 17 days pending |
 
 ## 4. Recommendation logic
 
 `packages/decisions` holds two things:
 
-- `study.ts` (FZ12): study day from the enrolment date, phase (`baseline` days 1–3, `active` 4–14, `finished`), KSS days. Tested in `study.test.ts`.
-- `engine.ts`: the earlier rule table R1–R7 (task type for the current moment from KSS, sleep quality and Pink's phases), moved unchanged from the old `app/`. **PLAN §3 replaces it** with time-slot logic; only `phaseFor()` stays, as the cold-start curve.
+- `study.ts` (FR12): pilot day from the enrolment date, phase (`baseline` days 1–3, `active`, `finished`), Karolinska days. Tested in `study.test.ts`. **Still the 14-day version**; [pilot-study.md](product/pilot-study.md) requires 17 days with Karolinska on days 1–3 and 15–17 before 22 Nov 2026.
+- `engine.ts`: the earlier rule table R1–R7 (task type for the current moment from KSS, sleep quality and Pink's phases), kept from the first prototype. The slot logic below replaces it; only `phaseFor()` may stay as a reference curve.
 
-Slot logic to build (PLAN §3, "Logika preporuke termina"):
+Slot logic to build (rules v1, [pilot-study.md](product/pilot-study.md#recommendation-rules-v1-pilot)):
 
-1. Blocks: morning 8–12, midday 12–15, afternoon 15–19, evening 19–22.
-2. Average cognitive energy per block over the last 14 days.
-3. Recommend the highest block, only if it has at least three records.
-4. Not enough records: default curve after Pink (2018), `phaseFor()`.
-5. Current cognitive energy ≤ 2 in the recommended block: move to the next best block and say so.
-6. Store the applied rule id with every recommendation.
+1. All valid check-ins from day 1 to yesterday; a check-in counts only inside its window (morning 08:00–12:59, afternoon 13:00–19:59, first one per window).
+2. Average cognitive energy per window.
+3. Both windows have at least 2 values and differ by at least 0.5: recommend the higher block (morning 09:00–12:00, afternoon 14:00–17:00).
+4. Difference below 0.5: morning block, rule "tie".
+5. A window with fewer than 2 values: morning block, rule "not enough data".
+6. Store both averages, the counts, the rule id and the shown text with every recommendation.
 
 When the slot logic lands, delete R1–R7 and its tests in the same commit and update this section.
 
@@ -111,10 +111,10 @@ When the slot logic lands, delete R1–R7 and its tests in the same commit and u
 
 - Schema: `supabase/schema.sql` (profiles, check_ins, recommendations, adherence, who5_responses, consents; RLS "own rows" select/insert only). `supabase/waitlist.sql` is the landing waitlist.
 - Migrations: `supabase/migrations/`. `20261115000000_check_ins_energy.sql` adds `cognitive_energy`, `physical_energy`, `source` and makes `kss` and `sleep_quality` nullable. **Not applied yet**; until it is, `POST /api/me/check-ins` fails with 500 against the live database.
-- Still to add (PLAN §3): `daily_tasks`, `usage_events`, slot fields on `recommendations`.
+- Still to add ([pilot-study.md](product/pilot-study.md)): `daily_tasks`, `usage_events`, slot fields on `recommendations` (both averages, value counts, rule, shown text).
 - RLS is tested end to end in `apps/backend/src/rls.integration.test.ts` with two real accounts and the publishable key. It skips without credentials. Run it after every schema change:
   `cd apps/backend && node --env-file=../../.env node_modules/vitest/vitest.mjs run src/rls.integration.test.ts`
-- Participant data leaves the phone only to the backend and Supabase. No analytics SDK, no model provider.
+- Participant data leaves the phone only to the backend and Supabase. Pilot data is deleted after the analysis (by 30 Sep 2027); a production launch uses a new Supabase project ([pilot-study.md](product/pilot-study.md#data-and-privacy)). No analytics SDK, no model provider.
 
 ## 6. Accessibility
 
@@ -164,7 +164,7 @@ If a bug appears only in the built app, switch the compiler off in `app.json` an
 | <https://app.ionie.io> | `ionie-app` | `apps/mobile` (web export) + `apps/backend` (`/api/*`) |
 | <https://ionie.io> (`www` redirects) | `ionie-landing` | `apps/landing/public` |
 
-A push to `main` deploys only the project whose files changed; thesis and docs commits deploy nothing (skip rules in [ADR 0006](architecture/decisions/0006-deployment.md)). When the app starts using a new folder, add it to the `ignoreCommand` paths in `apps/mobile/vercel.json`, or its changes will not deploy.
+A push to `main` deploys only the project whose files changed; docs-only commits deploy nothing (skip rules in [ADR 0006](architecture/decisions/0006-deployment.md)). When the app starts using a new folder, add it to the `ignoreCommand` paths in `apps/mobile/vercel.json`, or its changes will not deploy.
 
 ## Keep this guide current
 
@@ -192,7 +192,8 @@ A commit that changes app behaviour without updating this guide is incomplete.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-11-16 | Repository is now product-only (`Juraj2254/ionie`): requirements FR1–FR12 and the pilot-study protocol moved into `docs/product/`; §1, §3 and §4 now follow them (17-day pilot, morning/afternoon slot rules; `study.ts` update pending) | The product must be able to continue after the pilot; the old plan lived outside this repository |
 | 2026-11-16 | React Compiler switched on, lint fails on warnings, React Compiler hook rules and a local Reanimated `.get()`/`.set()` rule as errors, manual memoization and class components banned, React rules for agents in `apps/mobile/AGENTS.md` (ADR 0010) | Agents write all the code; Juraj chose to close React's traps instead of rewriting the app in Svelte, which has no mature native path to the app stores |
-| 2026-11-15 | Vercel skips unneeded deployments: `apps/landing` joined the pnpm workspace (affected-project skipping) and both projects got an `ignoreCommand` based on `VERCEL_GIT_PREVIOUS_SHA` | Hobby limit of 100 deployments a day; thesis and docs commits should not rebuild the app |
+| 2026-11-15 | Vercel skips unneeded deployments: `apps/landing` joined the pnpm workspace (affected-project skipping) and both projects got an `ignoreCommand` based on `VERCEL_GIT_PREVIOUS_SHA` | Hobby limit of 100 deployments a day; docs-only commits should not rebuild the app |
 | 2026-11-15 | Domains live: `ionie.io` + `www` (new static `apps/landing`) and `app.ionie.io` (Expo web export + API) as two Git-connected Vercel projects; production `ALLOWED_ORIGINS` set | Juraj bought `ionie.io` and asked for the landing and app domains |
 | 2026-11-15 | Took over the hackathon process and stack: pnpm/Turborepo workspace, Expo SDK 58 app with the check-in screen, Hono backend with Supabase store and `POST /api/me/check-ins`, `contracts`/`decisions`/`ui-tokens` packages, Vercel config, ADRs 0001–0008, this guide, project memory and repo-sync skill. Removed the Vite `app/`; moved its engine and RLS test. App icon and favicon set to V4 "Skok energije" | Juraj asked for the hackathon process, its exact tech stack and exact documentation |

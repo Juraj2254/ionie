@@ -5,7 +5,7 @@
 
 ## Context
 
-FZ1 needs participant registration and sign-in with consent. Supabase Auth is already configured, with "Confirm email" turned off (the RLS test depends on that). ADR 0003 keeps Supabase keys off the client. The hackathon planned an own account with an e-mail one-time code; it never implemented sign-in.
+FR1 needs participant registration and sign-in with consent. Supabase Auth is already configured, with "Confirm email" turned off (the RLS test depends on that). ADR 0003 keeps Supabase keys off the client. The hackathon planned an own account with an e-mail one-time code; it never implemented sign-in.
 
 ## Decision (proposed)
 

@@ -6,7 +6,7 @@
 
 ## Context
 
-The chapter 4 plan includes a newsletter (e-bilten) as a retention tactic after the study. Options compared in `research/newsletter-tooling.md`: Brevo only, listmonk with Brevo SMTP, listmonk with Amazon SES, and Pardot. Juraj wants creative, animated newsletters to lists with the least setup, and did not want to send from Gmail.
+The marketing plan includes a newsletter as a retention tactic after the pilot. Options compared in `research/newsletter-tooling.md`: Brevo only, listmonk with Brevo SMTP, listmonk with Amazon SES, and Pardot. Juraj wants creative, animated newsletters to lists with the least setup, and did not want to send from Gmail.
 
 ## Decision
 
@@ -18,7 +18,7 @@ The chapter 4 plan includes a newsletter (e-bilten) as a retention tactic after 
 
 ## Rules that stay in force
 
-- No marketing e-mail to study participants during the 14-day study; study consent is not newsletter consent (GDPR).
+- No marketing e-mail to pilot participants during the pilot; pilot consent is not newsletter consent (GDPR).
 - Brand newsletters are English; anything to participants is Croatian.
 
 ## Open (proposed, needs Juraj's confirmation)

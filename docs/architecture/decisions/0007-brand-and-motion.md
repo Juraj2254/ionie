@@ -17,4 +17,4 @@ The brand is ionie, "Energy Levels" (`research/brand-story.md`), with canonical 
 ## Consequences
 
 - App icon: V4 "Skok energije" (chosen 26 Oct 2026), copied from `design/app-icons/ios/v4-skok-1024.png` to `apps/mobile/assets/icon.png` and used as the web favicon. Android adaptive layers and the presence states in `design/app-icons/v4-stanja/` are not wired yet.
-- Gamification is out of scope during the study (PLAN O1); motion must not reward streaks.
+- Gamification is out of scope during the pilot ([requirements](../../product/requirements.md#product-decisions)); motion must not reward streaks.

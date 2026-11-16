@@ -3,16 +3,16 @@
  *
  * Pure functions, no side effects, no I/O, no randomness. Given the same
  * check-in it always returns the same recommendation — which is what makes it
- * inspectable in a viva and reportable in Ch 2.4.
+ * inspectable and publishable in the product docs.
  *
  * The explanation is a first-class return value, not something the UI derives
- * afterwards (CONTEXT.md §6). Every recommendation carries the reasons that
+ * afterwards. Every recommendation carries the reasons that
  * produced it.
  */
 
 import type { CheckIn, Phase, Reason, Recommendation, Rule, TaskType } from './types'
 
-/** Karolinska bands. Kept as named constants so Ch 2.4 can cite the cut-points. */
+/** Karolinska bands. Kept as named constants so the docs can cite the cut-points. */
 export const KSS_ALERT_MAX = 5
 export const KSS_SLEEPY_MIN = 8
 
@@ -23,7 +23,7 @@ export const SLEEP_POOR_MAX = 2
  * Clock hour to circadian phase, after Pink (2018).
  *
  * Boundaries are deliberate round numbers rather than fitted values — there is
- * no participant data yet to fit them to. Ch 2.4 should say so plainly.
+ * no participant data yet to fit them to. The docs should say so plainly.
  */
 export function phaseFor(at: Date): Phase {
   const h = at.getHours()
@@ -88,7 +88,7 @@ export const RULES: Rule[] = [
 /**
  * Modifier M1 — poor sleep demotes deep work to shallow.
  *
- * Rationale for Ch 2.4: the Croatian occupational-health literature describes
+ * Rationale: the Croatian occupational-health literature describes
  * the progression as energy depletion first, then chronic fatigue, then sleep
  * problems, then attention and concentration difficulties. Self-reported poor
  * sleep is therefore treated as reduced capacity for demanding work even when
@@ -130,7 +130,7 @@ export function recommend(checkIn: CheckIn): Recommendation {
 
   // The table is exhaustive over the four phases, so this cannot happen. It is
   // an assertion rather than a fallback: a silent default would hide a gap in
-  // the table, and the table is the thesis contribution.
+  // the table, and the table is the product's core logic.
   if (!matched) {
     throw new Error(`No rule matched (kss=${checkIn.kss}, phase=${phase}). Rule table has a gap.`)
   }

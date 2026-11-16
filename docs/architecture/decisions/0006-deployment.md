@@ -1,7 +1,7 @@
 # 0006. Git-driven Vercel deployment
 
 - Status: Accepted; implemented 2026-11-15
-- Repository: private `Juraj2254/ionie-thesis`, branch `main`
+- Repository: private `Juraj2254/ionie`, branch `main`
 - Date: 2026-11-15
 
 ## Context
@@ -12,7 +12,7 @@ The hackathon deployed the Expo web export and the Hono API as one Vercel projec
 
 - One Vercel project with **Root Directory `apps/mobile`**, "include files outside the root directory" enabled, `ENABLE_EXPERIMENTAL_COREPACK=1` so the pnpm pin applies. Build settings live in `apps/mobile/vercel.json`: frozen-lockfile install, `pnpm --filter @ionie/backend build:vercel`, then `EXPO_NO_DOTENV=1 expo export --platform web`, output `dist`, region **fra1** (Frankfurt), `/api/*` rewritten to the function, everything else to `index.html`.
 - `apps/backend/build-vercel.mjs` bundles the backend into `apps/mobile/.server/api.cjs` (ignored by Git). `apps/mobile/api/index.js` loads it. Secrets are read from Vercel environment variables at runtime and never inlined.
-- Production follows the `main` branch of `Juraj2254/ionie-thesis`.
+- Production follows the `main` branch of `Juraj2254/ionie`.
 - **Domains (implemented 15 Nov 2026).** `ionie.io` was bought through Vercel and uses Vercel DNS (team `jurajvesligaj-7481's projects`, `team_fe0qn2XLKilWGIajFnANS9wJ`; auto-renew on, $46/year after the first year). Two Git-connected projects:
 
 | Project | Root directory | Domains | Notes |
@@ -26,7 +26,7 @@ The hackathon deployed the Expo web export and the Hono API as one Vercel projec
 
 - **Skipping unneeded deployments (15 Nov 2026).** Hobby allows 100 deployments a day and one build at a time; every push used to deploy both projects. Two layers now prevent that:
   1. Vercel's affected-project skipping (on for both projects). `apps/landing` has a `package.json` and is in `pnpm-workspace.yaml`, so a change inside the workspace deploys only the projects it affects. **Skipped deployments do not count against the limit.**
-  2. `ignoreCommand` in each `vercel.json`: the build is cancelled when nothing in the project's paths changed since the last successful deployment (`VERCEL_GIT_PREVIOUS_SHA`). This catches changes outside the workspace (`thesis/`, `docs/`, `agent-memory/`), which Vercel treats as global. **Cancelled builds still count against the limit** but use no build time. If the previous SHA is missing, the build runs.
+  2. `ignoreCommand` in each `vercel.json`: the build is cancelled when nothing in the project's paths changed since the last successful deployment (`VERCEL_GIT_PREVIOUS_SHA`). This catches changes outside the workspace (`docs/`, `research/`, `agent-memory/`), which Vercel treats as global. **Cancelled builds still count against the limit** but use no build time. If the previous SHA is missing, the build runs.
   - App paths: `apps/mobile`, `apps/backend`, `packages/`, root `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`. Landing path: `apps/landing`. Add a path here and in `apps/mobile/vercel.json` when the app starts depending on a new folder.
   - To force a build anyway: redeploy in the Vercel dashboard with "Use project's Ignore Build Step" unchecked.
 - Keep the GitHub repository private.

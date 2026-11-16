@@ -2,19 +2,19 @@
 
 - Status: Accepted
 - Date: 2026-11-15
-- Supersedes: thesis/PLAN.md decision O1 (React 19 + Vite PWA, 26 Oct 2026)
+- Supersedes: the first plan (React 19 + Vite PWA, 26 Oct 2026)
 
 ## Context
 
-On 15 Nov 2026 Juraj asked to take over the process and the exact tech stack of the Healthcare Hackathon app (Dozy, `Juraj2254/healthcare-hackaton-idea`). That app is an Expo SDK 58 / React Native 0.88 app that ships to phones through Expo Go and to the public as a static web export on Vercel. The thesis app so far was a Vite scaffold with a rules engine and a Supabase schema; no screens had been built, so switching cost little.
+On 15 Nov 2026 Juraj asked to take over the process and the exact tech stack of the Healthcare Hackathon app (Dozy, `Juraj2254/healthcare-hackaton-idea`). That app is an Expo SDK 58 / React Native 0.88 app that ships to phones through Expo Go and to the public as a static web export on Vercel. The ionie app so far was a Vite scaffold with a rules engine and a Supabase schema; no screens had been built, so switching cost little.
 
-The topic form does not name a platform. Participants need the app on their own phones for 14 days (thesis/PLAN.md §4).
+Pilot participants need the app on their own phones for the whole pilot ([pilot-study.md](../../product/pilot-study.md)). Store builds for Google Play and the App Store come later from the same code base.
 
 ## Decision
 
 - **Expo SDK 58**, React Native 0.88 (New Architecture), React 19.3, TypeScript strict, **Expo Router** with routes in `apps/mobile/src/app/`. Versions are the hackathon's, pinned to the same ranges.
 - Development: Expo Go on a real phone (`pnpm mobile`, `--tunnel` when the phone is on another network).
-- Participants: the **web export** (`expo export --platform web`) served from Vercel, as in the hackathon. Native store builds through EAS stay optional; they need an Apple developer account and review time that the study timeline does not include.
+- Participants: the **web export** (`expo export --platform web`) served from Vercel, as in the hackathon. Native store builds through EAS stay optional; they need an Apple developer account and review time that the pilot timeline does not include.
 - Add Expo modules with `npx expo install` so versions stay SDK-compatible. Read `apps/mobile/AGENTS.md` before touching Expo APIs.
 
 Dropped from the earlier O1 stack: Vite, TanStack Router, Zustand, TanStack Query, Tailwind v4, Motion, Howler.js, vite-plugin-pwa, Playwright as the end-to-end tool.

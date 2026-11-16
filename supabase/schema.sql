@@ -1,13 +1,13 @@
--- Schema for the research instrument.
+-- Schema for the ionie app and its pilot study.
 --
 -- Run in the Supabase SQL editor. supabase/waitlist.sql is separate and covers
--- the landing page; this file covers the study itself.
+-- the landing page; this file covers the app.
 --
 -- Two things drive the design:
 --
 --   1. Normalised and source-agnostic. Wearable-derived columns exist but stay
 --      NULL in Phase 0, so a later data source only has to fill them in rather
---      than force a migration (CONTEXT.md §6).
+--      than force a migration.
 --   2. Every participant reads and writes only their own rows. Analysis happens
 --      with the service role, never from the browser.
 
@@ -49,7 +49,7 @@ create table if not exists public.check_ins (
 
 	-- Stored explicitly rather than derived from created_at at analysis time:
 	-- participants are all in Croatia but the client clock is what determined
-	-- the circadian phase, and Ch 3 has to be able to reproduce the reasoning.
+	-- the circadian phase, and pilot analysis has to reproduce the reasoning.
 	local_hour            smallint not null check (local_hour between 0 and 23),
 	created_at            timestamptz not null default now()
 );
@@ -67,7 +67,7 @@ create table if not exists public.recommendations (
 	user_id       uuid not null references auth.users on delete cascade,
 
 	task_type     text not null check (task_type in ('deep', 'shallow', 'admin', 'recovery')),
-	-- Which rule fired, and which modifiers applied. Ch 3 reports frequencies
+	-- Which rule fired, and which modifiers applied. Pilot results report frequencies
 	-- from these, so the engine's decision is reconstructable after the fact.
 	rule_id       text not null,
 	modifiers     text[] not null default '{}',
@@ -93,7 +93,7 @@ create table if not exists public.adherence (
 -- ---------------------------------------------------------------------------
 -- WHO-5 — pre/post outcome measure
 -- ---------------------------------------------------------------------------
--- Instrument still pending mentor confirmation (see thesis/mentor-upit-instrumenti.md).
+-- Instrument text is confirmed before the pilot starts (docs/product/pilot-study.md).
 -- Items are stored individually rather than pre-summed so scoring can be
 -- corrected later without re-collecting.
 

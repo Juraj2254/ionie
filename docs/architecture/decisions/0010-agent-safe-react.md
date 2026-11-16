@@ -6,7 +6,7 @@
 
 ## Context
 
-AI agents write all of the app's code. On 16 Nov 2026 Juraj considered rewriting the app in Svelte, after a video argued that Svelte's HTML-like syntax gives agents fewer traps than React hooks. The rewrite was rejected: Svelte has no mature path to native iOS and Android builds (Capacitor wraps a web view; Svelte Native has a small community). Expo already builds for the web, Google Play and the App Store from one code base (ADR 0001). The rewrite would also have threatened the 22 Nov deadline for the study (thesis/PLAN.md §6).
+AI agents write all of the app's code. On 16 Nov 2026 Juraj considered rewriting the app in Svelte, after a video argued that Svelte's HTML-like syntax gives agents fewer traps than React hooks. The rewrite was rejected: Svelte has no mature path to native iOS and Android builds (Capacitor wraps a web view; Svelte Native has a small community). Expo already builds for the web, Google Play and the App Store from one code base (ADR 0001). The rewrite would also have threatened the 22 Nov deadline for the pilot ([pilot-study.md](../../product/pilot-study.md)).
 
 The video's real problem still applies, so this record keeps React and closes its traps instead. The most common agent mistakes in React are manual memoization with wrong dependencies, effects that copy state, components declared inside components, impure renders and, with Reanimated, reading `.value` during render.
 

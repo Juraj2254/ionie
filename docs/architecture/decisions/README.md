@@ -1,6 +1,6 @@
 # Architecture decision records
 
-One file per decision. Each record states the context, the decision, the consequences and the date. The process is copied from the Healthcare Hackathon project (Dozy), where it was first used.
+One file per decision. Each record states the context, the decision, the consequences and the date. The process is copied from the Healthcare Hackathon project (Dozy), where it was first used. On 16 Nov 2026 the wording of records 0001–0009 was adjusted when the repository became product-only (references now point to `docs/product/`); no decision changed.
 
 ## Rules
 

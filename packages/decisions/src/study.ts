@@ -1,5 +1,5 @@
 /**
- * FZ12: study phase per participant (thesis/PLAN.md §4).
+ * FR12: pilot-study phase per participant (docs/product/pilot-study.md).
  *
  * Day 1 is the enrolment date (profiles.cohort_start_date), never the first
  * check-in, so a late first entry cannot shift the schedule.

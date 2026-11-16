@@ -1,6 +1,6 @@
 # ionie tech stack
 
-The chosen technology for every part of the thesis app, why, and what was rejected. The stack and the process are taken over from the Healthcare Hackathon app (Dozy), adjusted only where the thesis needs something the hackathon did not have. Each choice has a decision record in [`decisions/`](decisions/). The [developer guide](../developer-guide.md) holds the coding rules.
+The chosen technology for every part of the ionie app, why, and what was rejected. The stack and the process are taken over from the Healthcare Hackathon app (Dozy), adjusted only where ionie needs something the hackathon did not have. Each choice has a decision record in [`decisions/`](decisions/). The [developer guide](../developer-guide.md) holds the coding rules.
 
 **Last reviewed:** 2026-11-16. Resolved versions are from `pnpm-lock.yaml` on that date.
 
@@ -37,7 +37,7 @@ The chosen technology for every part of the thesis app, why, and what was reject
  Supabase: Auth + Postgres (supabase/schema.sql, supabase/migrations/)
         ▲
         │  service role, trusted machine only
- Chapter 3 analysis (export, thesis/istrazivanje/Podaci i analiza.xlsx)
+ Pilot analysis (pseudonymised export)
 ```
 
 The app holds no keys. The backend holds the Supabase URL and publishable key. Only the analysis machine ever uses the service role.
@@ -48,12 +48,12 @@ Expo SDK 58 with the same package ranges, Expo Router in `src/app/`, pnpm 12.18.
 
 ## Different from the hackathon, and why
 
-| Hackathon | Thesis | Why |
+| Hackathon | ionie | Why |
 |---|---|---|
 | No database; plan for PostgreSQL + Drizzle + Better Auth | Supabase behind Hono | Study data must live on a server; RLS already verified (Juraj, 15 Nov) |
-| Anthropic SDK, Claude Sonnet 5.5 | No model | PLAN §3: transparent rules, printable in chapter 2.4 |
-| Stateless Web Push, no scheduler | Stored subscriptions and a scheduler (proposed) | Reminders at fixed times (FZ3) |
-| VAPID keys in a tracked `.env` | `.env` ignored, `.env.example` tracked | Thesis repo rule: secrets never committed |
+| Anthropic SDK, Claude Sonnet 5.5 | No model | Transparent rules, publishable in the docs ([0008](decisions/0008-no-ai-model.md)) |
+| Stateless Web Push, no scheduler | Stored subscriptions and a scheduler (proposed) | Reminders at fixed times (FR3) |
+| VAPID keys in a tracked `.env` | `.env` ignored, `.env.example` tracked | Repository rule: secrets never committed |
 | Montserrat bundled as TTF files | Baloo 2 and Nunito from `@expo-google-fonts` | Brand decision 26 Oct; same `expo-font` loading |
 | NFC, three.js/WebGPU, Hyper3D, watch apps, `expo-image-picker`, `expo-sqlite`, `expo-speech` | Not adopted | No functional requirement needs them |
 | Biome and Maestro named in the ADR | Expo ESLint, no device tests yet | The hackathon code itself used Expo ESLint |
@@ -70,9 +70,9 @@ Expo SDK 58 with the same package ranges, Expo Router in `src/app/`, pnpm 12.18.
 
 | Option | Why not |
 |---|---|
-| Keep the Vite PWA (PLAN O1) | Juraj chose the hackathon stack on 15 Nov 2026 |
+| Keep the Vite PWA (first plan, 26 Oct) | Juraj chose the hackathon stack on 15 Nov 2026 |
 | App calling Supabase directly | Breaks the hackathon rule that keys and data pass through the backend |
-| Native store builds for the study | Apple developer account and review time; web export reaches every participant |
+| Native store builds for the pilot | Apple developer account and review time; web export reaches every participant |
 | A language model for recommendations | Not explainable as printed rules; adds a data processor to the consent |
 
 ## Sources

@@ -31,7 +31,7 @@ yarn-error.log*
 # Claude local settings (machine-specific permissions)
 .claude/settings.local.json
 
-# Thesis working files — keep drafts, drop artefacts
+# Office working files — drop lock files and artefacts
 ~$*.docx
 ~$*.doc
 *.tmp
@@ -47,8 +47,9 @@ yarn-error.log*
 # Browser automation artefacts
 .playwright-mcp/
 
-# Raw participant data — never committed (AGENTS.md, "Where new work goes")
-thesis/istrazivanje/sirovi-podaci/
+# Raw participant data — never committed
+sirovi-podaci/
+participant-data/
 
 # Python caches
 __pycache__/

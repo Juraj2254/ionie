@@ -37,7 +37,7 @@ export function createApp(options: { store: Store | null; origins?: string[] }) 
     await next();
   });
 
-  // FZ2: energy check-in.
+  // FR2: energy check-in.
   app.post('/api/me/check-ins', async (c) => {
     let raw: unknown;
     try { raw = await c.req.json(); } catch { return c.json(fail('invalid'), 400); }

@@ -1,7 +1,7 @@
 # Brand story — "Energy Levels"
 
 **Date:** 26 Oct 2026 · **Status:** working direction, replaces the bee territory in `archive/brand-bee-territory.md`
-**Language:** the brand is English. The thesis text stays Croatian (faculty rule).
+**Language:** the brand is English.
 
 ---
 
@@ -9,7 +9,7 @@
 
 > **In physics, "energy levels" are real.** Push an atom's electrons to a higher level and they fall back giving off light of one exact colour. Sodium glows yellow, potassium lilac, barium green. The colour tells you what the atom is and how much energy it had.
 
-The approved thesis title is *planning the workday by users' **energy levels***. The brand takes that phrase literally. Your energy has levels too, and the product reads them the way scientists read light.
+The product plans *the workday by users' **energy levels***. The brand takes that phrase literally. Your energy has levels too, and the product reads them the way scientists read light.
 
 Every colour in the palette is a real emission colour, and every one has a verified story behind it.
 
