@@ -11,7 +11,7 @@
     "web": "expo start --web",
     "export:web": "expo export --platform web",
     "typecheck": "tsc --noEmit",
-    "lint": "expo lint"
+    "lint": "expo lint --max-warnings 0"
   },
   "dependencies": {
     "@expo-google-fonts/baloo-2": "^0.4.0",

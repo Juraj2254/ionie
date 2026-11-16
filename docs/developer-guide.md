@@ -11,7 +11,7 @@ How the thesis app is built and which rules keep it valid as a research instrume
 | Platform | Expo SDK 58 app; participants use the web export, developers use Expo Go |
 | AI models | None ([ADR 0008](architecture/decisions/0008-no-ai-model.md)) |
 | Source of truth | `thesis/prijava-teme.md`, then `thesis/PLAN.md` (FZ1–FZ12, §4 study design) |
-| Last reviewed | 2026-11-15 |
+| Last reviewed | 2026-11-16 |
 
 ## 1. Rules that constrain the code
 
@@ -147,6 +147,16 @@ cd apps/mobile && EXPO_NO_DOTENV=1 corepack pnpm exec expo export --platform web
 
 For screen changes also open the web export (or Expo Go) and check the screen on a 390 × 844 viewport. For schema changes run the RLS test.
 
+### Writing React
+
+Agents write all of the app's code, so the React setup is built to catch their usual mistakes ([ADR 0010](architecture/decisions/0010-agent-safe-react.md)):
+
+- The **React Compiler** is on (`experiments.reactCompiler` in `apps/mobile/app.json`). It memoizes components and hooks, so `useMemo`, `useCallback` and `memo` are banned by lint.
+- **Lint fails on any warning** (`expo lint --max-warnings 0`). The React Compiler rules from `eslint-plugin-react-hooks` 7 are errors, and so is the local rule `ionie/reanimated-get-set` (Reanimated shared values use `.get()` / `.set()`, never `.value`).
+- The ten rules and the "read the installed source" habit are in `apps/mobile/AGENTS.md`. Claude Code loads them through `apps/mobile/CLAUDE.md`.
+
+If a bug appears only in the built app, switch the compiler off in `app.json` and reproduce the bug before changing code.
+
 ### Deployed URLs
 
 | URL | Vercel project | Source |
@@ -182,6 +192,7 @@ A commit that changes app behaviour without updating this guide is incomplete.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-11-16 | React Compiler switched on, lint fails on warnings, React Compiler hook rules and a local Reanimated `.get()`/`.set()` rule as errors, manual memoization and class components banned, React rules for agents in `apps/mobile/AGENTS.md` (ADR 0010) | Agents write all the code; Juraj chose to close React's traps instead of rewriting the app in Svelte, which has no mature native path to the app stores |
 | 2026-11-15 | Vercel skips unneeded deployments: `apps/landing` joined the pnpm workspace (affected-project skipping) and both projects got an `ignoreCommand` based on `VERCEL_GIT_PREVIOUS_SHA` | Hobby limit of 100 deployments a day; thesis and docs commits should not rebuild the app |
 | 2026-11-15 | Domains live: `ionie.io` + `www` (new static `apps/landing`) and `app.ionie.io` (Expo web export + API) as two Git-connected Vercel projects; production `ALLOWED_ORIGINS` set | Juraj bought `ionie.io` and asked for the landing and app domains |
 | 2026-11-15 | Took over the hackathon process and stack: pnpm/Turborepo workspace, Expo SDK 58 app with the check-in screen, Hono backend with Supabase store and `POST /api/me/check-ins`, `contracts`/`decisions`/`ui-tokens` packages, Vercel config, ADRs 0001–0008, this guide, project memory and repo-sync skill. Removed the Vite `app/`; moved its engine and RLS test. App icon and favicon set to V4 "Skok energije" | Juraj asked for the hackathon process, its exact tech stack and exact documentation |

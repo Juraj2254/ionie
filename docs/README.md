@@ -8,9 +8,9 @@ Start here to find any document outside `thesis/`. Documents inside `thesis/` ar
 |---|---|
 | [developer-guide.md](developer-guide.md) | Living rules: research constraints, architecture, API, screens, FZ status, recommendation logic, data, accessibility, checklist, change log |
 | [architecture/tech-stack.md](architecture/tech-stack.md) | Technology per area with resolved versions, what matches and differs from the hackathon, risks, rejected options |
-| [architecture/decisions/](architecture/decisions/README.md) | One record per technical decision (0001–0008) |
+| [architecture/decisions/](architecture/decisions/README.md) | One record per technical decision (0001–0010) |
 | [../apps/mobile/README.md](../apps/mobile/README.md) | Run the Expo app on a phone or in the browser, web export |
-| [../apps/mobile/AGENTS.md](../apps/mobile/AGENTS.md) | Expo-specific instructions for agents |
+| [../apps/mobile/AGENTS.md](../apps/mobile/AGENTS.md) | Expo instructions and React rules for agents |
 | [../apps/backend/README.md](../apps/backend/README.md) | Run and configure the Hono API, tests, Vercel bundle |
 | [../packages/README.md](../packages/README.md) | Shared contracts, decisions and tokens |
 | [../supabase/](../supabase/) | Schema, RLS policies, migrations |

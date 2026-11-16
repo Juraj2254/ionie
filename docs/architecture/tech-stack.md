@@ -2,7 +2,7 @@
 
 The chosen technology for every part of the thesis app, why, and what was rejected. The stack and the process are taken over from the Healthcare Hackathon app (Dozy), adjusted only where the thesis needs something the hackathon did not have. Each choice has a decision record in [`decisions/`](decisions/). The [developer guide](../developer-guide.md) holds the coding rules.
 
-**Last reviewed:** 2026-11-15. Resolved versions are from `pnpm-lock.yaml` on that date.
+**Last reviewed:** 2026-11-16. Resolved versions are from `pnpm-lock.yaml` on that date.
 
 ## Summary
 
@@ -12,6 +12,7 @@ The chosen technology for every part of the thesis app, why, and what was reject
 | Delivery to participants | Expo web export on Vercel; Expo Go for development; EAS optional | — | [0001](decisions/0001-mobile-framework.md) |
 | Monorepo | pnpm workspaces (pnpm 12.18.0 via Corepack), Turborepo | turbo 2.11.11 | [0002](decisions/0002-monorepo-tooling.md) |
 | Language and checks | TypeScript ~6.0 strict, Vitest, Expo ESLint | typescript 6.0.3, vitest 3.2.7 | [0002](decisions/0002-monorepo-tooling.md) |
+| React for agents | React Compiler (bundled in babel-preset-expo), hooks lint as errors, `--max-warnings 0`, agent rules in `apps/mobile/AGENTS.md` | babel-plugin-react-compiler 1.0.0, eslint-plugin-react-hooks 7.1.1 | [0010](decisions/0010-agent-safe-react.md) |
 | Shared contracts | Zod 4 in `packages/contracts` | zod 4.6.7 | [0002](decisions/0002-monorepo-tooling.md) |
 | Recommendation logic | Pure functions in `packages/decisions`, no model | — | [0008](decisions/0008-no-ai-model.md) |
 | Backend | Hono on Node.js 22, `@hono/node-server`, `tsx` locally | hono 4.13.18 | [0003](decisions/0003-backend-and-data.md) |

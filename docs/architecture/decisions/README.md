@@ -35,3 +35,4 @@ One file per decision. Each record states the context, the decision, the consequ
 | [0007](0007-brand-and-motion.md) | Brand tokens package, Baloo 2 and Nunito, Reanimated | Accepted |
 | [0008](0008-no-ai-model.md) | No language model: rule-based recommendation | Accepted |
 | [0009](0009-brevo-email.md) | Brevo for newsletters; proposed as SMTP for sign-in codes and reminders | Accepted (newsletter) |
+| [0010](0010-agent-safe-react.md) | Agent-safe React: React Compiler, strict hooks lint, agent rules | Accepted |
