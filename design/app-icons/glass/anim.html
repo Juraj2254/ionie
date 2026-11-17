@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+	html, body { margin: 0; background: #000; } #stage { width: 1080px; height: 1080px; display: grid; place-items: center; }
+	#stage svg { filter: drop-shadow(0 40px 60px rgba(0,0,0,.45)); }
+</style></head><body><div id="stage"></div><script type="module">
+	import { ICONS } from './icons.mjs';
+	const byId = Object.fromEntries(ICONS.map(i => [i.id, i]));
+	window.frame = (id, t, bg) => {
+		document.getElementById('stage').style.background = bg;
+		document.getElementById('stage').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="620" height="620">' + byId[id].draw('a', t) + '</svg>';
+		return true;
+	};
+	window.ready = true;
+</script></body></html>

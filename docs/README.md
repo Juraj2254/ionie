@@ -35,6 +35,7 @@ Start here to find any document in this repository. Everything is English (langu
 | [../research/hosting-domains.md](../research/hosting-domains.md) | Settled hosting and domain setup |
 | [../design/brand/tokens.css](../design/brand/tokens.css) | Canonical brand tokens |
 | [../design/app-icons/](../design/app-icons/) | App icon source and exports |
+| [../design/app-icons/glass/](../design/app-icons/glass/) | Glass icon, widget and idle-loop exploration (not shipped) |
 | [../design/reels/bible.md](../design/reels/bible.md) | Reel series rules; one folder per video |
 
 ## Project memory
