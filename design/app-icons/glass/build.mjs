@@ -179,7 +179,7 @@ ${ICONS.map(ic => `<div class="cell">${icon(ic, 200)}<div><h3>${ic.name}</h3><p>
 	</div>
 </div>
 </body></html>`;
-fs.writeFileSync(path.join(here, 'preview.html'), preview);
+fs.writeFileSync(path.join(here, 'preview.html'), preview.replace(/[ \t]+$/gm, ''));
 
 // ── animation page: render.mjs calls frame(id, t) and screenshots #stage ──
 const anim = `<!doctype html><html><head><meta charset="utf-8"><style>

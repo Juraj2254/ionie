@@ -11,7 +11,7 @@ How the ionie app is built and which rules keep it valid during the pilot study.
 | Platform | Expo SDK 58 app; participants use the web export, developers use Expo Go |
 | AI models | None ([ADR 0008](architecture/decisions/0008-no-ai-model.md)) |
 | Source of truth | [product/requirements.md](product/requirements.md) (FR1–FR12), then [product/pilot-study.md](product/pilot-study.md) |
-| Last reviewed | 2026-11-16 |
+| Last reviewed | 2026-11-17 |
 
 ## 1. Rules that constrain the code
 
@@ -69,6 +69,21 @@ Every `/api/me/*` request verifies the token with Supabase Auth and runs the que
 | Route | Screen | What it does |
 |---|---|---|
 | `/` (`src/app/index.tsx`) | Energy check-in | Two 1–7 scales (mental, physical) with "Drained" and "Fully rested" end labels, glow colours from `ui-tokens`, Save validates with `CheckInRequest`. Not yet sent to the backend, because sign-in (FR1) does not exist. |
+
+### App icon and home-screen shortcut
+
+The test version uses the glass icon **Lilac flame** (`design/app-icons/glass/`). `node design/app-icons/glass/export.mjs CHROME` regenerates every file below from `icons.mjs`; never edit the PNGs by hand.
+
+| Where | Files | Read by |
+|---|---|---|
+| iOS store build | `apps/mobile/assets/icon.png` (1024, opaque) | `app.json` `icon` |
+| Android store build | `assets/adaptive-{foreground,background,monochrome}.png` | `app.json` `android.adaptiveIcon` |
+| Browser tab | `assets/favicon.png` → `favicon.ico` | `app.json` `web.favicon` |
+| iPhone "Add to Home Screen" | `public/apple-touch-icon.png` (180, opaque) and the `apple-mobile-web-app-*` tags | `public/index.html` |
+| Android "Add to Home screen" / install | `public/icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | `public/manifest.webmanifest` |
+| Landing | `apps/landing/public/icon.png`, `apple-touch-icon.png`, `og-image.png` | `apps/landing/public/index.html` |
+
+`public/index.html` is the Expo web template (single output); keep `<div id="root">`. The shortcut opens standalone (no browser bar), which iOS also requires for Web Push. Icons do not animate on any platform.
 
 Components: `EnergyScale` (radio group, 44 pt targets, haptic tick on native, 6 and 7 differ by halo scale, not colour), `Button` (sodium face, darker lip, carbon text).
 
@@ -192,6 +207,7 @@ A commit that changes app behaviour without updating this guide is incomplete.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-11-17 | App icon changed from V4 "Skok energije" to the glass icon "Lilac flame" on iOS, Android (adaptive and themed layers), favicon and landing. The web app got `public/index.html` and `manifest.webmanifest`, so a home-screen shortcut shows the icon and opens standalone (§3 *App icon and home-screen shortcut*) | Juraj asked for one of the glass icons in the test version, including when the app is added to a phone's home screen |
 | 2026-11-16 | Repository is now product-only (`Juraj2254/ionie`): requirements FR1–FR12 and the pilot-study protocol moved into `docs/product/`; §1, §3 and §4 now follow them (17-day pilot, morning/afternoon slot rules; `study.ts` update pending) | The product must be able to continue after the pilot; the old plan lived outside this repository |
 | 2026-11-16 | React Compiler switched on, lint fails on warnings, React Compiler hook rules and a local Reanimated `.get()`/`.set()` rule as errors, manual memoization and class components banned, React rules for agents in `apps/mobile/AGENTS.md` (ADR 0010) | Agents write all the code; Juraj chose to close React's traps instead of rewriting the app in Svelte, which has no mature native path to the app stores |
 | 2026-11-15 | Vercel skips unneeded deployments: `apps/landing` joined the pnpm workspace (affected-project skipping) and both projects got an `ignoreCommand` based on `VERCEL_GIT_PREVIOUS_SHA` | Hobby limit of 100 deployments a day; docs-only commits should not rebuild the app |

@@ -89,11 +89,16 @@ export const svg = (size, inner, vb = '0 0 100 100') =>
 
 // Assemble one icon from a tile and glyph parts.
 // mode.fullBleed: opaque square for store export (iOS and Android cut the corners themselves).
-export const mode = { fullBleed: false };
+// mode.layer: 'all', 'norim' (for circle masks), 'bg' (tile only, no rim) or 'glyph' (transparent, for Android adaptive foregrounds).
+// mode.glyphScale shrinks the glyph around the centre to fit maskable and adaptive safe zones.
+export const mode = { fullBleed: false, layer: 'all', glyphScale: 1 };
 export function compose(p, t, parts) {
-	const clip = !mode.fullBleed;
+	const clip = !mode.fullBleed && mode.layer === 'all';
 	const defs = filters(p) + t.defs + parts.map(x => x.defs ?? '').join('') + `<clipPath id="${p}-clip"><rect width="100" height="100" rx="${RX}"/></clipPath>`;
-	const glyph = parts.map(x => typeof x === 'string' ? x : x.body).join('');
+	let glyph = parts.map(x => typeof x === 'string' ? x : x.body).join('');
+	if (mode.glyphScale !== 1) glyph = `<g transform="translate(50 50) scale(${mode.glyphScale}) translate(-50 -50)">${glyph}</g>`;
 	const body = clip ? t.body : t.body.replace(/rx="[\d.]+"/, '');
-	return `<defs>${defs}</defs><g${clip ? ` clip-path="url(#${p}-clip)"` : ''}>${body}${glyph}${t.top}</g>`;
+	const sheen = t.top.split('<rect x="0.9"')[0].replace(/rx="[\d.]+"/, clip ? `rx="${RX}"` : '');
+	const content = mode.layer === 'bg' ? body + sheen : mode.layer === 'norim' ? body + glyph + sheen : mode.layer === 'glyph' ? glyph : body + glyph + t.top;
+	return `<defs>${defs}</defs><g${clip ? ` clip-path="url(#${p}-clip)"` : ''}>${content}</g>`;
 }

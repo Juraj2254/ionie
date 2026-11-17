@@ -5,9 +5,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
-import { spawn, execFileSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ICONS } from './icons.mjs';
+import { openChrome } from './chrome.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..'); // design/
@@ -22,32 +23,7 @@ const server = http.createServer((req, res) => {
 }).listen(0);
 const base = `http://127.0.0.1:${server.address().port}/app-icons/glass/`;
 
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'ionie-glass-'));
-const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--hide-scrollbars', '--force-color-profile=srgb', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
-const wsUrl = await new Promise((ok, fail) => {
-	let buf = '';
-	chrome.stderr.on('data', d => { buf += d; const m = buf.match(/ws:\/\/\S+/); if (m) ok(m[0]); });
-	chrome.on('exit', () => fail(new Error('chrome exited')));
-});
-const port = new URL(wsUrl).port;
-const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json();
-const ws = new WebSocket(target.webSocketDebuggerUrl);
-await new Promise(ok => ws.addEventListener('open', ok));
-let seq = 0; const waiting = new Map(); const events = [];
-ws.addEventListener('message', e => {
-	const m = JSON.parse(e.data);
-	if (m.id && waiting.has(m.id)) { const w = waiting.get(m.id); waiting.delete(m.id); m.error ? w.fail(new Error(m.error.message)) : w.ok(m.result); }
-	else events.push(m);
-});
-const cdp = (method, params = {}) => new Promise((ok, fail) => { const id = ++seq; waiting.set(id, { ok, fail }); ws.send(JSON.stringify({ id, method, params })); });
-const evalJs = async expr => (await cdp('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true })).result.value;
-const until = async expr => { for (let i = 0; i < 200; i++) { if (await evalJs(expr)) return; await new Promise(r => setTimeout(r, 50)); } throw new Error(`timeout: ${expr}`); };
-const goto = async url => { await cdp('Page.navigate', { url }); await until('document.readyState === "complete"'); await evalJs('document.fonts.ready.then(() => true)'); };
-const view = (width, height, scale = 1) => cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: scale, mobile: false });
-const shot = async (file, clip) => fs.writeFileSync(file, Buffer.from((await cdp('Page.captureScreenshot', { format: 'png', ...(clip ? { clip: { ...clip, scale: 1 } } : {}) })).data, 'base64'));
-
-await cdp('Page.enable');
-await cdp('Runtime.enable');
+const { evalJs, until, goto, view, shot, close } = await openChrome(CHROME);
 
 // 1. store PNGs
 for (const ic of ICONS) {
@@ -80,7 +56,5 @@ for (const [id, bg] of MOTION) {
 	fs.rmSync(dir, { recursive: true, force: true });
 }
 
-ws.close(); server.close();
-await new Promise(ok => { chrome.once('exit', ok); chrome.kill(); });
-try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5 }); } catch { /* Chrome helpers may still hold the temp profile */ }
+await close(); server.close();
 console.log('rendered →', here);

@@ -22,7 +22,7 @@ Durable context for Juraj and his agents. Session records under `sessions/` hold
 - Participants get the Expo web export (Vercel, fra1, `app.ionie.io`); Expo Go is for development. Vercel lessons from the hackathon: Hobby rate-limits after many pushes; commits by authors without Vercel access are rejected.
 - Pilot (confirmed by Juraj 15 Nov 2026): 17 days, 23 Nov – 9 Dec 2026, measurement days 1–3 and 15–17, morning/afternoon slot rules v1 (`docs/product/pilot-study.md`). The app must be ready by 22 Nov; instrument freeze 22 Nov 20:00. Pilot data and the pilot Supabase project are deleted by 30 Sep 2027, so a production launch needs a new Supabase project.
 - Agent coordination (15 Nov 2026): most threads share one working directory. Each agent claims its paths in the git-ignored `agent-memory/active/ID.md` before editing, never touches others' uncommitted changes, and stages only its own hunks in shared files (`git update-index --cacheinfo`). Rules: `AGENTS.md`, *Several agents at once*.
-- Glass icon exploration (17 Nov 2026): six glossy icon concepts, four widgets and idle loops in `design/app-icons/glass/`, after Juraj's references. Not shipped; V4 stays the app icon until Juraj picks. App icons cannot animate, widgets need the native store build, and the glossy style contradicts the flat brand rules.
+- App icon (Juraj, 17 Nov 2026): the test version uses the glass icon **Lilac flame** from `design/app-icons/glass/` (replaces V4) on iOS, Android, favicon, web home-screen shortcut (manifest + apple-touch-icon) and landing; regenerate with `export.mjs`. App icons cannot animate, widgets need the native store build, and the glossy style still contradicts the flat brand rules in `tokens.css`.
 
 ## Open work
 

@@ -1,6 +1,6 @@
 # Glass icons and widgets (exploration)
 
-Glossy app icons, home-screen and Lock Screen widgets and idle loops for ionie, made after Juraj's reference set (17 Nov 2026): squircle tiles with a glass rim, inner glow, a gradient fill and one bold glyph. The flat set in `../` (V4 "Skok energije") stays the shipped icon until Juraj picks.
+Glossy app icons, home-screen and Lock Screen widgets and idle loops for ionie, made after Juraj's reference set (17 Nov 2026): squircle tiles with a glass rim, inner glow, a gradient fill and one bold glyph. Juraj chose **Lilac flame** for the test version (17 Nov 2026); `export.mjs` writes it to the app, the web shortcut and the landing (list in developer guide §3). The flat set in `../` is no longer shipped.
 
 ![preview](preview.png)
 
@@ -9,6 +9,8 @@ Glossy app icons, home-screen and Lock Screen widgets and idle loops for ionie, 
 | `glass.mjs` | Tile, glass particle (`orb`), electron, filters |
 | `icons.mjs` | Six concepts: Ember, Lilac flame, Orbit, Switched on, Peak window, Check-in. `draw(prefix, t)`; `t` drives the idle loop |
 | `build.mjs` | Writes `ios/<id>.svg` (1024, opaque, full bleed), `preview.html`, `anim.html` |
+| `export.mjs` | Writes the chosen icon to `apps/mobile` and `apps/landing` |
+| `chrome.mjs` | Headless Chromium over CDP, shared by the two scripts below |
 | `render.mjs` | Headless Chromium over CDP: `ios/<id>-1024.png`, `preview.png`, `motion/<id>-idle.mp4` (2.4 s, 60 fps) |
 
 ```sh
