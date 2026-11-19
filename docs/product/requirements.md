@@ -2,7 +2,7 @@
 
 What ionie must do. Every screen, contract and rule in the code traces back to one requirement here (FR1–FR12). Implementation status is in the [developer guide](../developer-guide.md) §3; the pilot study that tests the product is in [pilot-study.md](pilot-study.md).
 
-**Last reviewed:** 2026-11-16. Owner: Juraj.
+**Last reviewed:** 2026-11-19. Owner: Juraj.
 
 ## The product in one paragraph
 
@@ -38,6 +38,8 @@ Audience: students and junior digital-marketing professionals, 20–28, digitall
 | Language | Product UI, landing page, brand and videos are English. Research items shown inside the app during the pilot (Karolinska item, adherence question, WHO-5) are Croatian, because the pilot runs in Croatia and the instrument text must not change | 26 Oct 2026 |
 | Name and brand | ionie, domain ionie.io, story "Energy Levels" ([brand story](../../research/brand-story.md)). Trademark not yet checked | 26 Oct 2026 |
 | Fonts | Baloo 2 for headings, Nunito for text | 26 Oct 2026 |
+| Accessibility | Accessibility-first design and acceptance: target WCAG 2.2 AA for complete native/web processes and Apple HIG. Manual VoiceOver, large-text, keyboard, contrast and Reduced Motion checks are release gates ([sprint](accessibility-first-sprint.md)) | 19 Nov 2026 |
+| Onboarding | No tour or optional questions before research. E-mail, code and consent are the only pre-question steps; progress reflects real completed actions ([flow](onboarding-research-flow.md)) | 19 Nov 2026 |
 | Newsletter | Brevo, after the pilot only; pilot consent is not newsletter consent ([ADR 0009](../architecture/decisions/0009-brevo-email.md)) | 15 Nov 2026 |
 
 ## Known product risks

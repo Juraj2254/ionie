@@ -2,7 +2,7 @@
 
 The first real-world test of ionie: one group of participants uses the app for 17 days while well-being and sleepiness are measured before and after. This document is what the app must implement for the pilot. The protocol itself is owned by Juraj; when it changes, this file changes first and the code follows.
 
-**Last reviewed:** 2026-11-16. **Confirmed by Juraj:** 15 Nov 2026.
+**Last reviewed:** 2026-11-19. **Protocol confirmed by Juraj:** 15 Nov 2026. **Onboarding direction:** 19 Nov 2026; exact demographic and instrument text remains pending.
 
 ## Calendar
 
@@ -17,6 +17,12 @@ All participants start on the same Monday: **23 Nov 2026**, last day **9 Dec 202
 | 17 | final | as days 15–16; in the evening **WHO-5 (T1)**, 3 acceptance items (1–7: usefulness, ease of use, intention to keep using) and 1 open question | sleepiness T1, well-being T1 |
 
 Recommendations show every day from day 4 to day 17, weekends included. Only the two WHO-5s are mandatory; daily use is optional and measured, so the app must never block or nag beyond the reminders.
+
+## Onboarding flow
+
+The first run has no marketing tour or optional profile steps. E-mail entry, one-time-code verification and 18+/consent are the only screens before the three demographic questions. Demographics are saved as one section, followed by the five WHO-5 T0 items in approved order. The app then opens the first check-in directly; notification permission is requested only after that check-in.
+
+Onboarding progress counts real completed actions and includes a text/programmatic remaining count. It uses no artificial stamps, rewards or model-selected questions. Completed sections resume from the backend; unsubmitted drafts can be changed, while saved measurements stay append-only. The full screen, progress, storage and usage-event specification is [onboarding-research-flow.md](onboarding-research-flow.md).
 
 ## Check-in and time windows
 
@@ -54,7 +60,7 @@ Research items are shown in Croatian, exactly as approved; agents must not rewor
 
 ## Data and privacy
 
-- Stored: e-mail (auth only), check-ins with time, the task text, recommendations, adherence answers, WHO-5, consent with text version, usage events.
+- Stored: e-mail (auth only), demographic answers with item/version IDs, check-ins with time, the task text, recommendations, adherence answers, WHO-5 with text version, consent with text version and structured usage events. Usage events never duplicate research answers, task text or accessibility settings.
 - Supabase (Postgres) and Vercel, both in the EU (Frankfurt). Participants see only their own rows (RLS). Full data only through the service role on a trusted machine, never in the app.
 - Exports for analysis are pseudonymised (P01–P60); the code ↔ e-mail table is kept separately.
 - Legal basis: explicit consent. WHO-5 asks about mood, so it is treated as health data.

@@ -9,9 +9,9 @@ How the ionie app is built and which rules keep it valid during the pilot study.
 | Product | ionie: several short energy check-ins a day → individual energy pattern → recommended time slot for the day's most important task |
 | Stage | Pilot: a 17-day study with real users ([pilot-study.md](product/pilot-study.md)); built to continue as a product afterwards |
 | Platform | Expo SDK 58 app; participants use the web export, developers use Expo Go |
-| AI models | None ([ADR 0008](architecture/decisions/0008-no-ai-model.md)) |
+| AI models | None in the app or recommendation runtime ([ADR 0008](architecture/decisions/0008-no-ai-model.md)); offline UX/CX evaluation with Jev is proposed only ([ADR 0011](architecture/decisions/0011-system-one-ux-evaluation.md)) |
 | Source of truth | [product/requirements.md](product/requirements.md) (FR1–FR12), then [product/pilot-study.md](product/pilot-study.md) |
-| Last reviewed | 2026-11-17 |
+| Last reviewed | 2026-11-19 |
 
 ## 1. Rules that constrain the code
 
@@ -70,6 +70,8 @@ Every `/api/me/*` request verifies the token with Supabase Auth and runs the que
 |---|---|---|
 | `/` (`src/app/index.tsx`) | Energy check-in | Two 1–7 scales (mental, physical) with "Drained" and "Fully rested" end labels, glow colours from `ui-tokens`, Save validates with `CheckInRequest`. Not yet sent to the backend, because sign-in (FR1) does not exist. |
 
+The mapped first-run flow, answer storage and usage events are specified in [product/onboarding-research-flow.md](product/onboarding-research-flow.md). The seven-day native plan and release gates are in [product/accessibility-first-sprint.md](product/accessibility-first-sprint.md). These are plans, not implemented routes.
+
 ### App icon and home-screen shortcut
 
 The test version uses the glass icon **Lilac flame** (`design/app-icons/glass/`). `node design/app-icons/glass/export.mjs CHROME` regenerates every file below from `icons.mjs`; never edit the PNGs by hand.
@@ -126,18 +128,21 @@ When the slot logic lands, delete R1–R7 and its tests in the same commit and u
 
 - Schema: `supabase/schema.sql` (profiles, check_ins, recommendations, adherence, who5_responses, consents; RLS "own rows" select/insert only). `supabase/waitlist.sql` is the landing waitlist.
 - Migrations: `supabase/migrations/`. `20261115000000_check_ins_energy.sql` adds `cognitive_energy`, `physical_energy`, `source` and makes `kss` and `sleep_quality` nullable. **Not applied yet**; until it is, `POST /api/me/check-ins` fails with 500 against the live database.
-- Still to add ([pilot-study.md](product/pilot-study.md)): `daily_tasks`, `usage_events`, slot fields on `recommendations` (both averages, value counts, rule, shown text).
+- Still to add ([pilot-study.md](product/pilot-study.md)): `daily_tasks`, `demographic_responses`, `usage_events`, instrument `text_version` on WHO-5 and slot fields on `recommendations` (both averages, value counts, rule, shown text). The onboarding data contract is mapped in [product/onboarding-research-flow.md](product/onboarding-research-flow.md).
 - RLS is tested end to end in `apps/backend/src/rls.integration.test.ts` with two real accounts and the publishable key. It skips without credentials. Run it after every schema change:
   `cd apps/backend && node --env-file=../../.env node_modules/vitest/vitest.mjs run src/rls.integration.test.ts`
 - Participant data leaves the phone only to the backend and Supabase. Pilot data is deleted after the analysis (by 30 Sep 2027); a production launch uses a new Supabase project ([pilot-study.md](product/pilot-study.md#data-and-privacy)). No analytics SDK, no model provider.
 
 ## 6. Accessibility
 
+The product target is WCAG 2.2 AA for complete native/web processes plus Apple HIG. The full contract and manual release gates are in [product/accessibility-first-sprint.md](product/accessibility-first-sprint.md). The current screen has not passed a complete accessibility audit; the points below are implementation facts, not a conformance claim.
+
 - Touch targets at least 44 pt (`touch.min` 48 for buttons).
 - Scales are radio groups with labels such as "Mental energy 5 of 7" and a selected state.
 - Colour is never the only cue: numbers are printed on every scale point; 6 and 7 differ by size.
 - Text colours follow the contrast notes in `design/brand/tokens.css` (carbon on sodium 8.1:1; no sodium text on light backgrounds).
 - Screens scroll and cap their width at 480 px on web.
+- Before native submission, the portrait-only configuration must support landscape or have a documented essential exception; 200% text, VoiceOver, Voice Control, Full Keyboard Access and Reduced Motion require manual testing on the finished flows.
 
 ## 7. Run and check
 
@@ -207,9 +212,10 @@ A commit that changes app behaviour without updating this guide is incomplete.
 
 | Date | Change | Reason |
 |---|---|---|
-| 2026-11-17 | App icon changed from V4 "Skok energije" to the glass icon "Lilac flame" on iOS, Android (adaptive and themed layers), favicon and landing. The web app got `public/index.html` and `manifest.webmanifest`, so a home-screen shortcut shows the icon and opens standalone (§3 *App icon and home-screen shortcut*) | Juraj asked for one of the glass icons in the test version, including when the app is added to a phone's home screen |
-| 2026-11-16 | Repository is now product-only (`Juraj2254/ionie`): requirements FR1–FR12 and the pilot-study protocol moved into `docs/product/`; §1, §3 and §4 now follow them (17-day pilot, morning/afternoon slot rules; `study.ts` update pending) | The product must be able to continue after the pilot; the old plan lived outside this repository |
-| 2026-11-16 | React Compiler switched on, lint fails on warnings, React Compiler hook rules and a local Reanimated `.get()`/`.set()` rule as errors, manual memoization and class components banned, React rules for agents in `apps/mobile/AGENTS.md` (ADR 0010) | Agents write all the code; Juraj chose to close React's traps instead of rewriting the app in Svelte, which has no mature native path to the app stores |
+| 2026-11-19 | Mapped an accessibility-first seven-day iOS submission sprint and the low-friction onboarding/data flow; added proposed ADR 0011 for bounded offline System One UX/CX evaluation. No application behaviour changed | Juraj asked for the mobile development process, video-informed question screens, usage research storage and a practical Jev role before code starts |
+| 2026-11-17 | App icon changed from V4 "Skok energije" to the glass icon "Lilac flame" on iOS, Android, favicon and landing. This includes adaptive and themed Android layers. The web app got `public/index.html` and `manifest.webmanifest`. The home-screen shortcut shows the icon and opens standalone. | Juraj asked for one of the glass icons in the test version, including when the app is added to a phone's home screen |
+| 2026-11-16 | Repository is now product-only (`Juraj2254/ionie`). Requirements FR1–FR12 and the pilot-study protocol moved into `docs/product/`. §1, §3 and §4 now follow them: 17-day pilot and morning/afternoon slot rules. The `study.ts` update remains pending | The product must continue after the pilot. The old plan lived outside this repository |
+| 2026-11-16 | React Compiler is on. Lint fails on warnings. React Compiler hook rules and a local Reanimated `.get()`/`.set()` rule are errors. Manual memoization and class components are banned. Agent rules live in `apps/mobile/AGENTS.md` (ADR 0010) | Agents write all the code. Juraj chose to close React's traps instead of using Svelte, which has no mature native path to the app stores |
 | 2026-11-15 | Vercel skips unneeded deployments: `apps/landing` joined the pnpm workspace (affected-project skipping) and both projects got an `ignoreCommand` based on `VERCEL_GIT_PREVIOUS_SHA` | Hobby limit of 100 deployments a day; docs-only commits should not rebuild the app |
 | 2026-11-15 | Domains live: `ionie.io` + `www` (new static `apps/landing`) and `app.ionie.io` (Expo web export + API) as two Git-connected Vercel projects; production `ALLOWED_ORIGINS` set | Juraj bought `ionie.io` and asked for the landing and app domains |
 | 2026-11-15 | Took over the hackathon process and stack: pnpm/Turborepo workspace, Expo SDK 58 app with the check-in screen, Hono backend with Supabase store and `POST /api/me/check-ins`, `contracts`/`decisions`/`ui-tokens` packages, Vercel config, ADRs 0001–0008, this guide, project memory and repo-sync skill. Removed the Vite `app/`; moved its engine and RLS test. App icon and favicon set to V4 "Skok energije" | Juraj asked for the hackathon process, its exact tech stack and exact documentation |

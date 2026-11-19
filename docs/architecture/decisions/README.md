@@ -36,3 +36,4 @@ One file per decision. Each record states the context, the decision, the consequ
 | [0008](0008-no-ai-model.md) | No language model: rule-based recommendation | Accepted |
 | [0009](0009-brevo-email.md) | Brevo for newsletters; proposed as SMTP for sign-in codes and reminders | Accepted (newsletter) |
 | [0010](0010-agent-safe-react.md) | Agent-safe React: React Compiler, strict hooks lint, agent rules | Accepted |
+| [0011](0011-system-one-ux-evaluation.md) | System One only for bounded offline UX/CX evaluation, never the pilot runtime | Proposed |

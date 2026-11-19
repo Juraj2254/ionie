@@ -7,6 +7,12 @@
       "revision": "e91f1939034570fd4b700da225b1d6cd59747fe0",
       "local_modifications": "none"
     },
+    "doc-standards": {
+      "source": "https://gitlab.croz.net/croz/jarvis/skills.git",
+      "source_path": "plugins/doc-standards/skills/doc-standards",
+      "revision": "6b3013936910f5a700859649a9516e729839cdbf",
+      "local_modifications": "Excluded evals/evals.json; no project changes to skill instructions or resources"
+    },
     "duolingo-character-style": { "source": "unknown", "source_path": ".agents/skills/duolingo-character-style", "revision": "unrecorded — provenance not yet verified" },
     "rossark-motion-skill": { "source": "unknown", "source_path": ".agents/skills/rossark-motion-skill", "revision": "unrecorded — provenance not yet verified" },
     "supabase": { "source": "unknown", "source_path": ".agents/skills/supabase", "revision": "unrecorded — provenance not yet verified" }

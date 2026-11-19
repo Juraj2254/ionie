@@ -2,7 +2,7 @@
 
 The chosen technology for every part of the ionie app, why, and what was rejected. The stack and the process are taken over from the Healthcare Hackathon app (Dozy), adjusted only where ionie needs something the hackathon did not have. Each choice has a decision record in [`decisions/`](decisions/). The [developer guide](../developer-guide.md) holds the coding rules.
 
-**Last reviewed:** 2026-11-16. Resolved versions are from `pnpm-lock.yaml` on that date.
+**Last reviewed:** 2026-11-19. Resolved versions are from `pnpm-lock.yaml` on 2026-11-16.
 
 ## Summary
 
@@ -15,6 +15,7 @@ The chosen technology for every part of the ionie app, why, and what was rejecte
 | React for agents | React Compiler (bundled in babel-preset-expo), hooks lint as errors, `--max-warnings 0`, agent rules in `apps/mobile/AGENTS.md` | babel-plugin-react-compiler 1.0.0, eslint-plugin-react-hooks 7.1.1 | [0010](decisions/0010-agent-safe-react.md) |
 | Shared contracts | Zod 4 in `packages/contracts` | zod 4.6.7 | [0002](decisions/0002-monorepo-tooling.md) |
 | Recommendation logic | Pure functions in `packages/decisions`, no model | — | [0008](decisions/0008-no-ai-model.md) |
+| Offline UX/CX evaluation | **Proposed only:** TypeSafe Jev for bounded text classification on synthetic or legally cleared, redacted input; no app runtime, pilot data or screenshot accessibility decisions | hosted, early access | [0011](decisions/0011-system-one-ux-evaluation.md) (proposed) |
 | Backend | Hono on Node.js 22, `@hono/node-server`, `tsx` locally | hono 4.13.18 | [0003](decisions/0003-backend-and-data.md) |
 | Database | Supabase Postgres with row-level security, behind the backend | supabase-js 2.119.0 | [0003](decisions/0003-backend-and-data.md) |
 | Authentication | Supabase Auth e-mail one-time code through the backend | — | [0004](decisions/0004-authentication.md) (proposed) |
@@ -44,7 +45,7 @@ The app holds no keys. The backend holds the Supabase URL and publishable key. O
 
 ## Same as the hackathon
 
-Expo SDK 58 with the same package ranges, Expo Router in `src/app/`, pnpm 12.18.0 + Turborepo, TypeScript ~6.0, Zod 4 contracts package, ui-tokens package, Hono backend with a `createApp` factory and `configuredApp()` from the environment, `@hono/node-server` for local and Vercel, esbuild bundle into `apps/mobile/.server/`, `apps/mobile/api/index.js` adapter, `vercel.json` with fra1 and SPA fallback, Vitest, Expo ESLint, Expo Go for phone testing.
+The app uses Expo SDK 58 with the same package ranges, Expo Router in `src/app/`, pnpm 12.18.0 + Turborepo, TypeScript ~6.0, Zod 4 contracts and ui-tokens. The Hono backend uses a `createApp` factory and `configuredApp()` from the environment. `@hono/node-server` runs locally and on Vercel. Esbuild writes the server bundle to `apps/mobile/.server/`; `apps/mobile/api/index.js` adapts it for Vercel. `vercel.json` selects fra1 and the SPA fallback. Vitest, Expo ESLint and Expo Go complete the shared development setup.
 
 ## Different from the hackathon, and why
 
@@ -74,6 +75,7 @@ Expo SDK 58 with the same package ranges, Expo Router in `src/app/`, pnpm 12.18.
 | App calling Supabase directly | Breaks the hackathon rule that keys and data pass through the backend |
 | Native store builds for the pilot | Apple developer account and review time; web export reaches every participant |
 | A language model for recommendations | Not explainable as printed rules; adds a data processor to the consent |
+| Jev in onboarding, recommendations, pilot-data analysis or screenshot accessibility review | Research wording and recommendations stay deterministic; no participant data leaves the EU pilot path; TypeSafe images are not production-ready (ADR 0011) |
 
 ## Sources
 
