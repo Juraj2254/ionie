@@ -13,6 +13,19 @@ npm run board    # check + build standalone board.html
 
 The board is drawn from [`src/spec.js`](src/spec.js). Manual edits in the browser persist in `localStorage` until `src/spec.js` changes. Use **Menu → Reset from spec** to restore the specification. [`screen-map.excalidraw`](screen-map.excalidraw) opens on [excalidraw.com](https://excalidraw.com).
 
+## Realistic iPhone mockups
+
+[`mockups/`](mockups/) holds one framed mockup per phone screen (A1–E7; the E8 boundary and the F lane are process cards, not screens) in the official iPhone 18 Pro bezel. Regenerate:
+
+```sh
+cd design/ux
+node src/render-mockups.mjs        # writes mockups/src/*.html from src/spec.js (git-ignored)
+# screenshot every HTML at 402x874, deviceScaleFactor 3 -> 1206x2622 PNG
+frames raw/*.png                    # frames-cli wraps each in the iPhone 18 Pro bezel
+```
+
+[`render-mockups.mjs`](src/render-mockups.mjs) maps each spec item kind to ionie brand styles (Baloo 2 headings, Nunito text, sodium buttons, the truthful ten-unit setup strip on A-lane screens). [frames-cli](https://github.com/viticci/frames-cli) downloads its Apple Frames asset pack separately on first use.
+
 ## How to read the board
 
 | Marker | Meaning |
