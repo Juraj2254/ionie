@@ -1,0 +1,37 @@
+# ionie: screens and user flow
+
+All ionie pilot screens and user flows on a local Excalidraw board, built with the same architecture as `Healthcare-Hackaton/prototip/v0-ekrani`. Each screen stays low-fi and concise: every button shows where it leads, how to go back, what happens automatically (reminders, e-mail fallback, day transitions), and what happens on failure or an edge case.
+
+## Open or run locally
+
+```sh
+cd design/ux
+npm run dev      # http://127.0.0.1:5180
+npm run check    # validate the flow and rebuild docs/product/screen-map.md
+npm run board    # check + build standalone board.html
+```
+
+The board is drawn from [`src/spec.js`](src/spec.js). Manual edits in the browser persist in `localStorage` until `src/spec.js` changes. Use **Menu → Reset from spec** to restore the specification. [`screen-map.excalidraw`](screen-map.excalidraw) opens on [excalidraw.com](https://excalidraw.com).
+
+## How to read the board
+
+| Marker | Meaning |
+|---|---|
+| Red border, **CORE** and red number `1..12` | Core participant journey, numbered in order |
+| Blue badge **v1** | Supporting pilot screen |
+| Orange border, **EDGE** | Edge case, failure recovery or offline Jev boundary |
+| Solid black arrow | Button or tap moves forward |
+| Dashed grey arrow | Back or recovery path |
+| Dotted blue arrow | Automatic trigger (time window, push notification, e-mail link) |
+| Dashed orange arrow | Edge case or failure branch |
+| Solid red arrow | Main core user flow |
+| Pill `→ E1 · …` | Jump to a distant screen without crossing the board |
+
+## Lanes and screens
+
+| Lane | Screens |
+|---|---|
+| A · Day 1 Onboarding | A1 E-mail. A2 One-time code. A3 18+ & Consent. A4 About you. A5 WHO-5 T0. A6 Notifications. |
+| B · Daily Loop | B1 Reminder. B2 Check-in. B3 Adherence. B4 Today's task. B5 Recommended slot. |
+| C · Weekly & Pilot End | C1 Energy profile. C2 Weekly summary. C3 WHO-5 T1. C4 Final feedback. C5 Resume / Post-pilot. |
+| E · Edge Cases & Failures | E1 Expired code. E2 Offline save. E3 Outside window. E4 Tie or `< 2` values. E5 Closed mid-WHO-5. E6 Push off. E7 API key / FortiGate. E8 Jev offline. |

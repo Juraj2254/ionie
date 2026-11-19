@@ -1,162 +1,225 @@
-# Screen and user-flow map
+# ionie screens and user flow
 
-Complete lo-fi screen inventory, flow diagrams, state checklist, pilot edge cases and failure or System One (`Jev`) annotations for ionie. Designers and engineers use this reference and the visual board in [`design/ux/`](../../design/ux/board.html) before building or changing app screens.
+Generated from `design/ux/src/spec.js` by `npm run check`. Do not edit by hand.
 
-**Status:** mapped, 2026-11-19. Owner: Juraj.
+## Core user flow, in order
 
-## 1. Board files and local server
+1. **A1 E-mail** — Passwordless sign-in (FR1). No welcome carousel or optional steps.
+2. **A2 One-time code** — Paste or autofill code. No puzzle or countdown timer.
+3. **A3 18+ & Consent** — Required before research answers. Nothing is preselected.
+4. **A4 About you** — Three demographic items on one screen, saved in one transaction.
+5. **A5 WHO-5 (T0)** — 5 screens (1 item per screen). Back edits local draft; append-only after save.
+6. **B1 Reminder** — 10:00 morning and 16:00 afternoon reminders. E-mail link fallback on KSS days.
+7. **B2 Check-in** — Cognitive 1–7, physical 1–7, Karolinska 1–9 on days 1–3 and 15–17 (FR2).
+8. **B3 Adherence** — First open next morning (Days 5–17). One tap, optional (FR7).
+9. **B4 Today’s task** — First morning open on Days 4–17. Hidden on baseline Days 1–3 (FR4, FR12).
+10. **B5 Recommended slot** — Deterministic rule from morning vs afternoon cognitive averages (FR5, ADR 0008).
+11. **C2 Weekly summary** — Days 7 and 14. Honeycomb with numbers + lowest-energy days (FR8).
+12. **C3 WHO-5 (T1)** — Day 17 evening mandatory final well-being index (FR10).
 
-The visual board lives in three synchronized files under `design/ux/`:
+## A · Day 1 Onboarding
 
-| File | Purpose |
-|---|---|
-| [`design/ux/screen-map.pen`](../../design/ux/screen-map.pen) | Pencil (`pen.dev` v2.22 schema) board with six frames: `Cover`, `Flow`, `UXStates`, `EdgeCases`, `Annotations` and `Archive` |
-| [`design/ux/screen-map.png`](../../design/ux/screen-map.png) | Full-canvas PNG export verified frame by frame |
-| [`design/ux/board.html`](../../design/ux/board.html) | Local interactive pan-and-zoom board viewer for any browser |
+_New participant · ~2 min (10 real units)_
 
-To run the local board server on port `4173`, run:
+### A1 · E-mail (Core flow)
 
-```sh
-python3 -m http.server 4173 --directory design/ux
-```
+Passwordless sign-in (FR1). No welcome carousel or optional steps.
 
-Open `http://localhost:4173/board.html` to pan, zoom and switch between the six board frames.
+- "Send one-time code" -> **A2** One-time code (code sent, forward).
+- Automatic -> **E7** API key / FortiGate (503 / FortiGate, edge case).
+- Reached from: E7, E8.
 
-## 2. Screen inventory and requirement traceability
+### A2 · One-time code (Core flow)
 
-Every screen traces to [requirements.md](requirements.md) (FR1–FR12), [pilot-study.md](pilot-study.md) or [onboarding-research-flow.md](onboarding-research-flow.md). Research items never show draft Croatian copy on the board; each carries the note "Croatian, verbatim, Juraj supplies the text".
+Paste or autofill code. No puzzle or countdown timer.
 
-| ID | Screen | Requirement | Lane | Research item note |
-|---|---|---|---|---|
-| S01 | E-mail entry | FR1, FR11 | Onboarding (Day 1) | English UI |
-| S02 | One-time code | FR1, FR11 | Onboarding (Day 1) | English UI; paste and autofill, no puzzle, no countdown |
-| S03 | Eligibility and consent | FR1, FR11 | Onboarding (Day 1) | 18+ and consent text: Croatian, verbatim, Juraj supplies the text |
-| S04 | About you (3 items) | FR1, FR11 | Onboarding (Day 1) | Three demographic items: Croatian, verbatim, Juraj supplies the text |
-| S05a–S05e | WHO-5 T0 (5 screens) | FR10, FR11 | Onboarding (Day 1) | Five items (0–5): Croatian, verbatim, Juraj supplies the text |
-| S06 | First check-in | FR2, FR11 | Onboarding (Day 1) | Opens directly after S05e; Karolinska item is Croatian, verbatim |
-| S07 | Notification permission | FR3, FR9 | Onboarding (Day 1) | Asked after S06; denial never blocks use |
-| S08 | Scheduled check-in | FR2, FR11, FR12 | Daily loop (Days 1–17) | Cognitive 1–7, physical 1–7; Karolinska 1–9 on days 1–3 and 15–17 (Croatian, verbatim) |
-| S09 | Extra check-in | FR3, FR11 | Daily loop (Days 1–17) | Any time; counts only as the first entry inside a window |
-| S10 | Most important task | FR4, FR11, FR12 | Daily loop (Days 4–17) | First morning open; one line; skippable |
-| S11 | Recommendation slot | FR5, FR11, FR12 | Daily loop (Days 4–17) | Morning `09:00–12:00` or afternoon `14:00–17:00` with "Based on …" rule, averages and counts |
-| S12 | Adherence question | FR7, FR11 | Daily loop (Days 5–17) | Next-day first open (yes / partly / no): Croatian, verbatim, Juraj supplies the text |
-| S13 | Individual energy profile | FR6 | Daily loop (Days 1–17) | Average cognitive energy per part of the day from own check-ins |
-| S14 | Weekly summary | FR8, FR11 | Weekly (Days 7, 14) | Honeycomb per part of the day and lowest-energy days |
-| S15 | Reminders and deep links | FR3, FR9 | Daily loop (Days 1–17) | `10:00`, `16:00` and slot reminders; measurement-day e-mail link for iPhone |
-| S16 | WHO-5 T1 (5 screens) | FR10, FR11 | Pilot end (Day 17) | Five items (0–5): Croatian, verbatim, Juraj supplies the text |
-| S17 | Acceptance items | Pilot calendar, FR11 | Pilot end (Day 17) | Three items on 1–7: Croatian, verbatim, Juraj supplies the text |
-| S18 | Open feedback question | Pilot calendar, FR11 | Pilot end (Day 17) | Free-text item: Croatian, verbatim, Juraj supplies the text |
-| S19 | Sign-in, returning user | FR1, Flow §2 | System | Routes to the first incomplete section via `GET /api/me/onboarding` |
-| S20 | Post-pilot state | Open decision | System (Day 18+) | Marked `open` until Juraj defines Day 18 behaviour |
+- Back: A1.
+- "Verify and continue" -> **A3** 18+ & Consent (verified (1/10), forward).
+- "Resend code" -> **E1** Expired / wrong code (expired / wrong, edge case).
+- Reached from: A1, E1.
 
-## 3. Flow diagrams
+### A3 · 18+ & Consent (Core flow)
 
-### 3.1 Onboarding lane (Day 1, 10 progress units)
+Required before research answers. Nothing is preselected.
 
-```mermaid
-flowchart LR
-  S01["S01 E-mail entry (0/10)"] --> S02["S02 One-time code (1/10)"]
-  S02 --> S03["S03 18+ and consent (2/10)"]
-  S03 --> S04["S04 About you: 3 items (5/10)"]
-  S04 --> S05a["S05a WHO-5 T0 item 1 (6/10)"]
-  S05a <--> S05b["S05b WHO-5 T0 item 2 (7/10)"]
-  S05b <--> S05c["S05c WHO-5 T0 item 3 (8/10)"]
-  S05c <--> S05d["S05d WHO-5 T0 item 4: 2 left (9/10)"]
-  S05d <--> S05e["S05e WHO-5 T0 item 5: Save baseline (10/10)"]
-  S05e --> S06["S06 First check-in (bar removed)"]
-  S06 --> S07["S07 Notification permission"]
-```
+- Back: A2.
+- "Save and continue" -> **A4** About you (consent (2/10), forward).
+- Reached from: A2, C5.
 
-### 3.2 Daily loop, weekly summary, pilot end and session recovery
+### A4 · About you (Core flow)
 
-```mermaid
-flowchart TD
-  S19["S19 Returning sign-in"] -->|"GET /api/me/onboarding"| Gate{"Onboarding complete?"}
-  Gate -->|"No"| S03["First incomplete step (S03, S04 or S05a)"]
-  Gate -->|"Yes"| Phase{"Pilot day?"}
-  S15["S15 Reminder or measurement-day e-mail link"] --> S08["S08 Scheduled check-in (08:00-12:59 / 13:00-19:59)"]
-  Phase -->|"Days 1-3 baseline"| S08
-  Phase -->|"Days 4-17 first morning open"| S12["S12 Adherence question (Days 5-17)"]
-  S12 --> S10["S10 Most important task (skippable)"]
-  S10 --> S11["S11 Recommendation slot + Based on..."]
-  S11 --> S08
-  S08 --> S13["S13 Individual energy profile"]
-  S09["S09 Extra check-in (any time)"] --> S13
-  S13 -->|"Days 7 and 14"| S14["S14 Weekly summary honeycomb"]
-  S08 -->|"Day 17 evening"| S16["S16 WHO-5 T1 (5 screens)"]
-  S16 --> S17["S17 Acceptance items (3 items, 1-7)"]
-  S17 --> S18["S18 Open feedback question"]
-  S18 --> S20["S20 Post-pilot state (OPEN)"]
-```
+Three demographic items on one screen, saved in one transaction.
 
-## 4. State checklist and worst-case data
+- Back: A3.
+- "Save and continue" -> **A5** WHO-5 (T0) (saved (5/10), forward).
+- Reached from: A3.
 
-Every screen implements all required states for its class before passing review. The accessibility contract in [accessibility-first-sprint.md](accessibility-first-sprint.md) applies to every state. It requires `44 × 44 pt` targets, 200% text wrapping, Reduced Motion immediate updates, portrait and landscape support, and explicit numbers on every scale point.
+### A5 · WHO-5 (T0) (Core flow)
 
-| Class | Screens | Required non-default states | Worst-case data (`break-ui`) |
-|---|---|---|---|
-| Question screens | S03, S04, S05a–S05e, S06, S08, S09, S12, S16, S17 | Default unanswered. Unsaved local draft (`Back` allowed). Save failed (draft preserved, **Try again**, no optimistic advance). Resuming (`GET /api/me/onboarding`). Saved-complete (append-only). | Scale end points (`1` and `7`; `1` and `9` for Karolinska; `0` and `5` for WHO-5). All-`1`s across a week. 200% text wrapping horizontal scale into a vertical radio group. |
-| Auth and permission | S01, S02, S07, S15, S19 | Default. Format validation error. Expired code with **Resend code**. Wrong code preserving e-mail. Session expired (`S19`). Permission denied or iPhone Safari tab without home-screen install. | 64-character local part e-mail. Non-Latin script input. Single-letter local part (`a@b.hr`). Repeated resend taps. |
-| Data and explanation | S11, S13, S14 | Default with data. Empty (`0` check-ins). Loading. Error with **Try again**. Tie on S11 (`diff < 0.5` → morning block, rule `tie`). Not enough data on S11 (`< 2` values → morning block, rule `not enough data`). | Zero check-ins in a week. All 14 windows filled plus extra out-of-window entries. All-`1`s week. Tie at `4.00` versus `3.55`. Skipped task on S11. |
-| Free-text and demographic inputs | S04, S10, S18 | Default. HTTP 400 validation error (never clamped). Skipped task (`S10`). Save failed preserving typed draft. | Empty task (`Skip`). One-word task. Full sentence with emoji. 120-character unbroken token without spaces. |
+5 screens (1 item per screen). Back edits local draft; append-only after save.
 
-## 5. Pilot edge cases (EC01–EC14)
+- Back: A4.
+- "Save baseline" -> **B2** Check-in (10/10 → 1st check-in, forward).
+- Automatic -> **E5** Closed mid-WHO-5 (app closed mid-WHO-5, edge case).
+- Automatic -> **E2** Offline / Save failed (offline / save failed, edge case).
+- Reached from: A4, E5.
 
-| ID | Edge case | Screens | Rule shown in the app |
-|---|---|---|---|
-| EC01 | Check-in outside both windows (before `08:00` or `20:00–24:00`) | S08, S09 | Stored with timestamp, counts as missed for averages, and the UI states that it fell outside the window |
-| EC02 | Multiple check-ins inside the same window | S08, S09, S11 | Only the first check-in in `08:00–12:59` or `13:00–19:59` counts; later entries are stored as extra check-ins |
-| EC03 | Day 3 to Day 4 transition | S08, S10, S11 | Baseline ends; first morning open asks for the daily task (`S10`) and shows the recommended slot (`S11`) |
-| EC04 | Day 14 to Day 15 transition | S08, S15 | Final measurement phase starts; both daily check-ins require the Karolinska item and send e-mail links |
-| EC05 | Day 17 evening protocol | S16, S17, S18 | Evening flow unlocks mandatory WHO-5 T1, three acceptance items (`1–7`) and one open question |
-| EC06 | Tie rule (`diff < 0.5`) | S11 | Recommends morning block `09:00–12:00` and records `rule_id = "tie"` |
-| EC07 | Not-enough-data rule (`< 2` values in a window) | S11 | Recommends morning block `09:00–12:00` and records `rule_id = "not enough data"` |
-| EC08 | Skipped daily task | S10, S11 | Recommendation still renders from prior check-ins; fallback wording without task text is marked `open` |
-| EC09 | Baseline Days 1–3 | S06, S08 | `showsRecommendations(day)` is `false`; S10, S11 and S12 do not appear |
-| EC10 | Weekends during Days 4–17 | S10, S11, S12 | Recommendations and optional check-ins run every day, including Saturday and Sunday |
-| EC11 | Adherence never answered | S12 | Optional; the app never blocks or nags beyond the scheduled reminders |
-| EC12 | Duplicate save retries | S03, S04, S05e, S08, S16 | Idempotent; database uniqueness prevents duplicate saved measurements |
-| EC13 | App closed mid-WHO-5 | S05a–S05e, S16 | Completed sections stay complete; unsubmitted WHO-5 restarts from item 1 so no partial health draft stays on device |
-| EC14 | iPhone Web Push without home-screen install | S07, S15 | `10:00` and `16:00` e-mails on measurement days (1–3, 15–17) carry a direct check-in link |
+### A6 · Notifications (Pilot v1)
 
-## 6. Annotation layers
+Asked only after the first check-in (B2). Denial never blocks use.
 
-### 6.1 Paired `failure` and `recovery` stickies
+- "Enable reminders" -> **B1** Reminder (10:00 & 16:00, automatic).
+- "Not now" -> **E6** Push off / iPhone tab (denied / iPhone tab, edge case).
+- Reached from: B2.
 
-| Failure ID | Screen | Failure scenario (Strontium) | Recovery ID | Documented recovery path (Barium) |
-|---|---|---|---|---|
-| F01 | S02 | One-time code expired before entry | R01 | Activate **Resend code** on S02; e-mail stays populated |
-| F02 | S02 | Wrong six-digit code entered | R02 | Edit code inline or resend on S02; no puzzle or lockout timer |
-| F03 | S08, S19 | Session token expired mid-study (`401 unauthorized`) | R03 | Sign in on S19, call `GET /api/me/onboarding`, resume at first incomplete step or S08 |
-| F04 | S01, S19 | Backend missing or invalid `SUPABASE_ANON_KEY` (`503 unavailable`) | R04 | Show service-unavailable message with **Try again**; set publishable key and verify `/api/health` |
-| F05 | S06, S08 | Unapplied migration `20261115000000_check_ins_energy.sql` causes HTTP 500 on `POST /api/me/check-ins` | R05 | Preserve scale selections with **Try again** and `save_failed` event; apply migration before Day 1 |
-| F06 | S03, S04, S05e | Offline during onboarding section save | R06 | Keep local draft intact on screen and show **Try again**; never advance optimistically |
-| F07 | S08, S09, S12 | Offline or cold-start timeout during check-in or adherence save | R07 | Keep selected answer on screen with **Try again**; idempotent retry prevents duplicate rows |
-| F08 | S01, S02, S08 | Rate-limit HTTP 429 on code resend or check-in submit | R08 | Preserve input and show wait message (exact threshold paired with `O04`) |
-| F09 | S07, S15 | iPhone browser tab without home-screen install or Web Push denied | R09 | Continue without blocking; send measurement-day e-mail deep links at `10:00` and `16:00` |
-| F10 | S01–S19 | Corporate or university FortiGate blocks `ionie.io` as newly registered domain | R10 | Switch to mobile data or personal Wi-Fi; submit FortiGuard recategorisation before 23 Nov |
+## B · Daily Loop
 
-### 6.2 Bounded `jev-candidate` stickies ([ADR 0011](../architecture/decisions/0011-system-one-ux-evaluation.md))
+_Days 1–17 · 10:00 & 16:00 check-in (≤ 15 s)_
 
-Every `jev-candidate` proposal operates offline on synthetic or legally cleared redacted text only. Jev never calculates energy slots ([ADR 0008](../architecture/decisions/0008-no-ai-model.md)), never touches Croatian research items, never receives participant data and never evaluates screenshots for accessibility.
+### B1 · Reminder (Core flow)
 
-| ID | Screens | Priority and bounded job |
-|---|---|---|
-| J01 | S01, S02, S19 | `Jev P0`: synthetic English copy review of sign-in, expired-code and session-expired messages (`Noul`: ambiguous action or error?; `Score`: clarity rubric) |
-| J02 | S03, S04, S05a–S05e | `Jev P0`: synthetic English copy review of setup progress labels and save-failed messages (Croatian instruments excluded) |
-| J03 | S06, S08, S09 | `Jev P0`: synthetic English copy review of check-in scale labels and out-of-window notice (`Noul`: possible health claim?) |
-| J04 | S11, S13, S14 | `Jev P0`: synthetic English copy review of "Based on …" explanation and lowest-energy-days text to rule out health-risk claims |
-| J05 | S01–S18 | `Jev P0`: UX issue triage on synthetic or legally cleared redacted usability notes (`Choice`: stage and type; `Noul`: accessibility barrier?; `Score`: severity) |
-| J06 | S01, S02, S07, S15, S19 | `Jev P1`: post-pilot support routing to sign-in, reminders, check-in, accessibility or privacy/withdrawal with mandatory human fallback |
+10:00 morning and 16:00 afternoon reminders. E-mail link fallback on KSS days.
 
-### 6.3 `open` stickies awaiting Juraj
+- "ionie · How is your energy? 15-second check-in" -> **B2** Check-in (tap notification, forward).
+- "Days 1–3 & 15–17: e-mail link" -> **B2** Check-in (e-mail deep link, automatic).
+- Reached from: A6.
 
-| ID | Screens | Unresolved decision |
-|---|---|---|
-| O01 | S08, S09 | Whether the Karolinska item (1–9) appears on Days 4–14 in addition to mandatory measurement days 1–3 and 15–17 |
-| O02 | S04 | Exact three demographic items, option codes and approved Croatian text before the 22 Nov 20:00 freeze |
-| O03 | S03, S05a–S05e, S12, S16–S18 | Final Croatian instrument texts and `text_version` identifiers before 22 Nov 20:00 |
-| O04 | S01, S02, S08 | Rate-limit thresholds and cooldown windows for one-time code resends and check-in submissions |
-| O05 | S10, S11 | Fallback UI wording on S11 when a participant skips the daily task on S10 |
-| O06 | S20 | Post-pilot screen behaviour from Day 18 (10 Dec 2026) until pilot deletion (by 30 Sep 2027) |
-| O07 | S02, S15 | Whether Brevo SMTP ([ADR 0009](../architecture/decisions/0009-brevo-email.md)) also sends Supabase Auth one-time codes and measurement-day reminder e-mails |
+### B2 · Check-in (Core flow)
+
+Cognitive 1–7, physical 1–7, Karolinska 1–9 on days 1–3 and 15–17 (FR2).
+
+- "Cognitive: 1 Drained ··· 7 Rested" -> **E3** Outside window / 2nd (outside 08–20 / 2nd, edge case).
+- "Karolinska 1–9 (KSS days) Croatian, verbatim — Juraj" -> **C3** WHO-5 (T1) (Day 17 evening, automatic).
+- "Save check-in" -> **B3** Adherence (Day 5+ next morning, automatic).
+- "Save check-in" -> **A6** Notifications (Day 1 only, forward).
+- "Save check-in" -> **B4** Today’s task (Day 4 morning, automatic).
+- "Save check-in" -> **C1** Energy profile (Days 1–3 baseline, forward).
+- Automatic -> **E2** Offline / Save failed (offline / 500 migration, edge case).
+- Reached from: A5, B1, B5, C2, C5, E2, E6.
+
+### B3 · Adherence (Core flow)
+
+First open next morning (Days 5–17). One tap, optional (FR7).
+
+- "Yes" -> **B4** Today’s task (saved, forward).
+- "Partly" -> **B4** Today’s task (saved, forward).
+- "No / Skip" -> **B4** Today’s task (skipped / no, forward).
+- Reached from: B2.
+
+### B4 · Today’s task (Core flow)
+
+First morning open on Days 4–17. Hidden on baseline Days 1–3 (FR4, FR12).
+
+- "See recommended slot" -> **B5** Recommended slot (compute slot, forward).
+- "Skip task" -> **B5** Recommended slot (slot without task, forward).
+- Reached from: B2, B3.
+
+### B5 · Recommended slot (Core flow)
+
+Deterministic rule from morning vs afternoon cognitive averages (FR5, ADR 0008).
+
+- "Done" -> **C1** Energy profile (profile, forward).
+- "+ Extra check-in" -> **B2** Check-in (extra check-in, forward).
+- Automatic -> **E4** Tie or < 2 check-ins (tie (<0.5) / <2 entries, edge case).
+- Reached from: B4, E3.
+
+## C · Weekly & Pilot End
+
+_Days 7, 14 summary & Day 17 evening_
+
+### C1 · Energy profile (Pilot v1)
+
+Average cognitive energy per window from own check-ins (FR6).
+
+- "Open weekly summary" -> **C2** Weekly summary (Days 7 & 14, forward).
+- Reached from: B2, B5, E4.
+
+### C2 · Weekly summary (Core flow)
+
+Days 7 and 14. Honeycomb with numbers + lowest-energy days (FR8).
+
+- Back: C1.
+- "Back to Today" -> **B2** Check-in (Back to Today, back).
+- Reached from: C1.
+
+### C3 · WHO-5 (T1) (Core flow)
+
+Day 17 evening mandatory final well-being index (FR10).
+
+- "Save final WHO-5" -> **C4** Final feedback (T1 saved, forward).
+- Reached from: B2.
+
+### C4 · Final feedback (Pilot v1)
+
+Three 1–7 acceptance items and one open free-text question.
+
+- Back: C3.
+- "Finish pilot" -> **C5** Resume / Post-pilot (pilot finished, forward).
+- Reached from: C3.
+
+### C5 · Resume / Post-pilot (Pilot v1)
+
+Returning sign-in resumes first incomplete step. Day 18+ state is OPEN.
+
+- "Session expired → resumes at first incomplete step" -> **A3** 18+ & Consent (first incomplete step, automatic).
+- "Go to Today" -> **B2** Check-in (active study day, forward).
+- Reached from: C4.
+
+## E · Edge Cases & Failures
+
+_Auth, offline, window rules, tie, Jev offline_
+
+### E1 · Expired / wrong code (Pilot v1)
+
+Auth error on A2. Recovery: resend code while keeping e-mail.
+
+- "Send new code" -> **A2** One-time code (new code sent, back).
+- Reached from: A2.
+
+### E2 · Offline / Save failed (Pilot v1)
+
+Covers offline, Hono 5xx & unapplied migration. Draft preserved, idempotent retry.
+
+- "Try again" -> **B2** Check-in (idempotent retry, back).
+- Reached from: A5, B2.
+
+### E3 · Outside window / 2nd (Pilot v1)
+
+Before 08:00, after 20:00, or 2nd entry in same window: stored, not counted.
+
+- "Back to Today" -> **B5** Recommended slot (Back to Today, back).
+- Reached from: B2.
+
+### E4 · Tie or < 2 check-ins (Pilot v1)
+
+Diff < 0.5 ("tie") or < 2 values in a window ("not enough data") → Morning block.
+
+- "Got it" -> **C1** Energy profile (Morning 09–12, back).
+- Reached from: B5.
+
+### E5 · Closed mid-WHO-5 (Pilot v1)
+
+Consent & About you stay saved. Unsubmitted WHO-5 restarts from item 1.
+
+- "Restart WHO-5 section" -> **A5** WHO-5 (T0) (WHO-5 item 1, back).
+- Reached from: A5.
+
+### E6 · Push off / iPhone tab (Pilot v1)
+
+iPhone Web Push needs Home Screen install; measurement days send e-mail link.
+
+- "Continue to check-in" -> **B2** Check-in (e-mail link → B2, back).
+- Reached from: A6.
+
+### E7 · API key / FortiGate (Pilot v1)
+
+Missing publishable anon key (503) or FortiGuard Newly Registered Domain block.
+
+- "Try again" -> **A1** E-mail (connection restored, back).
+- Reached from: A1.
+
+### E8 · Jev offline (ADR 0011) (Pilot v1)
+
+Bounded offline evaluation only. Never touches slot rules (ADR 0008) or HR text.
+
+- "Review gate only" -> **A1** E-mail (pre-release check, back).

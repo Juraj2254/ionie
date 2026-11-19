@@ -37,7 +37,7 @@ Start here to find any document in this repository. Everything is English (langu
 | [../research/newsletter-tooling.md](../research/newsletter-tooling.md) | Newsletter tooling for after the pilot: Brevo, listmonk, SES, React Email, GIF rules, costs, metrics |
 | [../research/hosting-domains.md](../research/hosting-domains.md) | Settled hosting and domain setup |
 | [../design/brand/tokens.css](../design/brand/tokens.css) | Canonical brand tokens |
-| [../design/ux/](../design/ux/board.html) | Pencil screen and user-flow board (`screen-map.pen`), PNG export (`screen-map.png`) and local interactive viewer (`board.html`) |
+| [../design/ux/](../design/ux/README.md) | Local Excalidraw screen and user-flow board (`src/spec.js`, `screen-map.excalidraw`, `screen-map.png`) |
 | [../design/app-icons/](../design/app-icons/) | App icon source and exports |
 | [../design/app-icons/glass/](../design/app-icons/glass/) | Glass icon, widget and idle-loop exploration (not shipped) |
 | [../design/reels/bible.md](../design/reels/bible.md) | Reel series rules; one folder per video |
