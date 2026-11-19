@@ -377,6 +377,7 @@ export const links = [
 export const globalRules = [
   'Tabs: Today · Profile. A tab is a root view with no Back button.',
   'Onboarding has 10 real progress units: E-mail (1) + Consent (1) + About you (3) + WHO-5 T0 (5).',
+  'Progress is truthful and accessible: text plus programmatic value, no animation, no endowed unit (implemented: packages/decisions progress.ts).',
   'Baseline Days 1–3 collect check-ins only; recommendations appear on Days 4–17 (weekends included).',
   'Research items (Consent, About you, WHO-5, Karolinska, Adherence, Acceptance) are Croatian, verbatim from Juraj.',
   'Recommendations are 100% deterministic rules in packages/decisions (ADR 0008). Jev is offline-only, in lane F (ADR 0011).',
