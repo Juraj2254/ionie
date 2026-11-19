@@ -15,6 +15,7 @@
     },
     "duolingo-character-style": { "source": "unknown", "source_path": ".agents/skills/duolingo-character-style", "revision": "unrecorded — provenance not yet verified" },
     "rossark-motion-skill": { "source": "unknown", "source_path": ".agents/skills/rossark-motion-skill", "revision": "unrecorded — provenance not yet verified" },
-    "supabase": { "source": "unknown", "source_path": ".agents/skills/supabase", "revision": "unrecorded — provenance not yet verified" }
+    "supabase": { "source": "unknown", "source_path": ".agents/skills/supabase", "revision": "unrecorded — provenance not yet verified" },
+    "ionie-screen-map": { "source": "created in this repository (github.com/Juraj2254/ionie), no upstream copy", "source_path": ".agents/skills/ionie-screen-map", "revision": "original work; see the session record of 2026-11-19", "local_modifications": "none" }
   }
 }
