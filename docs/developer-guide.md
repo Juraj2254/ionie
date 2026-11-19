@@ -87,7 +87,7 @@ The test version uses the glass icon **Lilac flame** (`design/app-icons/glass/`)
 
 `public/index.html` is the Expo web template (single output); keep `<div id="root">`. The shortcut opens standalone (no browser bar), which iOS also requires for Web Push. Icons do not animate on any platform.
 
-Components: `EnergyScale` (radio group, 44 pt targets, haptic tick on native, 6 and 7 differ by halo scale, not colour), `Button` (sodium face, darker lip, carbon text).
+Components: `EnergyScale` (radio group, 44 pt targets, haptic tick on native, 6 and 7 differ by halo scale, not colour), `Button` (sodium face, darker lip, carbon text), `SetupProgress` (truthful setup indicator for onboarding). `SetupProgress` counts ten real units through `setupProgress` in `packages/decisions`: e-mail 1, consent 1, demographics 3, WHO-5 5. It shows the count as text plus a programmatic `progressbar` value; its decorative unit boxes are hidden from assistive technology, and it has no animation. It is ready but not yet mounted on a route.
 
 ### Functional requirements status
 
@@ -108,10 +108,11 @@ Components: `EnergyScale` (radio group, 44 pt targets, haptic tick on native, 6 
 
 ## 4. Recommendation logic
 
-`packages/decisions` holds two things:
+`packages/decisions` holds three things:
 
 - `study.ts` (FR12): pilot day from the enrolment date, phase (`baseline` days 1–3, `active`, `finished`), Karolinska days. Tested in `study.test.ts`. **Still the 14-day version**; [pilot-study.md](product/pilot-study.md) requires 17 days with Karolinska on days 1–3 and 15–17 before 22 Nov 2026.
 - `engine.ts`: the earlier rule table R1–R7 (task type for the current moment from KSS, sleep quality and Pink's phases), kept from the first prototype. The slot logic below replaces it; only `phaseFor()` may stay as a reference curve.
+- `progress.ts`: truthful onboarding progress, ten real units (e-mail 1, consent 1, demographics 3, WHO-5 5), no endowed unit, near-end remaining text, `RangeError` on out-of-range input. Tested in `progress.test.ts`; mounted by the future onboarding screens ([onboarding-research-flow.md](product/onboarding-research-flow.md#3-apply-the-video-without-copying-its-manipulation)).
 
 Slot logic to build (rules v1, [pilot-study.md](product/pilot-study.md#recommendation-rules-v1-pilot)):
 
@@ -212,6 +213,7 @@ A commit that changes app behaviour without updating this guide is incomplete.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-11-19 | Implemented the truthful onboarding progress. `setupProgress` in `packages/decisions` counts ten real units, rejects out-of-range input and switches to a remaining-count near the end; tests cover it. The accessible `SetupProgress` component in `apps/mobile` shows text plus a programmatic value, with no animation. Not yet mounted; the onboarding slice wires it | Juraj asked to solve the accessibility problem from the supplied progress video: goal-gradient progress without its manipulation ([onboarding-research-flow.md](product/onboarding-research-flow.md#3-apply-the-video-without-copying-its-manipulation)) |
 | 2026-11-19 | Mapped an accessibility-first seven-day iOS submission sprint and the low-friction onboarding/data flow; added proposed ADR 0011 for bounded offline System One UX/CX evaluation. No application behaviour changed | Juraj asked for the mobile development process, video-informed question screens, usage research storage and a practical Jev role before code starts |
 | 2026-11-17 | App icon changed from V4 "Skok energije" to the glass icon "Lilac flame" on iOS, Android, favicon and landing. This includes adaptive and themed Android layers. The web app got `public/index.html` and `manifest.webmanifest`. The home-screen shortcut shows the icon and opens standalone. | Juraj asked for one of the glass icons in the test version, including when the app is added to a phone's home screen |
 | 2026-11-16 | Repository is now product-only (`Juraj2254/ionie`). Requirements FR1–FR12 and the pilot-study protocol moved into `docs/product/`. §1, §3 and §4 now follow them: 17-day pilot and morning/afternoon slot rules. The `study.ts` update remains pending | The product must continue after the pilot. The old plan lived outside this repository |
