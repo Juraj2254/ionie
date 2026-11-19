@@ -10,7 +10,8 @@ export const lanes = [
   { id: 'A', title: 'A · Day 1 Onboarding', who: 'New participant · ~2 min (10 real units)' },
   { id: 'B', title: 'B · Daily Loop', who: 'Days 1–17 · 10:00 & 16:00 check-in (≤ 15 s)' },
   { id: 'C', title: 'C · Weekly & Pilot End', who: 'Days 7, 14 summary & Day 17 evening' },
-  { id: 'E', title: 'E · Edge Cases & Failures', who: 'Auth, offline, window rules, tie, Jev offline' },
+  { id: 'E', title: 'E · Edge Cases & Failures', who: 'Auth, offline, window rules, tie, Jev boundary' },
+  { id: 'F', title: 'F · System One (Jev) · offline', who: 'Proposed only (ADR 0011) · outside the pilot runtime · no participant data' },
 ]
 
 export const statuses = {
@@ -256,13 +257,58 @@ export const screens = [
     ],
   },
   {
-    id: 'E8', lane: 'E', col: 7, title: 'Jev offline (ADR 0011)', status: 'v0', edge: true,
-    note: 'Bounded offline evaluation only. Never touches slot rules (ADR 0008) or HR text.',
+    id: 'E8', lane: 'E', col: 7, title: 'Jev boundary (ADR 0011)', status: 'v0', edge: true,
+    note: 'Boundary only: Jev runs offline on synthetic or redacted input, never in the participant runtime.',
     items: [
-      { kind: 'row', text: 'P0: English UX copy risk check' },
-      { kind: 'row', text: 'P0: Redacted UX issue triage' },
-      { kind: 'row', text: 'P1: Post-pilot support routing' },
-      { kind: 'btn', key: 'ok', text: 'Review gate only' },
+      { kind: 'banner', text: 'Offline · proposed only (ADR 0011)' },
+      { kind: 'row', key: 'copy', text: 'P0 · Synthetic UX copy review' },
+      { kind: 'row', key: 'triage', text: 'P0 · Redacted UX issue triage' },
+      { kind: 'row', key: 'route', text: 'P1 · Post-pilot support routing' },
+      { kind: 'primary', key: 'gate', text: 'Bounds & adoption gate' },
+    ],
+  },
+
+  // ── F · System One (Jev), offline (ADR 0011) ──────────────────────
+  {
+    id: 'F1', lane: 'F', col: 0, title: 'P0 · Copy review', status: 'v0', edge: true,
+    note: 'Semantic risks in English screen copy before release. Jev never edits copy.',
+    items: [
+      { kind: 'text', text: 'Pre-release · synthetic input' },
+      { kind: 'row', text: 'Noul: possible health claim?' },
+      { kind: 'row', text: 'Noul: action or error ambiguous?' },
+      { kind: 'row', text: 'Score: clarity vs written rubric' },
+      { kind: 'primary', key: 'ok', text: 'Back to boundary' },
+    ],
+  },
+  {
+    id: 'F2', lane: 'F', col: 1, title: 'P0 · Issue triage', status: 'v0', edge: true,
+    note: 'Synthetic or legally cleared, redacted usability notes reach the right workstream.',
+    items: [
+      { kind: 'text', text: 'Redacted notes only' },
+      { kind: 'row', text: 'Choice: journey stage · issue type' },
+      { kind: 'row', text: 'Noul: accessibility barrier?' },
+      { kind: 'row', text: 'Score: severity' },
+      { kind: 'primary', key: 'ok', text: 'Back to boundary' },
+    ],
+  },
+  {
+    id: 'F3', lane: 'F', col: 2, title: 'P1 · Support routing', status: 'v0', edge: true,
+    note: 'Post-pilot support requests routed to the right stream. A person always replies.',
+    items: [
+      { kind: 'text', text: 'Post-pilot only (Day 18+)' },
+      { kind: 'row', text: 'Choice: sign-in · reminders · check-in\naccessibility · privacy/withdrawal · other' },
+      { kind: 'row', text: 'Noul: privacy / withdrawal?' },
+      { kind: 'primary', key: 'ok', text: 'Back to boundary' },
+    ],
+  },
+  {
+    id: 'F4', lane: 'F', col: 3, title: 'Bounds & adoption gate', status: 'v0', edge: true,
+    note: 'Synthetic human-labelled evaluation first. A person approves every critical call.',
+    items: [
+      { kind: 'row', text: 'Never: slots, research wording,\npilot data, WCAG verdicts, screenshots' },
+      { kind: 'row', text: 'Synthetic labelled set vs baseline' },
+      { kind: 'row', text: 'Thresholds from ionie’s own results' },
+      { kind: 'btn', key: 'ok', text: 'No runtime dependency' },
     ],
   },
 ]
@@ -316,7 +362,16 @@ export const links = [
   { from: 'E5.resume', to: 'A5', label: 'WHO-5 item 1', kind: 'back' },
   { from: 'E6.ok', to: 'B2', label: 'e-mail link → B2', kind: 'back' },
   { from: 'E7.retry', to: 'A1', label: 'connection restored', kind: 'back' },
-  { from: 'E8.ok', to: 'A1', label: 'pre-release check', kind: 'back' },
+
+  // F · System One (Jev), offline (ADR 0011)
+  { from: 'E8.copy', to: 'F1', label: 'P0 copy review', kind: 'edge' },
+  { from: 'E8.triage', to: 'F2', label: 'P0 triage', kind: 'edge' },
+  { from: 'E8.route', to: 'F3', label: 'P1 routing', kind: 'edge' },
+  { from: 'E8.gate', to: 'F4', label: 'bounds & gate', kind: 'edge' },
+  { from: 'F1.ok', to: 'E8', label: 'findings → human review', kind: 'back' },
+  { from: 'F2.ok', to: 'E8', label: 'low confidence → person', kind: 'back' },
+  { from: 'F3.ok', to: 'E8', label: 'escalation stays human', kind: 'back' },
+  { from: 'F4.ok', to: 'E8', label: 'ADR 0011 review', kind: 'back' },
 ]
 
 export const globalRules = [
@@ -324,5 +379,5 @@ export const globalRules = [
   'Onboarding has 10 real progress units: E-mail (1) + Consent (1) + About you (3) + WHO-5 T0 (5).',
   'Baseline Days 1–3 collect check-ins only; recommendations appear on Days 4–17 (weekends included).',
   'Research items (Consent, About you, WHO-5, Karolinska, Adherence, Acceptance) are Croatian, verbatim from Juraj.',
-  'Recommendations are 100% deterministic rules in packages/decisions (ADR 0008). Jev is offline-only (ADR 0011).',
+  'Recommendations are 100% deterministic rules in packages/decisions (ADR 0008). Jev is offline-only, in lane F (ADR 0011).',
 ]

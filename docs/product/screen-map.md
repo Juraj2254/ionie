@@ -27,7 +27,7 @@ Passwordless sign-in (FR1). No welcome carousel or optional steps.
 
 - "Send one-time code" -> **A2** One-time code (code sent, forward).
 - Automatic -> **E7** API key / FortiGate (503 / FortiGate, edge case).
-- Reached from: E7, E8.
+- Reached from: E7.
 
 ### A2 · One-time code (Core flow)
 
@@ -167,7 +167,7 @@ Returning sign-in resumes first incomplete step. Day 18+ state is OPEN.
 
 ## E · Edge Cases & Failures
 
-_Auth, offline, window rules, tie, Jev offline_
+_Auth, offline, window rules, tie, Jev boundary_
 
 ### E1 · Expired / wrong code (Pilot v1)
 
@@ -218,8 +218,44 @@ Missing publishable anon key (503) or FortiGuard Newly Registered Domain block.
 - "Try again" -> **A1** E-mail (connection restored, back).
 - Reached from: A1.
 
-### E8 · Jev offline (ADR 0011) (Pilot v1)
+### E8 · Jev boundary (ADR 0011) (Pilot v1)
 
-Bounded offline evaluation only. Never touches slot rules (ADR 0008) or HR text.
+Boundary only: Jev runs offline on synthetic or redacted input, never in the participant runtime.
 
-- "Review gate only" -> **A1** E-mail (pre-release check, back).
+- "P0 · Synthetic UX copy review" -> **F1** P0 · Copy review (P0 copy review, edge case).
+- "P0 · Redacted UX issue triage" -> **F2** P0 · Issue triage (P0 triage, edge case).
+- "P1 · Post-pilot support routing" -> **F3** P1 · Support routing (P1 routing, edge case).
+- "Bounds & adoption gate" -> **F4** Bounds & adoption gate (bounds & gate, edge case).
+- Reached from: F1, F2, F3, F4.
+
+## F · System One (Jev) · offline
+
+_Proposed only (ADR 0011) · outside the pilot runtime · no participant data_
+
+### F1 · P0 · Copy review (Pilot v1)
+
+Semantic risks in English screen copy before release. Jev never edits copy.
+
+- "Back to boundary" -> **E8** Jev boundary (ADR 0011) (findings → human review, back).
+- Reached from: E8.
+
+### F2 · P0 · Issue triage (Pilot v1)
+
+Synthetic or legally cleared, redacted usability notes reach the right workstream.
+
+- "Back to boundary" -> **E8** Jev boundary (ADR 0011) (low confidence → person, back).
+- Reached from: E8.
+
+### F3 · P1 · Support routing (Pilot v1)
+
+Post-pilot support requests routed to the right stream. A person always replies.
+
+- "Back to boundary" -> **E8** Jev boundary (ADR 0011) (escalation stays human, back).
+- Reached from: E8.
+
+### F4 · Bounds & adoption gate (Pilot v1)
+
+Synthetic human-labelled evaluation first. A person approves every critical call.
+
+- "No runtime dependency" -> **E8** Jev boundary (ADR 0011) (ADR 0011 review, back).
+- Reached from: E8.

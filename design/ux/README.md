@@ -34,4 +34,5 @@ The board is drawn from [`src/spec.js`](src/spec.js). Manual edits in the browse
 | A · Day 1 Onboarding | A1 E-mail. A2 One-time code. A3 18+ & Consent. A4 About you. A5 WHO-5 T0. A6 Notifications. |
 | B · Daily Loop | B1 Reminder. B2 Check-in. B3 Adherence. B4 Today's task. B5 Recommended slot. |
 | C · Weekly & Pilot End | C1 Energy profile. C2 Weekly summary. C3 WHO-5 T1. C4 Final feedback. C5 Resume / Post-pilot. |
-| E · Edge Cases & Failures | E1 Expired code. E2 Offline save. E3 Outside window. E4 Tie or `< 2` values. E5 Closed mid-WHO-5. E6 Push off. E7 API key / FortiGate. E8 Jev offline. |
+| E · Edge Cases & Failures | E1 Expired code. E2 Offline save. E3 Outside window. E4 Tie or `< 2` values. E5 Closed mid-WHO-5. E6 Push off. E7 API key / FortiGate. E8 Jev boundary. |
+| F · System One (Jev) · offline | F1 P0 Copy review. F2 P0 Issue triage. F3 P1 Support routing. F4 Bounds & adoption gate. Proposed only (ADR 0011), outside the pilot runtime. |

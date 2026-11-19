@@ -10,7 +10,7 @@ Start here to find any document in this repository. Everything is English (langu
 | [product/pilot-study.md](product/pilot-study.md) | The 17-day pilot the app must implement: calendar, time windows, recommendation rules v1, instrument text, data and deletion, code status |
 | [product/accessibility-first-sprint.md](product/accessibility-first-sprint.md) | Seven-day iOS submission plan: accessibility contract, daily workstreams, test matrix and release gates |
 | [product/onboarding-research-flow.md](product/onboarding-research-flow.md) | Low-friction onboarding, truthful progress, answer storage, usage events and bounded System One UX/CX evaluation |
-| [product/screen-map.md](product/screen-map.md) | Complete screen and user-flow map (S01–S20), state checklist, 14 pilot edge cases and failure/Jev annotations |
+| [product/screen-map.md](product/screen-map.md) | Complete screen and user-flow map (lanes A–F), core flow, edge-case recovery paths and bounded offline System One (Jev) candidates |
 
 ## Build the app
 
