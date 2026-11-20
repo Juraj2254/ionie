@@ -11,7 +11,7 @@ How the ionie app is built and which rules keep it valid during the pilot study.
 | Platform | Expo SDK 58 app; participants use the web export, developers use Expo Go |
 | AI models | None in the app or recommendation runtime ([ADR 0008](architecture/decisions/0008-no-ai-model.md)); offline UX/CX evaluation with Jev is proposed only ([ADR 0011](architecture/decisions/0011-system-one-ux-evaluation.md)) |
 | Source of truth | [product/requirements.md](product/requirements.md) (FR1–FR12), then [product/pilot-study.md](product/pilot-study.md) |
-| Last reviewed | 2026-11-19 |
+| Last reviewed | 2026-11-20 |
 
 ## 1. Rules that constrain the code
 
@@ -27,6 +27,7 @@ These come from the product requirements and the pilot-study protocol. Code must
 8. **No health claims.** Nothing may suggest detection, diagnosis, screening or treatment. No severity or risk language.
 9. **No gamification during the study** (rewards, streaks). It would mix with the effect of the recommendation.
 10. **Language split.** Product UI is English. Research items inside the app (Karolinska item, adherence question, WHO-5 if in-app) stay Croatian for instrument validity.
+11. **No spinners, ever** (Juraj, 20 Nov 2026). Loading shows the `Skeleton` component: a branded, low-fidelity outline of the screen that comes next, in the section tint, with a slow glow pulse. Lint rejects `ActivityIndicator` from `react-native`.
 
 ## 2. Architecture
 
@@ -87,7 +88,7 @@ The test version uses the glass icon **Lilac flame** (`design/app-icons/glass/`)
 
 `public/index.html` is the Expo web template (single output); keep `<div id="root">`. The shortcut opens standalone (no browser bar), which iOS also requires for Web Push. Icons do not animate on any platform.
 
-Components: `EnergyScale` (radio group, 44 pt targets, haptic tick on native, 6 and 7 differ by halo scale, not colour), `Button` (sodium face, darker lip, carbon text), `SetupProgress` (truthful setup indicator for onboarding). `SetupProgress` counts ten real units through `setupProgress` in `packages/decisions`: e-mail 1, consent 1, demographics 3, WHO-5 5. It shows the count as text plus a programmatic `progressbar` value; its decorative unit boxes are hidden from assistive technology, and it has no animation. It is ready but not yet mounted on a route.
+Components: `EnergyScale` (radio group, 44 pt targets, haptic tick on native, 6 and 7 differ by halo scale, not colour), `Button` (sodium face, darker lip, carbon text), `SetupProgress` (truthful setup indicator for onboarding). `SetupProgress` counts ten real units through `setupProgress` in `packages/decisions`: e-mail 1, consent 1, demographics 3, WHO-5 5. It shows the count as text plus a programmatic `progressbar` value; its decorative unit boxes are hidden from assistive technology, and it has no animation. It is ready but not yet mounted on a route. `Skeleton` (variants `check-in`, `slot`, `summary`, `generic`) replaces every loading spinner: it outlines the next screen in its section tint (sodium, barium, potassium, stardust) and pulses with a Reanimated CSS animation. The root layout shows `Skeleton variant="check-in"` while fonts load. It is one `progressbar` element labelled "Loading …"; its blocks are hidden from assistive technology.
 
 ### Functional requirements status
 
@@ -142,6 +143,7 @@ The product target is WCAG 2.2 AA for complete native/web processes plus Apple H
 - Scales are radio groups with labels such as "Mental energy 5 of 7" and a selected state.
 - Colour is never the only cue: numbers are printed on every scale point; 6 and 7 differ by size.
 - Text colours follow the contrast notes in `design/brand/tokens.css` (carbon on sodium 8.1:1; no sodium text on light backgrounds).
+- Loading is announced once (`Skeleton` label), and Reduced Motion stops the skeleton pulse.
 - Screens scroll and cap their width at 480 px on web.
 - Before native submission, the portrait-only configuration must support landscape or have a documented essential exception; 200% text, VoiceOver, Voice Control, Full Keyboard Access and Reduced Motion require manual testing on the finished flows.
 
@@ -213,6 +215,7 @@ A commit that changes app behaviour without updating this guide is incomplete.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-11-20 | Added the branded `Skeleton` loading component and replaced the root-layout `ActivityIndicator` with it. Lint now rejects `ActivityIndicator` imports (rule 11) | Juraj: never a loading spinner, always an animated, on-brand skeleton that previews the next screen |
 | 2026-11-19 | Implemented the truthful onboarding progress. `setupProgress` in `packages/decisions` counts ten real units, rejects out-of-range input and switches to a remaining-count near the end; tests cover it. The accessible `SetupProgress` component in `apps/mobile` shows text plus a programmatic value, with no animation. Not yet mounted; the onboarding slice wires it | Juraj asked to solve the accessibility problem from the supplied progress video: goal-gradient progress without its manipulation ([onboarding-research-flow.md](product/onboarding-research-flow.md#3-apply-the-video-without-copying-its-manipulation)) |
 | 2026-11-19 | Mapped an accessibility-first seven-day iOS submission sprint and the low-friction onboarding/data flow; added proposed ADR 0011 for bounded offline System One UX/CX evaluation. No application behaviour changed | Juraj asked for the mobile development process, video-informed question screens, usage research storage and a practical Jev role before code starts |
 | 2026-11-17 | App icon changed from V4 "Skok energije" to the glass icon "Lilac flame" on iOS, Android, favicon and landing. This includes adaptive and themed Android layers. The web app got `public/index.html` and `manifest.webmanifest`. The home-screen shortcut shows the icon and opens standalone. | Juraj asked for one of the glass icons in the test version, including when the app is added to a phone's home screen |

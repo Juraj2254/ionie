@@ -40,6 +40,7 @@ Audience: students and junior digital-marketing professionals, 20–28, digitall
 | Fonts | Baloo 2 for headings, Nunito for text | 26 Oct 2026 |
 | Accessibility | Accessibility-first design and acceptance: target WCAG 2.2 AA for complete native/web processes and Apple HIG. Manual VoiceOver, large-text, keyboard, contrast and Reduced Motion checks are release gates ([sprint](accessibility-first-sprint.md)) | 19 Nov 2026 |
 | Onboarding | No tour or optional questions before research. E-mail, code and consent are the only pre-question steps; progress reflects real completed actions ([flow](onboarding-research-flow.md)) | 19 Nov 2026 |
+| Loading states | Never a spinner. Loading shows an animated, on-brand skeleton that outlines the next screen at low fidelity; Reduced Motion keeps it static | 20 Nov 2026 |
 | Newsletter | Brevo, after the pilot only; pilot consent is not newsletter consent ([ADR 0009](../architecture/decisions/0009-brevo-email.md)) | 15 Nov 2026 |
 
 ## Known product risks

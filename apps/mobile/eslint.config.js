@@ -53,6 +53,11 @@ module.exports = defineConfig([
         {
           paths: [
             { name: 'react', importNames: ['useMemo', 'useCallback', 'memo'], message: memoMessage },
+            {
+              name: 'react-native',
+              importNames: ['ActivityIndicator'],
+              message: 'ionie never shows a spinner (Juraj, 20 Nov 2026). Use <Skeleton variant=...> from @/components/Skeleton.',
+            },
           ],
         },
       ],
