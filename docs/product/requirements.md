@@ -37,6 +37,7 @@ Audience: students and junior digital-marketing professionals, 20–28, digitall
 | No health claims | Nothing may suggest detection, diagnosis, screening or treatment; no severity or risk language | 26 Oct 2026 |
 | Language | Product UI, landing page, brand and videos are English. Research items shown inside the app during the pilot (Karolinska item, adherence question, WHO-5) are Croatian, because the pilot runs in Croatia and the instrument text must not change | 26 Oct 2026 |
 | Name and brand | ionie, domain ionie.io, story "Energy Levels" ([brand story](../../research/brand-story.md)). Trademark not yet checked | 26 Oct 2026 |
+| Mascot | The ionie bee (Duolingo-style, from the branding sketch) talks to the user on key screens and peeks in from screen edges; its colour follows the glow level. It never shames or guilts ([brand story](../../research/brand-story.md)) | 20 Nov 2026 |
 | Fonts | Baloo 2 for headings, Nunito for text | 26 Oct 2026 |
 | Accessibility | Accessibility-first design and acceptance: target WCAG 2.2 AA for complete native/web processes and Apple HIG. Manual VoiceOver, large-text, keyboard, contrast and Reduced Motion checks are release gates ([sprint](accessibility-first-sprint.md)) | 19 Nov 2026 |
 | Onboarding | No tour or optional questions before research. E-mail, code and consent are the only pre-question steps; progress reflects real completed actions ([flow](onboarding-research-flow.md)) | 19 Nov 2026 |

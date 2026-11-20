@@ -74,6 +74,7 @@ Availability was checked by DNS on 26 Oct 2026. "Free" means no DNS delegation, 
 
 - An **ion** is an atom with an electric charge: the thing the brain spends its energy moving (sodium, potassium), the thing Dawn's engine fires, the thing in the rover's spark.
 - **Ionie** sounds like a name, so it can be a character: a small charged particle that glows brighter the more energy you have, and changes colour like a flame test. That gives the Rive state machine one clear input, the glow level 1–7.
+- **Mascot update (Juraj, 20 Nov 2026):** the app's character is the Duolingo-style **bee** from the branding sketch (Git history, `archive/bee-sketch`): the electron on the logo's orbit becomes the bee that circles your energy. Its body colour follows the glow level 1–7. The Energy Levels story and palette stay; the bee is the character, not a return to the bee brand territory. Drawing: `design/ux/src/bee.mjs` and `design/reels/4-ionie-guide/`.
 - It is easy to say in English and Croatian ("AY-oh-nee").
 
 ### Risks
