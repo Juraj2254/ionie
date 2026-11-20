@@ -24,7 +24,7 @@ node src/render-mockups.mjs        # writes mockups/src/*.html from src/spec.js 
 frames raw/*.png                    # frames-cli wraps each in the iPhone 18 Pro bezel
 ```
 
-[`render-mockups.mjs`](src/render-mockups.mjs) maps each screen to the product-first direction (Juraj, 20 Nov 2026): minimal research framing, short friendly copy, the **ionie** mascot (the round charged particle from `design/reels/bible.md`, drawn as inline SVG) on key moments, and the FR8 honeycomb in the weekly summary. One brand accent carries each section. Xenon is onboarding, sodium is energy, barium is the task and slot, potassium is profile and summary, and strontium appears on errors only. Research items stay Croatian-verbatim placeholders, visually secondary. [frames-cli](https://github.com/viticci/frames-cli) downloads its Apple Frames asset pack separately on first use.
+[`render-mockups.mjs`](src/render-mockups.mjs) maps each screen to the product-first direction (Juraj, 20 Nov 2026). Every screen gets minimal research framing, short friendly copy, and the **ionie** mascot (the round charged particle from `design/reels/bible.md`, drawn as inline SVG) on key moments. The weekly summary keeps the FR8 honeycomb. One brand accent carries each section. Xenon is onboarding, sodium is energy, barium is the task and slot, potassium is profile and summary, and strontium appears on errors only. Research items stay Croatian-verbatim placeholders, visually secondary. [frames-cli](https://github.com/viticci/frames-cli) downloads its Apple Frames asset pack separately on first use.
 
 ## How to read the board
 
