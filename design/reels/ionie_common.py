@@ -162,3 +162,84 @@ def meter(k, x, y, w, h, frac, label, color=SODIUM):
     k.rect(x + w, y + h * 0.3, 24, h * 0.4, "#C9B48E", r=6)
     k.rect(x + 14, y + 14, max(0.0, (w - 28) * frac), h - 28, color, r=14)
     k.text(label, x + w / 2, y + h + 90, size=78, color=LATTE, font="title")
+
+
+# ---------------------------------------------------------------- the bee (mascot since 20 Nov 2026)
+
+WING_A = "#DCEBFF"
+WING_B = "#C4DCFB"
+GLOW = ["#FFF4D6", "#FFE9A8", "#FFDC75", "#FFCD47", "#FFC229", "#FFB81C", "#FFB81C"]
+
+
+def bee(k, x, y, size, mood="calm", color=SODIUM, glow=0.0, flap=0.0, facing=1, rot=0.0, talking=False,
+        look=(0.0, 0.0), key=0):
+    """The ionie bee, Duolingo style: the same drawing as design/ux/src/bee.mjs.
+
+    (x, y) = body centre, size = body length in px. mood: sleepy | calm | happy | wink | talk.
+    flap 0..1 = wing flutter speed (0 resting). talking=True moves the mouth on the voiceover's words.
+    look = pupil offset (-1..1, -1..1). glow 0..1.2 = the energy halo.
+    """
+    import skia
+    from reel.rig import _mouth_open
+
+    s = size / 140.0
+    if glow > 0:
+        k.glow(x, y - 10 * s, size * (0.8 + 0.6 * glow), color, strength=0.45 * glow)
+    with k.at(x, y, rot, s):
+        if facing < 0:
+            k.g.scale(-1, 1)
+        # wings: flutter around their roots
+        fl = math.sin(k.T * 38 + key) * 14 * flap if flap else 0
+        for (wx, wy, ww, wh, root, base_rot, col) in ((-40, -92, 34, 58, (-23, -38), -25, WING_B),
+                                                      (-14, -96, 34, 62, (3, -38), 10, WING_A)):
+            k.g.save()
+            k.g.translate(*root)
+            k.g.rotate(base_rot + fl)
+            k.g.translate(-root[0], -root[1])
+            k.rect(wx, wy, ww, wh, col, r=17)
+            k.g.restore()
+        # body capsule and the two carbon stripes, clipped to it
+        k.rect(-70, -42, 140, 84, color, r=42)
+        k.g.save()
+        k.g.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-70, -42, 140, 84), 42, 42), True)
+        k.rect(-46, -50, 17, 100, CARBON, r=8)
+        k.rect(-18, -50, 17, 100, CARBON, r=8)
+        k.ellipse(6, 30, 70, 18, "#000000", alpha=0.07)
+        k.g.restore()
+        # antennae, bouncing a little
+        bob = math.sin(k.T * 5 + key) * 2
+        k.line(40, -38, 48, -64 + bob, CARBON, width=6)
+        k.circle(48, -66 + bob, 7, CARBON)
+        k.line(56, -34, 70, -56 + bob, CARBON, width=6)
+        k.circle(71, -58 + bob, 7, CARBON)
+        # eyes: white pills, pupils, a blink every ~3 s
+        ph = (k.T + key * 0.37) % 3.2
+        shut = ph < 0.12
+        lx, ly = look[0] * 3, look[1] * 3
+        for ex in (26, 48):
+            if shut or mood == "happy":
+                k.poly([(ex + 1, -8), (ex + 8.5, -15), (ex + 16, -8)], CARBON, stroke=4, closed=False, smooth=True)
+                continue
+            k.rect(ex, -24, 17, 26, "#FFFFFF", r=8.5)
+            if mood == "wink" and ex == 48:
+                k.rect(ex - 1, -26, 19, 14, color)
+                continue
+            k.rect(ex + 5 + lx, -21 + ly, 9, 13, CARBON, r=4.5)
+            k.circle(ex + 11 + lx, -17 + ly, 2, "#FFFFFF")
+            if mood == "sleepy":
+                k.rect(ex - 2, -30, 21, 18, color)
+        # mouth
+        if talking:
+            o, _shape = _mouth_open(k, True)
+            if o > 0.08:
+                k.ellipse(46, 14, 6 + 3 * o, 2 + 8 * o, "#B03A3A")
+            else:
+                k.poly([(38, 13), (46, 19), (54, 13)], CARBON, stroke=4, closed=False, smooth=True)
+        elif mood == "happy":
+            k.poly([(34, 10), (46, 26), (58, 10)], "#B03A3A", smooth=True)
+            k.line(36, 10, 56, 10, "#FFFFFF", width=4)
+        elif mood == "sleepy":
+            k.line(40, 16, 52, 16, CARBON, width=4)
+        else:
+            k.poly([(38, 13), (46, 20), (54, 13)], CARBON, stroke=4, closed=False, smooth=True)
+    k.subject(x - size * 0.55, y - size * 0.75, size * 1.1, size * 1.1, "ionie")

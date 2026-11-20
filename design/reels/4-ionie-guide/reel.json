@@ -1,0 +1,271 @@
+{
+  "title": "ionie: your guide",
+  "look": {
+    "base": "explainer",
+    "palette": {
+      "bg": "#1E1409",
+      "sky": [
+        "#140D06",
+        "#1E1409",
+        "#2A1C10"
+      ],
+      "far": "#2A1C10",
+      "mid": "#3B2817",
+      "near": "#140D06",
+      "ground": "#2A1C10",
+      "ink": "#140D06",
+      "paper": "#FFF8E7",
+      "accent": "#FFB81C",
+      "accent2": "#8550F2",
+      "accent3": "#2FA84A",
+      "light": "#FFE9A8",
+      "rim": "#FFF8E7",
+      "text": "#FFF8E7",
+      "mars": "#C9643A"
+    },
+    "fonts": {
+      "hook": "Baloo2-ExtraBold.ttf",
+      "title": "Baloo2-ExtraBold.ttf",
+      "caption": "Nunito-ExtraBold.ttf",
+      "label": "Nunito-ExtraBold.ttf"
+    },
+    "captions": {
+      "style": "plain",
+      "size": 76,
+      "fill": "#FFF8E7",
+      "highlight": "#FFB81C",
+      "stroke": "#140D06",
+      "case": "none"
+    },
+    "post": {
+      "grain": 0.0,
+      "vignette": 0.25,
+      "bloom": 0.35
+    }
+  },
+  "fps": 30,
+  "seed": 48,
+  "cast": {},
+  "hook": {
+    "text": "Meet ionie. It learns when you glow.",
+    "to": 2.4,
+    "highlight": [
+      "glow"
+    ],
+    "y": 230,
+    "size": 92
+  },
+  "beats": {
+    "twist": 21.0
+  },
+  "script": [
+    {
+      "say": "Hi! I'm ionie, and I learn when you glow.",
+      "shots": [
+        "hello"
+      ]
+    },
+    {
+      "say": "You plan your day by the clock. Your energy has other plans.",
+      "shots": [
+        "clocks"
+      ]
+    },
+    {
+      "say": "So twice a day, I buzz you. It takes fifteen seconds.",
+      "shots": [
+        "buzz"
+      ]
+    },
+    {
+      "say": "Tap how charged your mind and body feel.",
+      "shots": [
+        "checkin"
+      ]
+    },
+    {
+      "say": "Then tell me the one task that matters most today.",
+      "shots": [
+        "task"
+      ]
+    },
+    {
+      "say": "Every check-in fills one cell of your week.",
+      "shots": [
+        "comb"
+      ]
+    },
+    {
+      "say": "And then, your slot lights up.",
+      "shots": [
+        "slot"
+      ]
+    },
+    {
+      "say": "Nine to twelve. Your brightest hours. Do the big thing there.",
+      "shots": [
+        "slotclose"
+      ]
+    },
+    {
+      "say": "No streaks and no guilt. Only your own energy.",
+      "shots": [
+        "calm"
+      ]
+    },
+    {
+      "say": "So, how charged are you right now?",
+      "shots": [
+        "ask"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "hello",
+      "move": "push"
+    },
+    {
+      "id": "clocks",
+      "move": "dolly-left",
+      "transition": "whip"
+    },
+    {
+      "id": "buzz",
+      "move": "push",
+      "sfx": [
+        {
+          "t": 0.85,
+          "name": "buzz"
+        }
+      ]
+    },
+    {
+      "id": "checkin",
+      "move": "drift",
+      "sfx": [
+        {
+          "t": 1.0,
+          "name": "pop"
+        },
+        {
+          "t": 1.7,
+          "name": "pop"
+        }
+      ]
+    },
+    {
+      "id": "task",
+      "move": "pan-right",
+      "transition": "whip",
+      "sfx": [
+        {
+          "t": 0.4,
+          "name": "type",
+          "gain": 2
+        },
+        {
+          "t": 2.2,
+          "name": "click",
+          "gain": 2
+        }
+      ]
+    },
+    {
+      "id": "comb",
+      "move": "pull",
+      "transition": "cut",
+      "sfx": [
+        {
+          "t": 0.4,
+          "name": "tick"
+        },
+        {
+          "t": 1.2,
+          "name": "tick"
+        },
+        {
+          "t": 2.0,
+          "name": "tick"
+        }
+      ],
+      "wide": true
+    },
+    {
+      "id": "slot",
+      "move": "crash-zoom",
+      "transition": "flash",
+      "sfx": [
+        {
+          "t": 0.6,
+          "name": "sparkle"
+        }
+      ]
+    },
+    {
+      "id": "slotclose",
+      "move": "push",
+      "transition": "cut",
+      "sfx": [
+        {
+          "t": 0.3,
+          "name": "chime"
+        }
+      ]
+    },
+    {
+      "id": "calm",
+      "move": "still",
+      "transition": "fade"
+    },
+    {
+      "id": "ask",
+      "move": "push",
+      "transition": "cut",
+      "sfx": [
+        {
+          "t": 0.4,
+          "name": "pop"
+        }
+      ]
+    }
+  ],
+  "voice": {
+    "engine": "kokoro",
+    "id": "bright-woman",
+    "speed": 0.84,
+    "pause": 0.45
+  },
+  "captions": {
+    "emphasis": [
+      "glow",
+      "fifteen",
+      "slot",
+      "Nine",
+      "twelve",
+      "guilt",
+      "right",
+      "now"
+    ],
+    "size": 72,
+    "y": 1290,
+    "style": "plain"
+  },
+  "music": {
+    "mood": "hopeful",
+    "gain": -6
+  },
+  "outro": 1.4,
+  "post": {
+    "caption": "Meet ionie: it learns when your energy peaks and finds the slot for your hardest task.",
+    "hashtags": [
+      "#productivity",
+      "#studytips",
+      "#energylevels",
+      "#worksmarter"
+    ],
+    "alt": "Animated bee mascot ionie guides through the ionie app: a reminder, a two-tap energy check-in, today's task, a honeycomb week and a recommended morning time slot.",
+    "yt_title": "Meet ionie, the bee that learns when you glow",
+    "pinned": "How charged are you right now, 1 to 7?"
+  }
+}

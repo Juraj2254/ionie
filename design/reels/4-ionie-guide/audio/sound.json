@@ -1,0 +1,132 @@
+{
+ "mood": "hopeful",
+ "music": "hopeful-wonders: Wonders [cinematic background music][107 bpm] by Seth_Makes_Sounds \u2014 https://freesound.org/people/Seth_Makes_Sounds/sounds/814843/ (CC0)",
+ "events": [
+  {
+   "t": 3.09,
+   "name": "whip",
+   "kind": "sfx",
+   "auto": true,
+   "gain": -4
+  },
+  {
+   "t": 8.41,
+   "name": "buzz",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 12.66,
+   "name": "pop",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 13.36,
+   "name": "pop",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 15.1,
+   "name": "type",
+   "kind": "sfx",
+   "auto": false,
+   "gain": 2
+  },
+  {
+   "t": 16.9,
+   "name": "click",
+   "kind": "sfx",
+   "auto": false,
+   "gain": 2
+  },
+  {
+   "t": 14.53,
+   "name": "whip",
+   "kind": "sfx",
+   "auto": true,
+   "gain": -4
+  },
+  {
+   "t": 18.56,
+   "name": "tick",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 19.36,
+   "name": "tick",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 20.16,
+   "name": "tick",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 21.64,
+   "name": "sparkle",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 20.99,
+   "name": "impact",
+   "kind": "sfx",
+   "auto": true,
+   "gain": -6
+  },
+  {
+   "t": 23.76,
+   "name": "chime",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 27.28,
+   "name": "whoosh",
+   "kind": "sfx",
+   "auto": true,
+   "gain": -14
+  },
+  {
+   "t": 31.84,
+   "name": "pop",
+   "kind": "sfx",
+   "auto": false,
+   "gain": -6
+  },
+  {
+   "t": 0.0,
+   "name": "sting",
+   "kind": "sfx",
+   "auto": true,
+   "gain": -8
+  }
+ ],
+ "voiced": true,
+ "loudness": {
+  "input_i": "-18.70",
+  "input_tp": "-0.92",
+  "input_lra": "5.70",
+  "input_thresh": "-29.22",
+  "output_i": "-15.91",
+  "output_tp": "-1.50",
+  "output_lra": "4.40",
+  "output_thresh": "-26.34",
+  "normalization_type": "dynamic",
+  "target_offset": "-0.09"
+ },
+ "total": 34.9
+}
