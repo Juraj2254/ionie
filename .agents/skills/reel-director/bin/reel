@@ -1,0 +1,12 @@
+#!/bin/sh
+# reel: the Reel Director kit's command line. Runs the kit with its own Python.
+KIT="$(cd "$(dirname "$0")/.." && pwd)"
+PY="${REEL_PYTHON:-$HOME/.cache/reel-director/venv/bin/python}"
+if [ ! -x "$PY" ]; then
+  echo "The kit isn't installed yet: run sh \"$KIT/install.sh\"" >&2
+  exit 1
+fi
+[ -f "$HOME/.cache/reel-director/ld_path" ] && LD_LIBRARY_PATH="$(cat "$HOME/.cache/reel-director/ld_path")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" && export LD_LIBRARY_PATH
+[ -d "$HOME/.cache/reel-director/bin" ] && PATH="$HOME/.cache/reel-director/bin:$PATH" && export PATH
+[ -f /etc/fonts/fonts.conf ] || { FONTCONFIG_FILE="$KIT/fonts/fonts.conf"; export FONTCONFIG_FILE; }
+PYTHONPATH="$KIT${PYTHONPATH:+:$PYTHONPATH}" exec "$PY" -m reel.cli "$@"

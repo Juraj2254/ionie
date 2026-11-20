@@ -21,7 +21,7 @@ Juraj asked for an animation made with the reel-director kit ("reel bot factory"
 
 # Skills used
 
-- `reel-director` — from `~/tools/reel-director-kit` (local install, not vendored: it ships a Python venv, fonts and a music cache; see Remaining work).
+- `reel-director` — vendored to `.agents/skills/reel-director/` from the local kit (no Git upstream; provenance unverified in `skills/lock.json`). Run `sh .agents/skills/reel-director/install.sh` once per computer.
 
 # Validation
 
@@ -31,4 +31,4 @@ Juraj asked for an animation made with the reel-director kit ("reel bot factory"
 
 - 1080p master after Juraj's OK: `reel render design/reels/4-ionie-guide --final && reel pack design/reels/4-ionie-guide`.
 - Critic fixes: vary the centred phone shots, more contrast in the skeletons, one close-up on the check-in dots.
-- Vendor the reel-director skill text under `skills/` if other agents need to re-render without the local kit.
+- Verify the reel-director upstream and pin its revision in `skills/lock.json`.

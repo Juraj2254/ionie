@@ -13,9 +13,32 @@
       "revision": "6b3013936910f5a700859649a9516e729839cdbf",
       "local_modifications": "Excluded evals/evals.json; no project changes to skill instructions or resources"
     },
-    "duolingo-character-style": { "source": "unknown", "source_path": ".agents/skills/duolingo-character-style", "revision": "unrecorded — provenance not yet verified" },
-    "rossark-motion-skill": { "source": "unknown", "source_path": ".agents/skills/rossark-motion-skill", "revision": "unrecorded — provenance not yet verified" },
-    "supabase": { "source": "unknown", "source_path": ".agents/skills/supabase", "revision": "unrecorded — provenance not yet verified" },
-    "ionie-screen-map": { "source": "created in this repository (github.com/Juraj2254/ionie), no upstream copy", "source_path": ".agents/skills/ionie-screen-map", "revision": "original work; see the session record of 2026-11-19", "local_modifications": "none" }
+    "duolingo-character-style": {
+      "source": "unknown",
+      "source_path": ".agents/skills/duolingo-character-style",
+      "revision": "unrecorded — provenance not yet verified"
+    },
+    "rossark-motion-skill": {
+      "source": "unknown",
+      "source_path": ".agents/skills/rossark-motion-skill",
+      "revision": "unrecorded — provenance not yet verified"
+    },
+    "supabase": {
+      "source": "unknown",
+      "source_path": ".agents/skills/supabase",
+      "revision": "unrecorded — provenance not yet verified"
+    },
+    "ionie-screen-map": {
+      "source": "created in this repository (github.com/Juraj2254/ionie), no upstream copy",
+      "source_path": ".agents/skills/ionie-screen-map",
+      "revision": "original work; see the session record of 2026-11-19",
+      "local_modifications": "none"
+    },
+    "reel-director": {
+      "source": "local install at ~/tools/reel-director-kit (no Git upstream on this machine)",
+      "source_path": ".agents/skills/reel-director",
+      "revision": "unrecorded — provenance not yet verified (copied 2026-11-20)",
+      "local_modifications": "Excluded examples/, out/ and __pycache__; no changes to instructions or code"
+    }
   }
 }
