@@ -50,8 +50,9 @@ Shared code: `packages/contracts` (Zod payloads plus the pure `createUsageTracke
 | `GET /api/health` | none | — | `{ ready }`; `ready` is false when Supabase is not configured | implemented |
 | `POST /api/me/check-ins` | Bearer | `CheckInRequest` | `201 { ok, id }`; `400 invalid`, `401 unauthorized`, `503 unavailable` | implemented, needs migration |
 | `POST /api/me/usage-events` | Bearer | `UsageEventBatch` (1–50 events) | `202 { ok, accepted }`; `400 invalid` (whole batch), `401`, `503` | implemented, needs migration |
-| `POST /api/auth/code`, `/verify`, `/refresh` | none | e-mail, code | session | proposed (ADR 0004) |
-| `POST /api/cron/reminders` | cron secret | — | — | proposed (ADR 0005) |
+| `POST /api/me/push-subscriptions`, `DELETE` | Bearer | `PushSubscriptionRequest` / `{ endpoint }` | `201` / `200` | implemented, needs migration |
+| `GET`/`POST /api/cron/reminders` | Bearer `CRON_SECRET` | — | `{ ok, slot, sent }` | implemented, needs recipient RPC + keys |
+| `POST /api/auth/code`, `/verify`, `/refresh` | none | e-mail, code | session | Wave 1 (`journey-onboarding`) |
 
 Every `/api/me/*` request verifies the token with Supabase Auth and runs the query as that participant, so RLS applies ([ADR 0003](architecture/decisions/0003-backend-and-data.md)). Errors use `{ ok: false, reason }` with reasons from `API_ERRORS`.
 
@@ -62,6 +63,7 @@ Every `/api/me/*` request verifies the token with Supabase Auth and runs the que
 | `SUPABASE_URL` | backend | root `.env` locally, Vercel project variable in production |
 | `SUPABASE_ANON_KEY` | backend | publishable key only; a `sb_secret_` key throws at startup |
 | `ALLOWED_ORIGINS` | backend | comma-separated; default `http://localhost:8081`; production `https://app.ionie.io` |
+| `CRON_SECRET`, `BREVO_API_KEY`, `VAPID_*`, `APP_URL` | backend | optional server-only reminder keys (`.env.example`); missing keys disable only their channel |
 | `RLS_TEST_MAILBOX` | RLS test | optional; real mailbox for plus-addressed test accounts |
 
 `.env` is ignored by Git. `.env.example` lists the names. The service role key is used only for analysis on a trusted machine and never appears in this repository.
@@ -218,6 +220,7 @@ A commit that changes app behaviour without updating this guide is incomplete.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-11-22 | Integrated Wave 1 Journey B1 & Ops (`9bcce7a`): wired `POST`/`DELETE /api/me/push-subscriptions` and `GET`/`POST /api/cron/reminders` in `apps/backend/src/app.ts` and `config.ts`, enabled `DELETE` CORS, added a 10 s timeout on Brevo fetches, and added schema + ops tests. | Approved by Quality Gate (`thr_78dg4hxjps`); ready for live keys (`CRON_SECRET`, `BREVO_API_KEY`, `VAPID_*`) and recipient RPC |
 | 2026-11-22 | Wave 0 review fixes: fixed static lip layer in `Button` and `OptionRow`, fixed `EnergyScale` deselection scale and 360 px wrapping, switched `Button` barium accent to `bariumLip` (AA contrast), fixed radio `checked` state and `SetupProgress` `accessible`, added 5 s screen-reader-aware timer to `UndoToast`, added `localDate` to `DailyTaskRequest`, and tightened docs prose. | Quality Gate review (`thr_35m5ejbw6d`) caught five primitive/accessibility issues before Wave 1 screens inherit them |
 | 2026-11-22 | Wave 0 shared foundation: updated `study.ts` to 17 days (KSS days 1–3 and 15–17). Built `slot.ts` v1 and removed legacy `engine.ts`. Expanded shared Zod contracts, added `MOTION`/`spacing` tokens, updated UI primitives, added `20261122120000_pilot_core_tables.sql`, unlocked landscape in `app.json`, and added rule 13 (zero research jargon in app UI). | Prepare shared contracts, decisions, tokens, UI primitives and schema so all four Wave 1 user-journey threads can build in parallel without conflicts |
 | 2026-11-22 | Added [duolingo-pattern-study.md](product/duolingo-pattern-study.md). It measures Duolingo's web app at a 390 px viewport on 14 screens. The mockups now use its spacing, buttons, option rows, progress pill and copy limits. New `P5` shows the save feedback panel; `P6` shows one question per screen. Rule 12 gains the measured motion tokens. No app code changed. `SetupProgress` must switch to the pill when mounted | Juraj asked to apply Duolingo's spacing, motion, interactions and copy length 1:1 to ionie's docs and mockups, patterns only, ionie brand kept |

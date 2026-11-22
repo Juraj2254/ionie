@@ -315,6 +315,7 @@ export function createBrevoMailer(apiKey: string, fetchImpl: typeof fetch = fetc
     async send(to, email) {
       const response = await fetchImpl('https://api.brevo.com/v3/smtp/email', {
         method: 'POST',
+        signal: AbortSignal.timeout(10_000),
         headers: { 'api-key': apiKey, 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           sender: REMINDER_SENDER,

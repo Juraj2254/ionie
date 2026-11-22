@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { cors } from 'hono/cors';
 import { CheckInRequest, UsageEventBatch, type ApiErrorCode } from '@ionie/contracts';
+import { createReminderRoutes, type ReminderDeps } from './routes/reminders.js';
 import type { Store } from './store.js';
 
 type Env = { Variables: { userId: string; token: string } };
@@ -9,7 +10,7 @@ type Env = { Variables: { userId: string; token: string } };
 const fail = (reason: ApiErrorCode) => ({ ok: false as const, reason });
 
 /** API for the app. The app never talks to Supabase directly (ADR 0003). */
-export function createApp(options: { store: Store | null; origins?: string[] }) {
+export function createApp(options: { store: Store | null; origins?: string[]; reminders?: ReminderDeps }) {
   const app = new Hono<Env>();
 
   app.use('*', async (c, next) => {
@@ -19,7 +20,7 @@ export function createApp(options: { store: Store | null; origins?: string[] }) 
   });
   app.use('/api/*', cors({
     origin: (origin) => (options.origins?.includes(origin) ? origin : undefined),
-    allowMethods: ['GET', 'POST', 'OPTIONS'],
+    allowMethods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
     allowHeaders: ['Content-Type', 'Authorization'],
   }));
   app.use('/api/*', bodyLimit({ maxSize: 16 * 1024, onError: (c) => c.json(fail('invalid'), 413) }));
@@ -56,6 +57,10 @@ export function createApp(options: { store: Store | null; origins?: string[] }) 
     await options.store!.insertUsageEvents(c.get('token'), c.get('userId'), parsed.data.events);
     return c.json({ ok: true as const, accepted: parsed.data.events.length }, 202);
   });
+
+  if (options.reminders) {
+    app.route('/', createReminderRoutes(options.reminders));
+  }
 
   app.onError((_error, c) => c.json(fail('unavailable'), 500));
   return app;
