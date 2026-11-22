@@ -1,20 +1,19 @@
-import { color, glow, shape } from '@ionie/ui-tokens';
+import { MOTION, color, shape, spacing } from '@ionie/ui-tokens';
 import { StyleSheet, View, type DimensionValue } from 'react-native';
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 
 /**
- * Branded skeleton loading (Juraj, 20 Nov 2026): ionie never shows a spinner. While data or
- * fonts load, the screen shows a low-fidelity outline of the screen that comes next, in the
- * section's brand tint, with a slow "glow" pulse. Reduced Motion: static tint, no pulse.
- * The whole skeleton is one accessible element ("Loading <screen>"); the blocks are hidden.
+ * Branded skeleton loading (Juraj, 20 Nov 2026): ionie never shows a spinner.
+ * Uses GPU-composited opacity pulse only (motion-and-interactions.md §2).
+ * Reduced Motion: static tint, no pulse.
  */
 export type SkeletonVariant = 'check-in' | 'slot' | 'summary' | 'generic';
 
-const TINT: Record<SkeletonVariant, { block: string; glow: string }> = {
-  'check-in': { block: color.sodiumTint, glow: glow[1] },
-  slot: { block: color.bariumTint, glow: '#eefaf0' },
-  summary: { block: color.potassiumTint, glow: '#f6f1ff' },
-  generic: { block: color.stardust, glow: color.cosmicLatte },
+const TINT: Record<SkeletonVariant, string> = {
+  'check-in': color.sodiumTint,
+  slot: color.bariumTint,
+  summary: color.potassiumTint,
+  generic: color.stardust,
 };
 
 const LABEL: Record<SkeletonVariant, string> = {
@@ -25,17 +24,29 @@ const LABEL: Record<SkeletonVariant, string> = {
 };
 
 function Block({ w, h, round, variant, still }: { w: DimensionValue; h: number; round?: boolean; variant: SkeletonVariant; still: boolean }) {
-  const t = TINT[variant];
   const pulse = still
     ? null
     : ({
-        animationName: { from: { backgroundColor: t.block }, to: { backgroundColor: t.glow } },
-        animationDuration: '1100ms',
+        animationName: { from: { opacity: 1 }, to: { opacity: 0.45 } },
+        animationDuration: `${MOTION.TIMING_SKELETON_MS}ms`,
         animationIterationCount: 'infinite',
         animationDirection: 'alternate',
         animationTimingFunction: 'ease-in-out',
       } as const);
-  return <Animated.View style={[{ width: w, height: h, borderRadius: round ? h / 2 : shape.radius, backgroundColor: t.block }, pulse]} />;
+  return (
+    <Animated.View
+      style={[
+        {
+          width: w,
+          height: h,
+          borderRadius: round ? h / 2 : shape.radius,
+          borderCurve: 'continuous',
+          backgroundColor: TINT[variant],
+        },
+        pulse,
+      ]}
+    />
+  );
 }
 
 export function Skeleton({ variant = 'generic' }: { variant?: SkeletonVariant }) {
@@ -44,7 +55,7 @@ export function Skeleton({ variant = 'generic' }: { variant?: SkeletonVariant })
   return (
     <View accessible accessibilityRole="progressbar" accessibilityLabel={LABEL[variant]} style={styles.screen}>
       <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.content}>
-        <Block {...b('72%', 34)} />
+        <Block {...b('72%', 31)} />
         {variant === 'check-in' && (
           <>
             {[0, 1].map((row) => (
@@ -76,7 +87,7 @@ export function Skeleton({ variant = 'generic' }: { variant?: SkeletonVariant })
           </>
         )}
         <View style={styles.push} />
-        <Block {...b('100%', 58)} />
+        <Block {...b('100%', spacing.buttonHeight)} />
       </View>
     </View>
   );
@@ -84,8 +95,8 @@ export function Skeleton({ variant = 'generic' }: { variant?: SkeletonVariant })
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: color.cosmicLatte },
-  content: { flex: 1, padding: 24, paddingTop: 64, gap: 24, maxWidth: 480, width: '100%', alignSelf: 'center' },
-  group: { gap: 12 },
+  content: { flex: 1, padding: spacing.screenX, paddingTop: 64, gap: 24, maxWidth: 480, width: '100%', alignSelf: 'center' },
+  group: { gap: spacing.gap },
   row: { flexDirection: 'row', justifyContent: 'space-between' },
   center: { alignItems: 'center' },
   push: { flex: 1 },

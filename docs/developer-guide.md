@@ -20,7 +20,7 @@ These come from the product requirements and the pilot-study protocol. Code must
 1. **Measurements are never edited.** Check-ins, WHO-5, Karolinska and adherence answers are insert-only. There is no UPDATE or DELETE policy on measurement tables, and the app offers no edit. An edited answer would silently corrupt the research record.
 2. **Out-of-range input is rejected, never clamped.** Zod schemas in `packages/contracts` and the engine both throw or return 400.
 3. **Days 1–3 show no recommendations** (FR12). `showsRecommendations(day)` in `packages/decisions` is the only switch. Day 1 is the enrolment date, never the first check-in.
-4. **Karolinska on the measurement days (1–3 and 15–17)**, in the same time windows (`asksKss(day)`; the code still says 12–14, see [pilot-study.md](product/pilot-study.md#status-in-the-code-16-nov-2026)).
+4. **Karolinska on the measurement days (1–3 and 15–17)**, in the same time windows (`asksKss(day)` in `packages/decisions/src/study.ts`).
 5. **Only the two WHO-5s are mandatory.** Daily use is optional and measured (H3), so the app must never block or nag beyond the two reminders.
 6. **Every recommendation stores its rule id** (`rule_id`) so pilot results can report how many recommendations rested on the user's own data.
 7. **Rules, not models.** Recommendation logic is pure, deterministic and publishable.
@@ -29,6 +29,7 @@ These come from the product requirements and the pilot-study protocol. Code must
 10. **Language split.** Product UI is English. Research items inside the app (Karolinska item, adherence question, WHO-5 if in-app) stay Croatian for instrument validity.
 11. **No spinners, ever** (Juraj, 20 Nov 2026). Loading shows the `Skeleton` component: a branded, low-fidelity outline of the screen that comes next, in the section tint, with a slow glow pulse. Lint rejects `ActivityIndicator` from `react-native`.
 12. **iOS ergonomics and motion** (Juraj, 22 Nov 2026). Follow [motion-and-interactions.md](product/motion-and-interactions.md): Reanimated 4 tokens (`.get()`/`.set()`), tabular numbers, continuous squircle corners, one-tap OTP autofill, swipe-to-dismiss sheets with explicit close buttons, shared-element card expansion, selective optimistic UI and Undo toasts (never on auth/consent/WHO-5), and strict Reduced Motion / Reduce Transparency fallbacks. Spacing, geometry, timings and copy length follow the measured Duolingo patterns in [duolingo-pattern-study.md](product/duolingo-pattern-study.md). Key values: `16` px side padding and `50` px buttons with a `4` px lip. Option rows are `62` px with radius `12`. Each screen asks one question, and Continue stays disabled until it is answered. Bubbles hold at most seven words.
+13. **Zero research jargon in the app UI** (Juraj, 22 Nov 2026). Never show internal research labels (`WHO-5`, `T0`, `T1`, `Karolinska`, `KSS`, `baseline`, `pilot`, `adherence`, `measurement`) in user-facing titles, buttons, bubbles or accessibility labels. Keep them in internal code, APIs and database schemas only. Approved Croatian instrument item text remains verbatim.
 
 ## 2. Architecture
 
@@ -91,51 +92,40 @@ Since 22 Nov 2026 every icon is a still of the ray-traced **glass slab logo** ([
 
 `public/index.html` is the Expo web template (single output); keep `<div id="root">`. The shortcut opens standalone (no browser bar), which iOS also requires for Web Push. Icons do not animate on any platform.
 
-Components: `EnergyScale` (radio group, 44 pt targets, haptic tick on native, 6 and 7 differ by halo scale, not colour), `Button` (sodium face, darker lip, carbon text), `SetupProgress` (truthful setup indicator for onboarding). `SetupProgress` counts ten real units through `setupProgress` in `packages/decisions`: e-mail 1, consent 1, demographics 3, WHO-5 5. It shows the count as text plus a programmatic `progressbar` value; its decorative unit boxes are hidden from assistive technology, and it has no animation. It is ready but not yet mounted on a route. `Skeleton` (variants `check-in`, `slot`, `summary`, `generic`) replaces every loading spinner: it outlines the next screen in its section tint (sodium, barium, potassium, stardust) and pulses with a Reanimated CSS animation. The root layout shows `Skeleton variant="check-in"` while fonts load. It is one `progressbar` element labelled "Loading …"; its blocks are hidden from assistive technology.
+Components: `EnergyScale` (radio group, wrapping 44 pt targets for 200% text, `tabular-nums`, haptic tick on native, Reanimated `SPRING_SNAPPY` halo scale), `Button` (50 px height, 16 px squircle radius, 4 px lip press over 100 ms, disabled `#efe6d2` with no lip, primary/secondary variants), `SetupProgress` (single 16 px pill + tabular text counter for 10 real units, static, accessible `progressbar`), `OptionRow` (62 px, 12 px squircle radius, 2/4 border), `FeedbackPanel` (`P5` slide-up confirmation panel with `PANEL_IN` overshoot), `UndoToast` (`P4` floating undo bar for reversible actions only), and `Skeleton` (variants `check-in`, `slot`, `summary`, `generic`, GPU-only `opacity` pulse). The root layout shows `Skeleton variant="check-in"` while fonts load.
 
 ### Functional requirements status
 
 | FR | Requirement ([requirements](product/requirements.md)) | Status |
 |---|---|---|
-| FR1 | Registration, sign-in, consent | Proposed, ADR 0004 |
-| FR2 | Check-in: cognitive and physical 1–7, Karolinska as research item, ≤ 15 s | Screen and API done; KSS item, sending and migration pending |
-| FR3 | Reminders 10:00 and 16:00, extra check-in any time | Proposed, ADR 0005 |
-| FR4 | Most important task, one line | Contract `DailyTaskRequest` only |
-| FR5 | Recommended slot with "Based on …" | Slot logic not built (see §4) |
-| FR6 | Individual energy profile per day part | Not started |
-| FR7 | One-tap adherence question | Contract `AdherenceRequest` only |
-| FR8 | Weekly summary (pilot: days 7 and 14) | Not started |
-| FR9 | Personalised notifications | Proposed, ADR 0005 |
-| FR10 | WHO-5 at T0 and T1 | Contract `Who5Request` and `who5Percent` |
-| FR11 | Usage log with timestamps | Typed contract (`UsageEventBody` union, 20 events), API, migration and app tracker done; migration unapplied; no screen emits events until sign-in (FR1) |
-| FR12 | Pilot phase per participant | Done for the old 14-day version: `studyDay`, `studyPhase`, `showsRecommendations`, `asksKss`; 17 days pending |
+| FR1 | Registration, sign-in, consent | Contracts and migration done; routes and screens in Wave 1 (`journey-onboarding`) |
+| FR2 | Check-in: cognitive and physical 1–7, Karolinska as research item, ≤ 15 s | Screen and API done; KSS item, backend wiring and migration apply in Wave 1 |
+| FR3 | Reminders 10:00 and 16:00, extra check-in any time | Push subscription contract and table done; cron and Brevo fallback in Wave 1 |
+| FR4 | Most important task, one line | Contract `DailyTaskRequest` and `daily_tasks` migration done; route and screen in Wave 1 |
+| FR5 | Recommended slot with "Based on …" | Deterministic `recommendSlot` v1 in `packages/decisions` and DB columns done; route and screen in Wave 1 |
+| FR6 | Individual energy profile per day part | Contract `EnergyProfileResponse` done; route and screen in Wave 1 |
+| FR7 | One-tap adherence question | Contract `AdherenceRequest` done; route and screen in Wave 1 |
+| FR8 | Weekly summary (pilot: days 7 and 14) | Contract `WeeklySummaryResponse` done; route and screen in Wave 1 |
+| FR9 | Personalised notifications | Proposed, ADR 0005; Wave 1 (`journey-reminders-ops`) |
+| FR10 | WHO-5 at T0 and T1 | Contract `Who5Request` (with `textVersion`), `who5Percent` and DB column done; routes and screens in Wave 1 |
+| FR11 | Usage log with timestamps | Typed contract (`UsageEventBody` union, 20 events), API, migration and app tracker done; migration unapplied; screens emit events once sign-in lands |
+| FR12 | Pilot phase per participant | Done for the 17-day pilot (`studyDay`, `studyPhase`, `showsRecommendations`, `asksKss` on days 1–3 and 15–17) |
 
 ## 4. Recommendation logic
 
-`packages/decisions` holds three things:
+`packages/decisions` holds three pure modules:
 
-- `study.ts` (FR12): pilot day from the enrolment date, phase (`baseline` days 1–3, `active`, `finished`), Karolinska days. Tested in `study.test.ts`. **Still the 14-day version**; [pilot-study.md](product/pilot-study.md) requires 17 days with Karolinska on days 1–3 and 15–17 before 22 Nov 2026.
-- `engine.ts`: the earlier rule table R1–R7 (task type for the current moment from KSS, sleep quality and Pink's phases), kept from the first prototype. The slot logic below replaces it; only `phaseFor()` may stay as a reference curve.
-- `progress.ts`: truthful onboarding progress, ten real units (e-mail 1, consent 1, demographics 3, WHO-5 5), no endowed unit, near-end remaining text, `RangeError` on out-of-range input. Tested in `progress.test.ts`; mounted by the future onboarding screens ([onboarding-research-flow.md](product/onboarding-research-flow.md#3-apply-the-video-without-copying-its-manipulation)).
-
-Slot logic to build (rules v1, [pilot-study.md](product/pilot-study.md#recommendation-rules-v1-pilot)):
-
-1. All valid check-ins from day 1 to yesterday; a check-in counts only inside its window (morning 08:00–12:59, afternoon 13:00–19:59, first one per window).
-2. Average cognitive energy per window.
-3. Both windows have at least 2 values and differ by at least 0.5: recommend the higher block (morning 09:00–12:00, afternoon 14:00–17:00).
-4. Difference below 0.5: morning block, rule "tie".
-5. A window with fewer than 2 values: morning block, rule "not enough data".
-6. Store both averages, the counts, the rule id and the shown text with every recommendation.
-
-When the slot logic lands, delete R1–R7 and its tests in the same commit and update this section.
+- `study.ts` (FR12): 17-day pilot schedule from enrolment date (`before`, `baseline` days 1–3, `active` days 4–17, `finished` day 18+), `showsRecommendations(day)` and `asksKss(day)` (days 1–3 and 15–17). Tested in `study.test.ts`.
+- `slot.ts` (FR5): deterministic slot rules v1 ([pilot-study.md](product/pilot-study.md#recommendation-rules-v1-pilot)). `windowForHour(localHour)` classifies morning (08:00–12:59) and afternoon (13:00–19:59). `recommendSlot(entries, todayIsoDate)` keeps only the first check-in per window per day before today, averages cognitive energy per window, and returns `09:00-12:00` or `14:00-17:00` with `ruleId` (`higher_average`, `tie` if diff < 0.5, or `not_enough_data` if a window has < 2 values), both averages, counts and a plain-English explanation. Tested in `slot.test.ts`. Legacy R1–R7 `engine.ts` was removed on 22 Nov 2026.
+- `progress.ts`: truthful onboarding progress, ten real units (e-mail 1, consent 1, demographics 3, WHO-5 5), no endowed unit, near-end remaining text, `RangeError` on out-of-range input. Tested in `progress.test.ts`.
 
 ## 5. Data and privacy
 
 - Schema: `supabase/schema.sql` (profiles, check_ins, recommendations, adherence, who5_responses, consents; RLS "own rows" select/insert only). `supabase/waitlist.sql` is the landing waitlist.
 - Migrations: `supabase/migrations/`. `20261115000000_check_ins_energy.sql` adds `cognitive_energy`, `physical_energy`, `source` and makes `kss` and `sleep_quality` nullable. **Not applied yet**; until it is, `POST /api/me/check-ins` fails with 500 against the live database.
 - `20261122100000_usage_events.sql` adds `usage_events` (FR11) with RLS own-rows select/insert and check constraints for event name, platform, version format and object-only `props`. **Not applied yet.** `apps/backend/src/schema.test.ts` fails if its `event_name` or `platform` list drifts from `USAGE_EVENT_NAMES`/`PLATFORMS` in the contract.
-- Usage events (FR11): the app calls `tracker.track(name, props)` from `apps/mobile/src/services/usage.ts` after an action succeeds; props are typed per event name and validated again at runtime, the queue sends batches of up to 50 and keeps them on network or 5xx errors, and drops a batch the server rejects (400/413). Events never carry answers, task text, free text or accessibility settings (contract uses `.strict()`). Vocabulary and analysis questions: [onboarding-research-flow.md §6](product/onboarding-research-flow.md#6-measure-the-funnel-with-a-small-event-vocabulary). Calendar events are reserved for [ADR 0012](architecture/decisions/0012-google-calendar-slot-events.md) (proposed).
-- Still to add ([pilot-study.md](product/pilot-study.md)): `daily_tasks`, `demographic_responses`, instrument `text_version` on WHO-5 and slot fields on `recommendations` (both averages, value counts, rule, shown text). The onboarding data contract is mapped in [product/onboarding-research-flow.md](product/onboarding-research-flow.md).
+- Usage events (FR11): the app calls `tracker.track(name, props)` from `apps/mobile/src/services/usage.ts` after an action succeeds. Props are typed per event and validated at runtime. The queue sends batches of up to 50, retries network or 5xx errors, and drops rejected batches (400/413). Events never carry answers, task text, free text or accessibility settings (`.strict()`). Vocabulary: [onboarding-research-flow.md §6](product/onboarding-research-flow.md#6-measure-the-funnel-with-a-small-event-vocabulary). Calendar events are reserved for [ADR 0012](architecture/decisions/0012-google-calendar-slot-events.md).
+- `20261122120000_pilot_core_tables.sql` adds `daily_tasks`, `demographic_responses`, `final_feedback`, `push_subscriptions`, `who5_responses.text_version`, and slot columns on `recommendations` with insert-only own-rows RLS on measurement tables. **Not applied yet.**
 - RLS is tested end to end in `apps/backend/src/rls.integration.test.ts` with two real accounts and the publishable key. It skips without credentials. Run it after every schema change:
   `cd apps/backend && node --env-file=../../.env node_modules/vitest/vitest.mjs run src/rls.integration.test.ts`
 - Participant data leaves the phone only to the backend and Supabase. Pilot data is deleted after the analysis (by 30 Sep 2027); a production launch uses a new Supabase project ([pilot-study.md](product/pilot-study.md#data-and-privacy)). No analytics SDK, no model provider.
@@ -220,10 +210,11 @@ A commit that changes app behaviour without updating this guide is incomplete.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-11-22 | Wave 0 shared foundation: updated `study.ts` to 17 days (KSS days 1–3 and 15–17, `before` phase for day 0). Built deterministic `slot.ts` recommendation rules v1 and removed legacy R1–R7 `engine.ts`. Expanded Zod contracts (`Auth*`, `ConsentRequest`, `DemographicsRequest`, `Who5Request.textVersion`, `RecommendationResponse`, `TodayStateResponse`, `EnergyProfileResponse`, `WeeklySummaryResponse`, `FinalFeedbackRequest`, `PushSubscriptionRequest`). Added `MOTION`/`spacing` tokens, updated `Button`, `SetupProgress`, `EnergyScale`, `Skeleton` (GPU-only opacity) and added `OptionRow`, `FeedbackPanel`, `UndoToast`. Added `20261122120000_pilot_core_tables.sql`, trimmed `ALLOWED_ORIGINS`, unlocked landscape orientation in `app.json`, and added rule 13 (zero research jargon in app UI). | Prepare shared contracts, decisions, tokens, UI primitives and schema so all four Wave 1 user-journey threads can build in parallel without conflicts |
 | 2026-11-22 | Added [duolingo-pattern-study.md](product/duolingo-pattern-study.md). It measures Duolingo's web app at a 390 px viewport on 14 screens. The mockups now use its spacing, buttons, option rows, progress pill and copy limits. New `P5` shows the save feedback panel; `P6` shows one question per screen. Rule 12 gains the measured motion tokens. No app code changed. `SetupProgress` must switch to the pill when mounted | Juraj asked to apply Duolingo's spacing, motion, interactions and copy length 1:1 to ionie's docs and mockups, patterns only, ionie brand kept |
 | 2026-11-22 | Logo recreated as the ray-traced ReactDrops **Glass Slab Logo** (ADR 0013). New flat silhouette `apps/landing/public/logo.svg`. The landing hero now runs the live WebGL 2 component: refraction, Fresnel, total internal reflection, absorption, lit card, progressive sampling, reduced motion, visibility pausing. It is bundled with esbuild into the committed `public/assets/logo.js`. Every app, home-screen, favicon, Android and landing icon is regenerated as a settled still by `design/brand/logo/render.mjs`. `chrome.mjs` accepts extra Chromium flags | Juraj asked to recreate the logo in the glass slab style and apply it everywhere the logo appears |
-| 2026-11-22 | Added [motion-and-interactions.md](product/motion-and-interactions.md) and rule 12: evaluated all 10 iOS UX rules (9 adopted, 1 skipped), defined Reanimated 4 motion tokens, screen choreography, and Reduced Motion / Reduce Transparency fallbacks; added `P1`–`P4` process mockups and `H1`–`H2` Home concepts in `design/ux/mockups/` | Juraj asked to apply the sensible rules from the 10 iOS UX rules to mockups first and package the animation spec into docs for implementation agents |
-| 2026-11-22 | FR11 usage events end to end: typed `UsageEventBody` discriminated union (20 events, strict props, version literal), `UsageEventBatch`, pure `createUsageTracker` queue in `packages/contracts`; `POST /api/me/usage-events` in the backend; migration `20261122100000_usage_events.sql` (unapplied) with a drift test against the contract; `createApiUsageTracker` in `apps/mobile/src/services/usage.ts`. Proposed ADR 0012 for writing the recommended slot to Google Calendar, with its usage events already in the contract | Juraj asked to focus on collecting interactions, type-safe, and plans Google Calendar insertion of the recommended slot |
+| 2026-11-22 | Added [motion-and-interactions.md](product/motion-and-interactions.md) and rule 12. Evaluated all 10 iOS UX rules (9 adopted, 1 skipped). Defined Reanimated 4 motion tokens, screen choreography, and Reduced Motion fallbacks. Added `P1`–`P4` process mockups and `H1`–`H2` Home concepts in `design/ux/mockups/`. | Juraj asked to apply the sensible rules from the 10 iOS UX rules to mockups first and package the animation spec into docs for implementation agents |
+| 2026-11-22 | FR11 usage events end to end: typed `UsageEventBody` union (20 events, strict props) and `createUsageTracker` queue in `packages/contracts`. Added `POST /api/me/usage-events`, migration `20261122100000_usage_events.sql` (unapplied), and `apps/mobile/src/services/usage.ts`. Proposed ADR 0012 for Google Calendar slot events. | Juraj asked to focus on collecting interactions, type-safe, and plans Google Calendar insertion of the recommended slot |
 | 2026-11-20 | Added the branded `Skeleton` loading component and replaced the root-layout `ActivityIndicator` with it. Lint now rejects `ActivityIndicator` imports (rule 11) | Juraj: never a loading spinner, always an animated, on-brand skeleton that previews the next screen |
 | 2026-11-19 | Implemented the truthful onboarding progress. `setupProgress` in `packages/decisions` counts ten real units, rejects out-of-range input and switches to a remaining-count near the end; tests cover it. The accessible `SetupProgress` component in `apps/mobile` shows text plus a programmatic value, with no animation. Not yet mounted; the onboarding slice wires it | Juraj asked to solve the accessibility problem from the supplied progress video: goal-gradient progress without its manipulation ([onboarding-research-flow.md](product/onboarding-research-flow.md#3-apply-the-video-without-copying-its-manipulation)) |
 | 2026-11-19 | Mapped an accessibility-first seven-day iOS submission sprint and the low-friction onboarding/data flow; added proposed ADR 0011 for bounded offline System One UX/CX evaluation. No application behaviour changed | Juraj asked for the mobile development process, video-informed question screens, usage research storage and a practical Jev role before code starts |

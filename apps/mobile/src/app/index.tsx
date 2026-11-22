@@ -1,5 +1,5 @@
 import { CheckInRequest } from '@ionie/contracts';
-import { color, font } from '@ionie/ui-tokens';
+import { color, font, spacing } from '@ionie/ui-tokens';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -7,8 +7,8 @@ import { Button } from '@/components/Button';
 import { EnergyScale } from '@/components/EnergyScale';
 
 /**
- * FR2 energy check-in. Not yet sent to the backend: sign-in (FR1) comes first,
- * then POST /api/me/check-ins. See docs/developer-guide.md §3.
+ * FR2 energy check-in. Wired to POST /api/me/check-ins once sign-in lands in Wave 1.
+ * See docs/developer-guide.md §3.
  */
 export default function CheckIn() {
   const [cognitive, setCognitive] = useState<number | null>(null);
@@ -34,6 +34,6 @@ export default function CheckIn() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: color.cosmicLatte },
-  content: { padding: 24, gap: 32, maxWidth: 480, width: '100%', alignSelf: 'center' },
-  title: { fontFamily: font.display, fontSize: 32, color: color.carbon },
+  content: { padding: spacing.screenX, gap: 28, maxWidth: 480, width: '100%', alignSelf: 'center' },
+  title: { fontFamily: font.displayBold, fontSize: 25, lineHeight: 31, color: color.carbon },
 });

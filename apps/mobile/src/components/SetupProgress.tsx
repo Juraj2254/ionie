@@ -1,14 +1,16 @@
 import { setupProgress, type OnboardingProgressInput } from '@ionie/decisions';
-import { color, font, shape } from '@ionie/ui-tokens';
+import { color, font, spacing } from '@ionie/ui-tokens';
 import { StyleSheet, Text, View } from 'react-native';
 
 /**
- * Truthful setup indicator for the onboarding screens (onboarding-research-flow.md §3–4).
- * Ten real units shown as text plus a programmatic value; the boxes are decorative.
- * No animation, no reward, no endowed unit; updates are immediate under Reduced Motion.
+ * Truthful setup indicator for onboarding screens (onboarding-research-flow.md §3–4,
+ * duolingo-pattern-study.md §6). Single 16 px pill + visible tabular text counter.
+ * Static (no animation, no reward, no endowed unit).
  */
 export function SetupProgress({ input }: { input: OnboardingProgressInput }) {
   const p = setupProgress(input);
+  const percent = `${Math.round((p.done / p.total) * 100)}%` as const;
+
   return (
     <View
       accessibilityRole="progressbar"
@@ -19,11 +21,9 @@ export function SetupProgress({ input }: { input: OnboardingProgressInput }) {
       <View
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
-        style={styles.units}
+        style={styles.track}
       >
-        {Array.from({ length: p.total }, (_, i) => (
-          <View key={i} style={[styles.unit, i < p.done && styles.unitDone]} />
-        ))}
+        <View style={[styles.fill, { width: percent }]} />
       </View>
       <Text style={styles.text}>{p.text}</Text>
     </View>
@@ -32,16 +32,24 @@ export function SetupProgress({ input }: { input: OnboardingProgressInput }) {
 
 const styles = StyleSheet.create({
   group: { gap: 6 },
-  units: { flexDirection: 'row', gap: 6, flexWrap: 'wrap' },
-  /** Filled and empty units differ by fill and border, never by colour alone. */
-  unit: {
-    width: 18,
-    height: 12,
-    borderRadius: shape.radius / 2,
+  track: {
+    height: spacing.progressHeight,
+    borderRadius: spacing.progressHeight / 2,
+    borderCurve: 'continuous',
+    backgroundColor: color.stardust,
     borderWidth: 2,
     borderColor: color.carbon,
-    backgroundColor: color.white,
+    overflow: 'hidden',
   },
-  unitDone: { backgroundColor: color.sodium },
-  text: { fontFamily: font.text, fontSize: 14, color: color.regolith },
+  fill: {
+    height: '100%',
+    borderRadius: spacing.progressHeight / 2,
+    backgroundColor: color.xenon,
+  },
+  text: {
+    fontFamily: font.textBold,
+    fontSize: 14,
+    color: color.regolith,
+    fontVariant: ['tabular-nums'],
+  },
 });

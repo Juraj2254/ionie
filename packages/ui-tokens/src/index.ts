@@ -19,6 +19,8 @@ export const color = {
   regolith: '#76603f',
   /** Borders and rules. */
   stardust: '#f0e4c8',
+  /** Disabled button surface (no lip, duolingo-pattern-study.md). */
+  disabledSurface: '#efe6d2',
   /** Background: the average colour of the universe. */
   cosmicLatte: '#fff8e7',
   /** Cards only. */
@@ -29,11 +31,51 @@ export const color = {
 export const glow = ['#fff4d6', '#ffe9a8', '#ffdc75', '#ffcd47', '#ffc229', '#ffb81c', '#ffb81c'] as const;
 
 /** Font family names as registered with expo-font in apps/mobile/src/app/_layout.tsx. */
-export const font = { display: 'Baloo2_800ExtraBold', displayBold: 'Baloo2_700Bold', text: 'Nunito_600SemiBold', textBold: 'Nunito_800ExtraBold' } as const;
+export const font = {
+  display: 'Baloo2_800ExtraBold',
+  displayBold: 'Baloo2_700Bold',
+  text: 'Nunito_600SemiBold',
+  textBold: 'Nunito_800ExtraBold',
+} as const;
 
-export const shape = { radius: 16, lip: 4 } as const;
+export const shape = { radius: 16, optionRadius: 12, lip: 4 } as const;
+
+/** Measured spacing and control heights (docs/product/duolingo-pattern-study.md). */
+export const spacing = {
+  screenX: 16,
+  gap: 12,
+  buttonHeight: 50,
+  optionHeight: 62,
+  progressHeight: 16,
+  footerPadding: 20,
+} as const;
 
 /** Minimum touch target in points. */
 export const touch = { min: 48 } as const;
 
+/** Legacy shorthand kept for compatibility; prefer MOTION below. */
 export const motion = { fast: 150, base: 250 } as const;
+
+/** Reanimated 4 motion tokens (docs/product/motion-and-interactions.md §2). */
+export const MOTION = {
+  SPRING_SNAPPY: { damping: 22, stiffness: 420, mass: 0.7 },
+  SPRING_SHEET: { damping: 26, stiffness: 300, mass: 0.9 },
+  SPRING_CARD: { damping: 24, stiffness: 260, mass: 0.95 },
+  TIMING_MICRO_MS: 160,
+  TIMING_REDUCED_MS: 140,
+  TIMING_SKELETON_MS: 1100,
+  UNDO_TOAST_MS: 5000,
+  PRESS_MS: 100,
+  LIP_PX: 4,
+  SELECT_FILL: { duration: 150, easing: [0.32, 0, 0.67, 0] as const },
+  SELECT_BORDER: { duration: 180, delay: 150, easing: [0.5, 1, 0.89, 1] as const },
+  CONFIRM_LOCK_MS: 330,
+  ERROR_HOLD_MS: 600,
+  ERROR_FADE_MS: 300,
+  PANEL_IN: { duration: 200, easing: [0.35, 1.8, 0.35, 0.83] as const },
+  PROGRESS_MS: 400,
+  STEP_MS: 400,
+  STEP_SHIFT_PX: 200,
+  SHEET_MS: 400,
+  BACKDROP_MS: 300,
+} as const;
