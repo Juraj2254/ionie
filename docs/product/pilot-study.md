@@ -2,7 +2,7 @@
 
 The first real-world test of ionie: one group of participants uses the app for 17 days while well-being and sleepiness are measured before and after. This document is what the app must implement for the pilot. The protocol itself is owned by Juraj; when it changes, this file changes first and the code follows.
 
-**Last reviewed:** 2026-11-19. **Protocol confirmed by Juraj:** 15 Nov 2026. **Onboarding direction:** 19 Nov 2026; exact demographic and instrument text remains pending.
+**Last reviewed:** 2026-11-22. **Protocol confirmed by Juraj:** 15 Nov 2026. **Instrument freeze & KSS schedule confirmed:** 22 Nov 2026 (`hr-2026-11-22`, KSS on measurement days 1–3 and 15–17 only).
 
 ## Calendar
 
@@ -26,7 +26,7 @@ Onboarding progress counts real completed actions and includes a text/programmat
 
 ## Check-in and time windows
 
-A check-in has up to three taps: cognitive energy (1–7), physical energy (1–7) and the Karolinska item (1–9). The Karolinska item is required on measurement days (1–3, 15–17); whether it also appears on the other days is **open** (Juraj decides before the freeze). Each check-in is assigned to a window by its local time:
+A check-in has up to three taps: cognitive energy (1–7), physical energy (1–7) and the Karolinska item (1–9). The Karolinska item is asked **only on measurement days (1–3 and 15–17)** (confirmed by Juraj, 22 Nov 2026). Each check-in is assigned to a window by its local time:
 
 | Window | Reminder | Counts if between | Otherwise |
 |---|---|---|---|

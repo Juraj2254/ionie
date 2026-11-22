@@ -1,16 +1,16 @@
 /**
  * Onboarding research item text and version metadata.
  *
- * STATUS: DRAFTS PENDING INSTRUMENT FREEZE (Juraj, 22 Nov 2026, 20:00).
- * Replace only with the verbatim Croatian strings handed over at freeze.
+ * STATUS: FROZEN (Juraj confirmed 22 Nov 2026).
+ * Never reword approved Croatian instrument strings.
  * Never show internal research jargon in any user-facing title, button,
  * bubble or accessibility label (docs/developer-guide.md §1 rule 13).
  */
 
 export const ONBOARDING_TEXT_VERSIONS = {
-  consent: 'draft-v1',
-  demographics: 'draft-v1',
-  wellbeing: 'draft-v1',
+  consent: 'hr-2026-11-22',
+  demographics: 'hr-2026-11-22',
+  wellbeing: 'hr-2026-11-22',
 } as const;
 
 export const CONSENT_COPY = {

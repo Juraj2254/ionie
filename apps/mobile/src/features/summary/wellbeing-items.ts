@@ -1,12 +1,15 @@
-/**
- * Approved Croatian well-being instrument items for C3.
- *
- * Status: draft-v1 until Juraj's instrument freeze (docs/product/pilot-study.md).
- * Kept in Croatian for instrument validity; surrounding app UI remains English
- * with zero internal research jargon.
- */
+import {
+  ONBOARDING_TEXT_VERSIONS,
+  WELLBEING_ITEMS as CANONICAL_ITEMS,
+  WELLBEING_OPTIONS as CANONICAL_OPTIONS,
+} from '@/constants/onboarding-copy';
 
-export const WELLBEING_TEXT_VERSION = 'draft-v1';
+/**
+ * Approved Croatian well-being instrument items for C3 (T1), sourced 1:1 from
+ * apps/mobile/src/constants/onboarding-copy.ts so T0 and T1 never drift.
+ * Frozen by Juraj on 22 Nov 2026 (`hr-2026-11-22`).
+ */
+export const WELLBEING_TEXT_VERSION = ONBOARDING_TEXT_VERSIONS.wellbeing;
 
 export interface WellbeingItem {
   readonly index: 0 | 1 | 2 | 3 | 4;
@@ -21,11 +24,11 @@ export const WELLBEING_ITEMS: readonly [
   WellbeingItem,
   WellbeingItem,
 ] = [
-  { index: 0, promptHr: 'Osjećao/la sam se vedro i dobro raspoloženo' },
-  { index: 1, promptHr: 'Osjećao/la sam se smireno i opušteno' },
-  { index: 2, promptHr: 'Osjećao/la sam se aktivno i puno energije' },
-  { index: 3, promptHr: 'Budio/la sam se svjež(a) i odmoran/odmorna' },
-  { index: 4, promptHr: 'Moj svakodnevni život bio je ispunjen stvarima koje me zanimaju' },
+  { index: 0, promptHr: CANONICAL_ITEMS[0].prompt },
+  { index: 1, promptHr: CANONICAL_ITEMS[1].prompt },
+  { index: 2, promptHr: CANONICAL_ITEMS[2].prompt },
+  { index: 3, promptHr: CANONICAL_ITEMS[3].prompt },
+  { index: 4, promptHr: CANONICAL_ITEMS[4].prompt },
 ];
 
 export interface WellbeingOption {
@@ -33,12 +36,7 @@ export interface WellbeingOption {
   readonly labelHr: string;
 }
 
-/** 0–5 response scale in descending frequency order, matching standard administration. */
-export const WELLBEING_OPTIONS: readonly WellbeingOption[] = [
-  { score: 5, labelHr: 'Cijelo vrijeme' },
-  { score: 4, labelHr: 'Većinu vremena' },
-  { score: 3, labelHr: 'Više od polovice vremena' },
-  { score: 2, labelHr: 'Manje od polovice vremena' },
-  { score: 1, labelHr: 'Povremeno' },
-  { score: 0, labelHr: 'Nikad' },
-];
+export const WELLBEING_OPTIONS: readonly WellbeingOption[] = CANONICAL_OPTIONS.map((o) => ({
+  score: o.value,
+  labelHr: o.label,
+}));
