@@ -1,5 +1,9 @@
 // Renders every phone-shaped screen from src/spec.js as a self-contained HTML mockup
 // (402 x 874 CSS px = 1206 x 2622 at 3x, iPhone 18 Pro portrait) into ../mockups/src/.
+// System chrome follows Apple iOS 26/27 (Liquid Glass): crisp SF-style status bar,
+// floating Liquid Glass capsule tab bar with vector icons, floating circular Liquid Glass
+// back button, and a Liquid Glass Lock Screen on B1. Dynamic Island is supplied by the
+// iPhone 18 Pro bezel (frames-cli), so no duplicate pill is drawn in HTML.
 // Direction (Juraj, 20 Nov 2026): use the whole screen, the Duolingo-style ionie bee
 // (src/bee.mjs) talks in a "sky" band and peeks from screen edges, the main action sits
 // at the bottom within thumb reach, one brand accent per section (xenon onboarding,
@@ -11,6 +15,7 @@ import { screens } from './spec.js'
 import { beeSvg } from './bee.mjs'
 
 const OUT = new URL('../mockups/src/', import.meta.url)
+const GALLERY = new URL('../mockups/index.html', import.meta.url)
 const PHONE_SCREENS = new Set(
   screens.filter((s) => !['E8', 'F1', 'F2', 'F3', 'F4'].includes(s.id)).map((s) => s.id),
 )
@@ -24,11 +29,39 @@ const STRONTIUM = ['#d93a31', '#a82820', '#ffe1de', '#ffd3ce']
 
 const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
 
+/** Crisp iOS 26/27 status bar right cluster: 4-bar cellular, Wi-Fi arcs, rounded battery. */
+function statusIcons(color = '#1c140c') {
+  return `<span class="sicons" aria-hidden="true">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="${color}">
+      <rect x="0.5" y="7.5" width="3" height="4.5" rx="1"/>
+      <rect x="5" y="5.5" width="3" height="6.5" rx="1"/>
+      <rect x="9.5" y="3" width="3" height="9" rx="1"/>
+      <rect x="14" y="0.5" width="3" height="11.5" rx="1"/>
+    </svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round">
+      <path d="M1.4 4.2a9.8 9.8 0 0 1 13.2 0"/>
+      <path d="M3.9 6.9a6.2 6.2 0 0 1 8.2 0"/>
+      <circle cx="8" cy="10.2" r="1.35" fill="${color}" stroke="none"/>
+    </svg>
+    <svg width="27" height="13" viewBox="0 0 27 13" fill="none">
+      <rect x="0.75" y="1" width="22.5" height="11" rx="3.4" stroke="${color}" stroke-opacity="0.45" stroke-width="1.3"/>
+      <rect x="2.6" y="2.8" width="17.2" height="7.4" rx="1.8" fill="${color}"/>
+      <path d="M24.6 4.4v4.2a1.7 1.7 0 0 0 0-4.2z" fill="${color}" fill-opacity="0.5"/>
+    </svg>
+  </span>`
+}
+
+const TAB_ICONS = {
+  Today: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>`,
+  Week: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12,3 17,5.8 17,11.2 12,14 7,11.2 7,5.8"/><polygon points="7,11.2 12,14 12,19.4 7,22 2.5,19.4 2.5,14"/><polygon points="17,11.2 21.5,14 21.5,19.4 17,22 12,19.4 12,14"/></svg>`,
+  Profile: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.8"/><path d="M4.8 20.2a7.4 7.4 0 0 1 14.4 0"/></svg>`,
+}
+
 const CSS = `
-  body { margin:0; width:402px; height:874px; overflow:hidden; position:relative; background:#fff8e7; font-family:'Nunito',sans-serif; color:#3b2817; display:flex; flex-direction:column; }
-  .status { position:absolute; z-index:5; top:0; left:0; right:0; display:flex; justify-content:space-between; padding:16px 30px 0; font-weight:800; font-size:15px; }
-  .island { position:absolute; z-index:6; top:11px; left:50%; transform:translateX(-50%); width:125px; height:36px; background:#000; border-radius:20px; }
-  .sky { position:relative; background:var(--sky); border-radius:0 0 36px 36px; padding:54px 20px 14px; display:flex; align-items:center; gap:6px; overflow:hidden; flex-shrink:0; }
+  body { margin:0; width:402px; height:874px; overflow:hidden; position:relative; background:#fff8e7; font-family:'Nunito',-apple-system,sans-serif; color:#3b2817; display:flex; flex-direction:column; }
+  .status { position:absolute; z-index:5; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; padding:17px 28px 0 32px; font-family:-apple-system,'SF Pro Text','Nunito',sans-serif; font-weight:700; font-size:16px; letter-spacing:-.3px; color:#1c140c; }
+  .sicons { display:flex; align-items:center; gap:6px; }
+  .sky { position:relative; background:var(--sky); border-radius:0 0 36px 36px; padding:56px 20px 14px; display:flex; align-items:center; gap:6px; overflow:hidden; flex-shrink:0; }
   .sky .deco { position:absolute; border-radius:50%; background:#fff; opacity:.35; }
   .sky .hexdeco { position:absolute; width:46px; height:52px; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:var(--face); opacity:.14; }
   .bubble { position:relative; z-index:2; background:#fff; border-radius:22px; padding:12px 16px; font-weight:800; font-size:16px; line-height:1.3; box-shadow:0 3px 0 rgba(59,40,23,.08); max-width:210px; }
@@ -41,20 +74,20 @@ const CSS = `
   .beeholder { position:relative; z-index:2; flex-shrink:0; }
   .content { flex:1; min-height:0; display:flex; flex-direction:column; padding:16px 22px 0; gap:12px; position:relative; }
   .push { flex:1; }
-  .cta { display:flex; flex-direction:column; gap:10px; padding:12px 22px 0; }
+  .cta { display:flex; flex-direction:column; gap:10px; padding:10px 22px 0; }
   h1 { font-family:'Baloo 2',sans-serif; font-size:30px; font-weight:800; margin:0; line-height:1.1; }
   h1 em { font-style:normal; color:var(--lip); }
   p { margin:0; font-size:16px; font-weight:600; color:#76603f; line-height:1.4; }
-  .strip { display:flex; gap:5px; align-items:center; position:absolute; z-index:3; top:58px; left:22px; right:22px; }
+  .strip { display:flex; gap:5px; align-items:center; position:absolute; z-index:3; top:60px; left:22px; right:22px; }
   .unit { flex:1; height:10px; border-radius:6px; border:2px solid #3b2817; background:#fff; }
   .unit.on { background:var(--face); border-color:var(--lip); }
   .left { font-size:13px; font-weight:800; color:#3b2817; margin-left:6px; white-space:nowrap; }
-  .back { position:absolute; z-index:3; top:52px; left:16px; width:40px; height:40px; border-radius:20px; background:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px; }
-  .with-back .strip { left:66px; }
-  .primary { min-height:60px; background:var(--face); border-bottom:6px solid var(--lip); border-radius:20px; display:flex; align-items:center; justify-content:center; font-size:19px; font-weight:800; color:#fff; letter-spacing:.2px; }
+  .back { position:absolute; z-index:4; top:50px; left:16px; width:44px; height:44px; border-radius:22px; background:linear-gradient(180deg, rgba(255,255,255,.78) 0%, rgba(255,255,255,.52) 100%); backdrop-filter:blur(18px) saturate(180%); border:1.5px solid rgba(255,255,255,.9); box-shadow:0 6px 18px rgba(59,40,23,.12), inset 0 1px 0 rgba(255,255,255,.95); display:flex; align-items:center; justify-content:center; color:#3b2817; }
+  .with-back .strip { left:70px; }
+  .primary { min-height:58px; background:var(--face); border-bottom:6px solid var(--lip); border-radius:20px; display:flex; align-items:center; justify-content:center; font-size:19px; font-weight:800; color:#fff; letter-spacing:.2px; }
   .primary.dark { color:#3b2817; }
   .btn { min-height:54px; background:#fff; border:2px solid #f0e4c8; border-bottom-width:5px; border-radius:20px; display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:800; }
-  .ghost { text-align:center; font-weight:800; color:var(--lip); font-size:16px; padding:6px; }
+  .ghost { text-align:center; font-weight:800; color:var(--lip); font-size:16px; padding:4px; }
   .field { min-height:58px; background:#fff; border:2px solid #f0e4c8; border-radius:18px; display:flex; align-items:center; padding:0 18px; font-size:17px; color:#76603f; font-weight:700; gap:10px; }
   .field.focus { border-color:var(--face); box-shadow:0 0 0 4px var(--tint); color:#3b2817; }
   .card { background:#fff; border:2px solid #f0e4c8; border-radius:24px; padding:14px 16px; }
@@ -69,11 +102,11 @@ const CSS = `
   .chips { display:flex; gap:8px; flex-wrap:wrap; }
   .chip { padding:11px 16px; border-radius:16px; border:2px solid #f0e4c8; border-bottom-width:4px; background:#fff; font-weight:800; font-size:15px; }
   .chip.on { background:var(--face); border-color:var(--lip); color:#fff; }
-  .tabbar { display:flex; justify-content:space-around; padding:10px 22px 0; margin-top:12px; border-top:2px solid #f0e4c8; }
-  .tab { display:flex; flex-direction:column; align-items:center; gap:3px; font-weight:800; font-size:12px; color:#9a8665; }
-  .tab i { width:30px; height:30px; border-radius:10px; background:#f0e4c8; display:block; }
-  .tab.on { color:var(--lip); } .tab.on i { background:var(--face); }
-  .home { margin:8px auto 8px; width:134px; height:5px; border-radius:3px; background:#3b2817; opacity:.8; flex-shrink:0; }
+  /* iOS 26/27 Liquid Glass floating capsule tab bar */
+  .tabbar { display:flex; justify-content:space-between; align-items:center; gap:4px; margin:10px 20px 2px; padding:5px 6px; border-radius:999px; background:linear-gradient(180deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.58) 100%); backdrop-filter:blur(22px) saturate(180%); border:1.5px solid rgba(255,255,255,.92); box-shadow:0 10px 26px rgba(59,40,23,.12), inset 0 1.5px 0 rgba(255,255,255,.96), inset 0 -1px 0 rgba(59,40,23,.06); flex-shrink:0; }
+  .tab { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:6px 4px; border-radius:999px; font-family:-apple-system,'SF Pro Text','Nunito',sans-serif; font-weight:700; font-size:11px; color:#76603f; }
+  .tab.on { color:var(--lip); background:linear-gradient(180deg, color-mix(in srgb, var(--face) 20%, #fff) 0%, color-mix(in srgb, var(--face) 12%, #fff) 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.92), 0 2px 6px rgba(59,40,23,.08); }
+  .home { margin:8px auto 8px; width:136px; height:5px; border-radius:3px; background:#1c140c; opacity:.78; flex-shrink:0; }
   .peek { position:absolute; z-index:4; pointer-events:none; }
   .center { display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; }
   .sk { background:var(--tint); border-radius:16px; animation:glow 1.1s ease-in-out infinite alternate; }
@@ -87,7 +120,7 @@ function shell(accent, body, { extraCss = '', bodyClass = '' } = {}) {
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>:root { --face:${accent[0]}; --lip:${accent[1]}; --tint:${accent[2]}; --sky:${accent[3]}; }${CSS}${extraCss}</style></head>
 <body class="${bodyClass}">
-<div class="status"><span>9:41</span><span>▮▮▮ ⌁ ▰</span></div><div class="island"></div>
+<div class="status"><span>9:41</span>${statusIcons('#1c140c')}</div>
 ${body}
 <div class="home"></div>
 </body></html>`
@@ -105,7 +138,7 @@ function sky({ line, sub = '', mood = 'talk', glow = 0.6, beeW = 150, color = '#
   return `<div class="sky"${height ? ` style="min-height:${height}px"` : ''}>${deco}${top}${b}${bub}</div>`
 }
 
-const backBtn = '<span class="back">←</span>'
+const backBtn = `<span class="back" aria-label="Back"><svg width="11" height="18" viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L2 9l7 7"/></svg></span>`
 
 function strip(done) {
   const left = 10 - done
@@ -130,7 +163,7 @@ const btn = (t) => `<div class="btn">${t}</div>`
 const ghost = (t) => `<div class="ghost">${t}</div>`
 const research = (t) => `<div class="research"><span class="hr">CROATIAN · VERBATIM</span><br>${t}</div>`
 const chips = (opts, on = 0) => `<div class="chips">${opts.map((o, i) => `<span class="chip${i === on ? ' on' : ''}">${o}</span>`).join('')}</div>`
-const tabbar = (on) => `<div class="tabbar">${['Today', 'Week', 'Profile'].map((t) => `<span class="tab${t === on ? ' on' : ''}"><i></i>${t}</span>`).join('')}</div>`
+const tabbar = (on) => `<div class="tabbar">${['Today', 'Week', 'Profile'].map((t) => `<span class="tab${t === on ? ' on' : ''}">${TAB_ICONS[t]}<span>${t}</span></span>`).join('')}</div>`
 
 function scale(label, sel, ends = ['Drained', 'Fully rested'], n = 7, from = 1) {
   const vals = Array.from({ length: n }, (_, i) => i + from)
@@ -365,36 +398,82 @@ for (const s of all) {
   writeFileSync(new URL(`${s.id}-${slug(s.title)}.html`, OUT), html)
   count++
 }
-console.log(`${count} mockup HTML files in ${OUT.pathname}`)
+writeFileSync(GALLERY, buildGallery(all))
+console.log(`${count} mockup HTML files in ${OUT.pathname} (+ gallery ${GALLERY.pathname})`)
+
+function buildGallery(items) {
+  const groups = [
+    ['A', 'Onboarding'],
+    ['B', 'Daily loop'],
+    ['C', 'Weekly & pilot end'],
+    ['E', 'Edge cases & failures'],
+    ['K', 'Skeleton loading'],
+  ]
+  const sections = groups
+    .map(([prefix, label]) => {
+      const cards = items
+        .filter((s) => s.id.startsWith(prefix))
+        .map((s) => {
+          const file = `${s.id}-${slug(s.title)}.png`
+          return `<a class="card" href="${file}" target="_blank" rel="noopener"><img src="${file}" alt="${s.id} ${s.title}" loading="lazy"><span><b>${s.id}</b> ${s.title}</span></a>`
+        })
+        .join('')
+      return `<section><h2>${label}</h2><div class="grid">${cards}</div></section>`
+    })
+    .join('')
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ionie · iOS 26/27 Mockups</title>
+<style>
+  body { margin:0; padding:28px 24px 64px; background:#fff8e7; color:#3b2817; font-family:-apple-system,'SF Pro Text',system-ui,sans-serif; }
+  header { max-width:1360px; margin:0 auto 28px; display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:12px; }
+  h1 { margin:0; font-size:28px; font-weight:800; }
+  section { max-width:1360px; margin:0 auto 36px; }
+  h2 { font-size:18px; margin:0 0 14px; color:#76603f; text-transform:uppercase; letter-spacing:.06em; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:18px; }
+  .card { display:flex; flex-direction:column; gap:8px; text-decoration:none; color:inherit; background:#fff; border:1.5px solid #f0e4c8; border-radius:20px; padding:12px; transition:transform .15s ease, box-shadow .15s ease; }
+  .card:hover { transform:translateY(-3px); box-shadow:0 12px 28px rgba(59,40,23,.1); }
+  .card img { width:100%; height:auto; display:block; border-radius:12px; }
+  .card span { font-size:13px; font-weight:700; text-align:center; }
+  .card b { color:#1670d4; margin-right:4px; }
+</style></head><body>
+<header><h1>ionie · iPhone 18 Pro (iOS 26/27 Liquid Glass)</h1></header>
+${sections}
+</body></html>`
+}
 
 function lockScreen() {
+  const flashlight = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 4-2 2.5V20a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V9.5L8 7l1-4z"/><line x1="12" y1="12" x2="12" y2="14"/></svg>`
+  const camera = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h2l1.4-2h4.2l1.4 2h2A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5v-9z"/><circle cx="12" cy="13" r="3.4"/></svg>`
   return `<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-  body { margin:0; width:402px; height:874px; overflow:hidden; position:relative; background:radial-gradient(circle at 50% 30%, #4a3216 0%, #1e1409 70%); font-family:'Nunito',sans-serif; color:#fff8e7; display:flex; flex-direction:column; }
-  .status { display:flex; justify-content:space-between; padding:16px 30px 0; font-weight:800; font-size:15px; }
-  .island { position:absolute; top:11px; left:50%; transform:translateX(-50%); width:125px; height:36px; background:#000; border-radius:20px; }
-  .clock { text-align:center; margin-top:58px; font-family:'Baloo 2',sans-serif; font-size:92px; font-weight:800; line-height:1; }
-  .date { text-align:center; font-size:18px; font-weight:600; opacity:.85; margin-top:4px; }
-  .notif { margin:auto 14px 0; background:rgba(255,248,231,.16); border-radius:26px; padding:16px; backdrop-filter:blur(10px); display:flex; gap:12px; align-items:center; }
-  .notif .icon { width:48px; height:48px; border-radius:13px; background:#fff8e7; flex-shrink:0; display:flex; align-items:center; justify-content:center; overflow:hidden; }
-  .notif .head { display:flex; font-size:14px; font-weight:800; } .notif .time { margin-left:auto; opacity:.6; font-weight:600; }
-  .notif .body { font-size:16px; font-weight:800; margin-top:2px; } .notif .sub { font-size:14px; font-weight:600; opacity:.8; }
-  .bigbee { position:absolute; right:-40px; top:300px; transform:rotate(-14deg); opacity:.95; }
-  .tools { display:flex; justify-content:space-between; padding:20px 44px 0; } .tools span { width:50px; height:50px; border-radius:25px; background:rgba(255,248,231,.16); }
-  .home { margin:16px auto 8px; width:134px; height:5px; border-radius:3px; background:#fff8e7; opacity:.85; }
+  body { margin:0; width:402px; height:874px; overflow:hidden; position:relative; background:radial-gradient(circle at 72% 40%, #6d4718 0%, #3a2410 38%, #18100a 78%, #0e0907 100%); font-family:-apple-system,'SF Pro Text','Nunito',sans-serif; color:#fff; display:flex; flex-direction:column; }
+  .status { display:flex; justify-content:space-between; align-items:center; padding:17px 28px 0 32px; font-weight:700; font-size:16px; letter-spacing:-.3px; }
+  .sicons { display:flex; align-items:center; gap:6px; }
+  .date { text-align:center; font-size:20px; font-weight:600; color:rgba(255,248,231,.9); margin-top:46px; letter-spacing:-.2px; text-shadow:0 2px 10px rgba(0,0,0,.35); }
+  .clock { text-align:center; margin-top:-4px; font-family:-apple-system,'SF Pro Display','Nunito',sans-serif; font-size:106px; font-weight:700; line-height:.98; letter-spacing:-3.5px; background:linear-gradient(180deg, rgba(255,255,255,.94) 0%, rgba(255,248,231,.52) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 8px 24px rgba(0,0,0,.35)); }
+  .bigbee { position:absolute; right:-38px; top:308px; transform:rotate(-14deg); opacity:.96; filter:drop-shadow(0 16px 32px rgba(255,184,28,.28)); }
+  /* iOS 26/27 Liquid Glass notification banner */
+  .notif { margin:auto 14px 0; background:linear-gradient(180deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.14) 100%); border-radius:28px; padding:15px 16px; backdrop-filter:blur(28px) saturate(190%); border:1.5px solid rgba(255,255,255,.36); box-shadow:0 16px 36px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.55); display:flex; gap:12px; align-items:center; }
+  .notif .icon { width:46px; height:46px; border-radius:12px; background:#fff8e7; flex-shrink:0; display:flex; align-items:center; justify-content:center; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  .notif .head { display:flex; font-size:14px; font-weight:700; color:rgba(255,255,255,.95); } .notif .time { margin-left:auto; opacity:.68; font-weight:600; font-size:13px; }
+  .notif .body { font-size:16px; font-weight:700; margin-top:2px; color:#fff; } .notif .sub { font-size:14px; font-weight:500; opacity:.82; color:rgba(255,255,255,.9); }
+  /* iOS 26/27 Liquid Glass lock screen quick actions */
+  .tools { display:flex; justify-content:space-between; padding:22px 44px 0; }
+  .tools span { width:52px; height:52px; border-radius:26px; background:linear-gradient(180deg, rgba(255,255,255,.24) 0%, rgba(255,255,255,.12) 100%); backdrop-filter:blur(24px) saturate(180%); border:1.5px solid rgba(255,255,255,.34); box-shadow:0 8px 20px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.5); display:flex; align-items:center; justify-content:center; }
+  .home { margin:16px auto 8px; width:136px; height:5px; border-radius:3px; background:rgba(255,255,255,.88); }
 </style></head><body>
-<div class="status"><span></span><span>▮▮▮ ⌁ ▰</span></div><div class="island"></div>
-<div class="clock">10:00</div>
+<div class="status"><span></span>${statusIcons('#ffffff')}</div>
 <div class="date">Monday, 23 November</div>
+<div class="clock">10:00</div>
 <div class="bigbee">${beeSvg(220, { mood: 'talk', glow: 0.9, shadow: false, flip: true })}</div>
 <div class="notif">
-  <span class="icon">${beeSvg(52, { mood: 'happy', glow: 0, shadow: false })}</span>
+  <span class="icon">${beeSvg(50, { mood: 'happy', glow: 0, shadow: false })}</span>
   <div style="flex:1"><div class="head">ionie <span class="time">now</span></div>
   <div class="body">Bzz! How charged are you?</div>
   <div class="sub">15-second check-in</div></div>
 </div>
-<div class="tools"><span></span><span></span></div>
+<div class="tools"><span>${flashlight}</span><span>${camera}</span></div>
 <div class="home"></div>
 </body></html>`
 }

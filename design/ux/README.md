@@ -15,15 +15,15 @@ The board is drawn from [`src/spec.js`](src/spec.js). Manual edits in the browse
 
 ## Realistic iPhone mockups
 
-[`mockups/`](mockups/) holds one framed mockup per phone screen (A1–E7; the E8 boundary and the F lane are process cards, not screens) in the official iPhone 18 Pro bezel. Regenerate:
+[`mockups/`](mockups/) holds one framed mockup per phone screen (A1–E7) in the official iPhone 18 Pro bezel. The E8 boundary and F lane are process cards, not screens. Open [`mockups/index.html`](mockups/index.html) to browse the full set. Regenerate:
 
 ```sh
 cd design/ux
-node src/render-mockups.mjs        # writes mockups/src/*.html from src/spec.js (git-ignored)
+node src/render-mockups.mjs        # writes mockups/src/*.html (git-ignored) and mockups/index.html from src/spec.js
 sh src/shoot-mockups.sh             # headless Chrome 402x874 @3x -> raw/ (git-ignored), rounds corners, frames-cli bezel -> mockups/*.png
 ```
 
-[`render-mockups.mjs`](src/render-mockups.mjs) maps each screen to the product-first direction (Juraj, 20 Nov 2026). Every screen uses the whole display: a coloured "sky" band where the **ionie bee** ([`bee.mjs`](src/bee.mjs), the Duolingo-style bee from the branding sketch) talks in a speech bubble, the content in the middle, and the main action at the bottom within thumb reach. On some screens the bee peeks in from an edge. `K1`–`K3` are the skeleton loading states (never a spinner): a low-fi, pulsing outline of the next screen with a small buzzing bee. Copy stays short. The weekly summary keeps the FR8 honeycomb. One brand accent carries each section. Xenon is onboarding, sodium is energy, barium is the task and slot, potassium is profile and summary, and strontium appears on errors only. Research items stay Croatian-verbatim placeholders, visually secondary. [frames-cli](https://github.com/viticci/frames-cli) downloads its Apple Frames asset pack separately on first use.
+[`render-mockups.mjs`](src/render-mockups.mjs) maps each screen to the product-first direction (Juraj, 20 Nov 2026). System chrome follows Apple iOS 26/27 Liquid Glass: SF-style status bar icons, floating capsule tab bar, circular glass back buttons, and a Liquid Glass Lock Screen on `B1`. Every screen uses the full display. A coloured sky band holds the **ionie bee** ([`bee.mjs`](src/bee.mjs)) talking in a speech bubble, with content in the middle and the main action at the bottom. On some screens the bee peeks in from an edge. `K1`–`K3` are the skeleton loading states (never a spinner): a low-fi, pulsing outline of the next screen with a small buzzing bee. Copy stays short. The weekly summary keeps the FR8 honeycomb. One brand accent carries each section. Xenon is onboarding, sodium is energy, barium is the task and slot, potassium is profile and summary, and strontium appears on errors only. Research items stay Croatian-verbatim placeholders, visually secondary. [frames-cli](https://github.com/viticci/frames-cli) downloads its Apple Frames asset pack separately on first use.
 
 ## How to read the board
 
