@@ -15,7 +15,7 @@ The board is drawn from [`src/spec.js`](src/spec.js). Manual edits in the browse
 
 ## Realistic iPhone mockups
 
-[`mockups/`](mockups/) holds one framed mockup per phone screen (`A1`–`E7`), two Home concepts (`H1` Habitat & Arc, `H2` Daily Path), and three skeletons (`K1`–`K3`) in the official iPhone 18 Pro bezel. The E8 boundary and F lane are process cards, not screens. Open [`mockups/index.html`](mockups/index.html) to browse the full set. Regenerate:
+[`mockups/`](mockups/) holds framed iPhone 18 Pro mockups for all phone screens (`A1`–`E7`), Home concepts (`H1`–`H2`), interaction process states (`P1`–`P4`), and skeletons (`K1`–`K3`). The E8 boundary and F lane are process cards, not screens. Open [`mockups/index.html`](mockups/index.html) to browse the full set. Motion and interaction rules live in [`docs/product/motion-and-interactions.md`](../../docs/product/motion-and-interactions.md). Regenerate:
 
 ```sh
 cd design/ux

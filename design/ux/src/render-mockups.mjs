@@ -58,13 +58,13 @@ const TAB_ICONS = {
 }
 
 const CSS = `
-  body { margin:0; width:402px; height:874px; overflow:hidden; position:relative; background:#fff8e7; font-family:'Nunito',-apple-system,sans-serif; color:#3b2817; display:flex; flex-direction:column; }
+  body { margin:0; width:402px; height:874px; overflow:hidden; position:relative; background:#fff8e7; font-family:'Nunito',-apple-system,sans-serif; color:#3b2817; display:flex; flex-direction:column; font-variant-numeric:tabular-nums; }
   .status { position:absolute; z-index:5; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; padding:17px 28px 0 32px; font-family:-apple-system,'SF Pro Text','Nunito',sans-serif; font-weight:700; font-size:16px; letter-spacing:-.3px; color:#1c140c; }
   .sicons { display:flex; align-items:center; gap:6px; }
   .sky { position:relative; background:var(--sky); border-radius:0 0 36px 36px; padding:56px 20px 14px; display:flex; align-items:center; gap:6px; overflow:hidden; flex-shrink:0; }
   .sky .deco { position:absolute; border-radius:50%; background:#fff; opacity:.35; }
   .sky .hexdeco { position:absolute; width:46px; height:52px; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:var(--face); opacity:.14; }
-  .bubble { position:relative; z-index:2; background:#fff; border-radius:22px; padding:12px 16px; font-weight:800; font-size:16px; line-height:1.3; box-shadow:0 3px 0 rgba(59,40,23,.08); max-width:210px; }
+  .bubble { position:relative; z-index:2; background:#fff; border-radius:22px; padding:12px 16px; font-weight:800; font-size:16px; line-height:1.3; box-shadow:0 3px 0 rgba(59,40,23,.08); max-width:210px; text-wrap:balance; }
   .bubble:after { content:''; position:absolute; left:-8px; bottom:16px; border:9px solid transparent; border-right-color:#fff; border-left:0; }
   .bubble small { display:block; font-weight:700; font-size:12px; color:#76603f; margin-top:2px; }
   .sky.stack { flex-direction:column; justify-content:center; gap:0; }
@@ -75,9 +75,9 @@ const CSS = `
   .content { flex:1; min-height:0; display:flex; flex-direction:column; padding:16px 22px 0; gap:12px; position:relative; }
   .push { flex:1; }
   .cta { display:flex; flex-direction:column; gap:10px; padding:10px 22px 0; }
-  h1 { font-family:'Baloo 2',sans-serif; font-size:30px; font-weight:800; margin:0; line-height:1.1; }
+  h1 { font-family:'Baloo 2',sans-serif; font-size:30px; font-weight:800; margin:0; line-height:1.1; text-wrap:balance; }
   h1 em { font-style:normal; color:var(--lip); }
-  p { margin:0; font-size:16px; font-weight:600; color:#76603f; line-height:1.4; }
+  p { margin:0; font-size:16px; font-weight:600; color:#76603f; line-height:1.4; text-wrap:pretty; }
   .strip { display:flex; gap:5px; align-items:center; position:absolute; z-index:3; top:60px; left:22px; right:22px; }
   .unit { flex:1; height:10px; border-radius:6px; border:2px solid #3b2817; background:#fff; }
   .unit.on { background:var(--face); border-color:var(--lip); }
@@ -627,12 +627,243 @@ const H = {
 
 const HOMES = [['H1', 'Home · Habitat & Arc'], ['H2', 'Home · Daily Path']]
 
-const BUILDER = { ...H, ...A, ...B, ...C, ...E, ...K }
+const P = {
+  /** P1: Rule 7/10 (One-tap OTP autofill) + Rule 3/10 (Tabular numbers). */
+  P1: () => shell(XENON, `
+    ${backBtn}${strip(1)}
+    ${sky({ line: 'Code’s on its way!', sub: 'Tap once to fill from Mail.', mood: 'talk', glow: 0.65, beeW: 165, height: 248 })}
+    <div class="content p1c">
+      <div class="rule-tag">RULE 7/10 · ONE-TAP AUTOFILL</div>
+      <h1>One tap, <em>all 6 digits</em></h1>
+      <div class="codes">${['4', '8', '1', '9', '2', '0'].map((d) => `<span class="cb filled">${d}</span>`).join('')}</div>
+      <div class="ok-pill">✓ Code verified · auto-advancing</div>
+      <div class="push"></div>
+    </div>
+    <div class="kbd">
+      <div class="qtype">
+        <span class="qt-pill"><b>From Mail</b><span>481920</span></span>
+      </div>
+      <div class="kgrid">
+        ${['1','2','3','4','5','6','7','8','9','','0','⌫'].map((k) => `<span class="key${k === '' ? ' blank' : ''}">${k}</span>`).join('')}
+      </div>
+    </div>`,
+    {
+      bodyClass: 'with-back',
+      extraCss: `
+        .p1c { gap:10px; padding-top:12px; }
+        .rule-tag { align-self:flex-start; background:#dcebff; color:#0f57ad; font-size:10px; font-weight:800; letter-spacing:.7px; padding:3px 9px; border-radius:999px; }
+        .codes { display:flex; gap:8px; justify-content:center; margin-top:4px; }
+        .cb { width:48px; height:58px; border-radius:16px; border:2px solid #2fa84a; border-bottom-width:5px; background:#f3fcf5; font-family:'Baloo 2',sans-serif; font-size:28px; font-weight:800; display:flex; align-items:center; justify-content:center; color:#1f7f36; }
+        .ok-pill { align-self:center; background:#ddf5e2; color:#1f7f36; font-weight:800; font-size:13px; padding:6px 14px; border-radius:999px; margin-top:2px; }
+        .kbd { background:rgba(218,221,229,.88); backdrop-filter:blur(20px); padding:8px 8px 4px; border-top:1px solid rgba(255,255,255,.7); }
+        .qtype { display:flex; justify-content:center; padding-bottom:8px; }
+        .qt-pill { background:linear-gradient(180deg,#fff,#f4f7fb); border:1.5px solid #1670d4; box-shadow:0 4px 12px rgba(22,112,212,.18); border-radius:14px; padding:6px 22px; text-align:center; display:flex; flex-direction:column; line-height:1.15; }
+        .qt-pill b { font-size:11px; color:#5e6c80; font-weight:700; }
+        .qt-pill span { font-size:17px; font-weight:800; color:#1c140c; letter-spacing:1.2px; }
+        .kgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+        .key { height:42px; border-radius:9px; background:#fff; box-shadow:0 1px 0 rgba(0,0,0,.22); display:flex; align-items:center; justify-content:center; font-family:-apple-system,'SF Pro Text',sans-serif; font-size:21px; font-weight:600; color:#1c140c; }
+        .key.blank { background:transparent; box-shadow:none; }
+      `,
+    },
+  ),
+
+  /** P2: Rule 5/10 (Swipe to dismiss sheet) + Rule 4/10 (Squircle corners) + Rule 3/10 (Tabular). */
+  P2: () => shell(SODIUM, `
+    <div class="dim-bg">
+      ${beeHabitat()}
+      <div class="scrim"></div>
+    </div>
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sh-head">
+        <div>
+          <span class="rule-tag amber">RULE 5/10 · SWIPE TO DISMISS</span>
+          <h2>Quick check-in</h2>
+        </div>
+        <span class="close-btn" aria-label="Close">✕</span>
+      </div>
+      <div class="card">${scale('Mind', 5)}</div>
+      <div class="card">${scale('Body', 5)}</div>
+      <p class="drag-hint">↓ Drag sheet down or tap ✕ to close</p>
+      <div class="push"></div>
+      ${primary('Save check-in', true)}
+    </div>`,
+    {
+      extraCss: `
+        .dim-bg { position:absolute; inset:0; transform:scale(.94) translateY(18px); border-radius:36px; overflow:hidden; opacity:.55; pointer-events:none; }
+        .scrim { position:absolute; inset:0; background:rgba(28,20,12,.38); }
+        .habitat { position:relative; height:254px; overflow:hidden; }
+        .hab-bg { position:absolute; inset:0; width:100%; height:100%; }
+        .hab-top { position:relative; z-index:3; display:flex; justify-content:space-between; padding:54px 20px 0; }
+        .hab-pill { background:rgba(255,255,255,.8); border-radius:999px; padding:5px 12px; font-size:12px; font-weight:800; }
+        .hab-bubble { position:relative; z-index:3; width:fit-content; margin:8px auto 0; background:#fff; border-radius:18px; padding:7px 14px; font-size:14px; font-weight:800; }
+        .hab-bee { position:relative; z-index:3; display:flex; justify-content:center; margin-top:4px; }
+        .sheet { position:relative; z-index:4; margin-top:156px; flex:1; background:#fff8e7; border-radius:38px 38px 0 0; padding:12px 20px 14px; display:flex; flex-direction:column; gap:12px; box-shadow:0 -18px 44px rgba(28,20,12,.28); border-top:1.5px solid rgba(255,255,255,.9); }
+        .grabber { width:44px; height:5px; border-radius:999px; background:#d6c5a1; margin:0 auto 2px; }
+        .sh-head { display:flex; justify-content:space-between; align-items:flex-start; }
+        .sh-head h2 { font-family:'Baloo 2',sans-serif; font-size:28px; font-weight:800; margin:4px 0 0; line-height:1; }
+        .rule-tag.amber { display:inline-block; background:#ffedc2; color:#8f5a00; font-size:10px; font-weight:800; letter-spacing:.7px; padding:3px 9px; border-radius:999px; }
+        .close-btn { width:38px; height:38px; border-radius:19px; background:linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.6)); border:1.5px solid rgba(255,255,255,.95); box-shadow:0 4px 12px rgba(59,40,23,.1); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px; color:#3b2817; }
+        .drag-hint { text-align:center; font-size:13px; font-weight:800; color:#76603f; }
+      `,
+    },
+  ),
+
+  /** P3: Rule 6/10 (Shared element transition — Today's Energy Arc card expanding into full Slot view). */
+  P3: () => shell(BARIUM, `
+    <div class="p3-wrap">
+      <div class="p3-head">
+        <span class="rule-tag green">RULE 6/10 · SHARED ELEMENT</span>
+        <h1>Card grows into <em>Slot</em></h1>
+      </div>
+      <div class="p3-from">
+        <span class="mini-lbl">1. TAPPED ON HOME</span>
+        <div class="mini-card">
+          <div class="mc-top"><b>Today’s energy</b><span>5.4 avg</span></div>
+          <div class="mc-slot">09:00 – 12:00</div>
+          <div class="mc-sub">Finish Q4 report</div>
+        </div>
+      </div>
+      <div class="morph-arrow">
+        <span></span>
+        <b>SPRING · 340 ms · borderCurve continuous</b>
+        <span></span>
+      </div>
+      <div class="p3-to">
+        <span class="mini-lbl">2. EXPANDS INTO FULL SLOT</span>
+        <div class="big-slot">
+          <div class="bs-top">
+            <span class="tag">TODAY’S SLOT</span>
+            ${beeSvg(64, { mood: 'happy', glow: 0.7, shadow: false, color: GLOW[6] })}
+          </div>
+          <div class="big">09:00 – 12:00</div>
+          <div class="task">Finish the Q4 report</div>
+          <div class="mini">${[5.4, 4.1].map((v, i) => `<div class="mrow"><span>${['Mornings', 'Afternoons'][i]}</span><span class="mtrack"><span style="width:${(v / 7) * 100}%;background:${i === 0 ? '#2fa84a' : '#a9dcb4'}"></span></span><b>${v}</b></div>`).join('')}</div>
+        </div>
+      </div>
+      <div class="push"></div>
+    </div>
+    ${tabbar('Today')}`,
+    {
+      extraCss: `
+        .p3-wrap { flex:1; display:flex; flex-direction:column; padding:58px 20px 0; gap:12px; }
+        .p3-head h1 { font-size:28px; margin-top:4px; }
+        .rule-tag.green { display:inline-block; background:#ddf5e2; color:#1f7f36; font-size:10px; font-weight:800; letter-spacing:.7px; padding:3px 9px; border-radius:999px; }
+        .mini-lbl { display:block; font-size:11px; font-weight:800; letter-spacing:.7px; color:#76603f; margin-bottom:6px; }
+        .mini-card { width:72%; margin:0 auto; background:#fff; border:2px solid #2fa84a; border-radius:22px; padding:12px 16px; box-shadow:0 8px 22px rgba(47,168,74,.14); }
+        .mc-top { display:flex; justify-content:space-between; font-size:12px; font-weight:800; }
+        .mc-top span { color:#1f7f36; background:#ddf5e2; padding:2px 8px; border-radius:999px; }
+        .mc-slot { font-family:'Baloo 2',sans-serif; font-size:24px; font-weight:800; margin-top:4px; line-height:1.1; }
+        .mc-sub { font-size:12px; font-weight:700; color:#76603f; }
+        .morph-arrow { display:flex; flex-direction:column; align-items:center; gap:4px; color:#1f7f36; }
+        .morph-arrow span { width:2px; height:16px; background:linear-gradient(180deg, #2fa84a, #a9dcb4); border-radius:2px; }
+        .morph-arrow b { background:#ddf5e2; padding:4px 12px; border-radius:999px; font-size:11px; font-weight:800; letter-spacing:.3px; }
+        .big-slot { background:#fff; border:3px solid #2fa84a; border-bottom-width:7px; border-radius:28px; padding:16px 18px; box-shadow:0 16px 34px rgba(47,168,74,.18); display:flex; flex-direction:column; gap:6px; }
+        .bs-top { display:flex; justify-content:space-between; align-items:center; }
+        .tag { font-size:11px; font-weight:800; letter-spacing:1px; color:#1f7f36; }
+        .big { font-family:'Baloo 2',sans-serif; font-size:36px; font-weight:800; line-height:1; }
+        .task { font-weight:800; font-size:16px; }
+        .mini { display:flex; flex-direction:column; gap:6px; margin-top:6px; }
+        .mrow { display:flex; align-items:center; gap:10px; font-weight:800; font-size:13px; }
+        .mrow span:first-child { width:84px; }
+        .mtrack { flex:1; height:11px; background:#ddf5e2; border-radius:8px; overflow:hidden; }
+        .mtrack span { display:block; height:100%; border-radius:8px; }
+      `,
+    },
+  ),
+
+  /** P4: Rule 2/10 (Optimistic UI) + Rule 8/10 (Undo instead of confirm toast). */
+  P4: () => shell(SODIUM, `
+    ${beeHabitat()}
+    <div class="content h1">
+      <div class="dayrow">
+        <span class="today-lbl">Today · Mon 23 Nov</span>
+        <span class="mini-pills"><span class="mp on">AM 6</span><span class="mp ok">PM 5 ✓</span></span>
+      </div>
+      <div class="card arc-card">
+        <div class="arc-head"><span>Today’s energy</span><span class="arc-badge">Updated live</span></div>
+        <div class="arc-wrap">
+          ${energyArcSvg()}
+          <div class="arc-center">
+            <span class="arc-tag">BEST SLOT</span>
+            <b>09:00 – 12:00</b>
+            <small>2 of 2 check-ins done</small>
+          </div>
+        </div>
+        <div class="arc-metrics">
+          <div><span>Mind</span><b>5 / 7</b></div>
+          <div><span>Body</span><b>5 / 7</b></div>
+          <div><span>Sync</span><b>Saving…</b></div>
+        </div>
+      </div>
+      <div class="push"></div>
+      <div class="undo-toast">
+        <div class="ut-row">
+          <span class="ut-dot">✓</span>
+          <div class="ut-text"><b>Task skipped for today</b><span>Rules 2/10 &amp; 8/10 · saved in background</span></div>
+          <span class="ut-btn">Undo</span>
+        </div>
+        <div class="ut-bar"><span></span></div>
+      </div>
+    </div>
+    ${tabbar('Today')}`,
+    {
+      extraCss: `
+        .habitat { position:relative; height:238px; flex-shrink:0; overflow:hidden; border-radius:0 0 34px 34px; box-shadow:0 6px 20px rgba(59,40,23,.07); }
+        .hab-bg { position:absolute; inset:0; width:100%; height:100%; }
+        .hab-top { position:relative; z-index:3; display:flex; justify-content:space-between; padding:54px 20px 0; }
+        .hab-pill { background:rgba(255,255,255,.8); backdrop-filter:blur(14px); border:1.5px solid rgba(255,255,255,.92); border-radius:999px; padding:5px 12px; font-size:12px; font-weight:800; color:#3b2817; }
+        .hab-pill.glow { background:rgba(47,168,74,.16); border-color:rgba(47,168,74,.38); color:#1f7f36; }
+        .hab-bubble { position:relative; z-index:3; width:fit-content; margin:6px auto 0; background:#fff; border-radius:18px; padding:7px 14px; font-size:14px; font-weight:800; color:#3b2817; box-shadow:0 3px 0 rgba(59,40,23,.08); }
+        .hab-bubble:after { content:''; position:absolute; left:50%; bottom:-7px; transform:translateX(-50%); border:7px solid transparent; border-top-color:#fff; border-bottom:0; }
+        .hab-bee { position:relative; z-index:3; display:flex; justify-content:center; margin-top:2px; }
+        .content.h1 { padding:10px 18px 0; gap:10px; }
+        .dayrow { display:flex; align-items:center; justify-content:space-between; padding:0 4px; }
+        .today-lbl { font-family:'Baloo 2',sans-serif; font-size:20px; font-weight:800; color:#3b2817; }
+        .mini-pills { display:flex; gap:6px; }
+        .mp { padding:4px 10px; border-radius:999px; font-size:12px; font-weight:800; background:#fff; border:2px solid #f0e4c8; color:#76603f; }
+        .mp.on { background:#ffedc2; border-color:#ffb81c; color:#3b2817; }
+        .mp.ok { background:#ddf5e2; border-color:#2fa84a; color:#1f7f36; }
+        .arc-card { padding:12px 14px 10px; border-radius:26px; }
+        .arc-head { display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:15px; }
+        .arc-badge { font-size:12px; font-weight:800; color:#1f7f36; background:#ddf5e2; padding:3px 10px; border-radius:999px; }
+        .arc-wrap { position:relative; margin-top:2px; }
+        .arc-center { position:absolute; left:0; right:0; bottom:18px; display:flex; flex-direction:column; align-items:center; }
+        .arc-tag { font-size:10px; font-weight:800; letter-spacing:1px; color:#1f7f36; }
+        .arc-center b { font-family:'Baloo 2',sans-serif; font-size:23px; font-weight:800; line-height:1.1; color:#3b2817; }
+        .arc-center small { font-size:12px; font-weight:700; color:#76603f; }
+        .arc-metrics { display:flex; justify-content:space-between; border-top:1.5px solid #f5ebd4; padding-top:8px; margin-top:4px; text-align:center; }
+        .arc-metrics div { flex:1; display:flex; flex-direction:column; gap:1px; }
+        .arc-metrics span { font-size:11px; font-weight:800; color:#76603f; text-transform:uppercase; letter-spacing:.4px; }
+        .arc-metrics b { font-family:'Baloo 2',sans-serif; font-size:17px; font-weight:800; color:#3b2817; line-height:1.1; }
+        .undo-toast { background:linear-gradient(180deg, rgba(42,30,19,.95), rgba(28,20,12,.96)); color:#fff8e7; border-radius:22px; padding:12px 14px 10px; box-shadow:0 14px 32px rgba(28,20,12,.28); border:1px solid rgba(255,248,231,.16); }
+        .ut-row { display:flex; align-items:center; gap:10px; }
+        .ut-dot { width:28px; height:28px; border-radius:14px; background:#2fa84a; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; flex-shrink:0; }
+        .ut-text { flex:1; line-height:1.2; }
+        .ut-text b { display:block; font-size:14px; font-weight:800; }
+        .ut-text span { display:block; font-size:11px; color:rgba(255,248,231,.72); font-weight:600; }
+        .ut-btn { background:#ffb81c; color:#3b2817; font-weight:800; font-size:13px; padding:7px 14px; border-radius:999px; }
+        .ut-bar { height:3px; background:rgba(255,248,231,.16); border-radius:999px; margin-top:9px; overflow:hidden; }
+        .ut-bar span { display:block; width:62%; height:100%; background:#ffb81c; border-radius:999px; }
+      `,
+    },
+  ),
+}
+
+const PROCESS = [
+  ['P1', 'Rule 7 · One-tap OTP autofill'],
+  ['P2', 'Rule 5 · Swipe-to-dismiss check-in sheet'],
+  ['P3', 'Rule 6 · Shared-element slot expand'],
+  ['P4', 'Rules 2 & 8 · Optimistic save & Undo toast'],
+]
+
+const BUILDER = { ...H, ...P, ...A, ...B, ...C, ...E, ...K }
 
 mkdirSync(OUT, { recursive: true })
 let count = 0
 const all = [
   ...HOMES.map(([id, title]) => ({ id, title })),
+  ...PROCESS.map(([id, title]) => ({ id, title })),
   ...screens.filter((x) => PHONE_SCREENS.has(x.id)),
   ...SKELETONS.map(([id, title]) => ({ id, title })),
 ]
@@ -647,6 +878,7 @@ console.log(`${count} mockup HTML files in ${OUT.pathname} (+ gallery ${GALLERY.
 function buildGallery(items) {
   const groups = [
     ['H', 'Home concepts (Today)'],
+    ['P', 'Interaction & motion process (iOS rules 1–9)'],
     ['A', 'Onboarding'],
     ['B', 'Daily loop'],
     ['C', 'Weekly & pilot end'],
