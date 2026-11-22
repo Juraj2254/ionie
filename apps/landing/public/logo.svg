@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 24 84 58">
+  <!-- ionie mark (Lilac flame silhouette): the particle with eye cut-outs, its tilted orbit and the sodium electron.
+       A gap separates the orbit from the particle so each glass disc of the glass logo keeps the depth order. -->
+  <defs>
+    <clipPath id="front"><rect x="-50" y="56" width="200" height="80" transform="rotate(-14 50 56)"/></clipPath>
+    <clipPath id="back"><rect x="-50" y="-24" width="200" height="80" transform="rotate(-14 50 56)"/></clipPath>
+    <mask id="orb" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <rect x="38.9" y="47.8" width="6" height="10.5" rx="3" fill="#000"/>
+      <rect x="55" y="47.8" width="6" height="10.5" rx="3" fill="#000"/>
+      <g clip-path="url(#front)"><ellipse cx="50" cy="56" rx="38" ry="10" transform="rotate(-14 50 56)" fill="none" stroke="#000" stroke-width="10"/></g>
+    </mask>
+    <mask id="ring" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <ellipse cx="50" cy="54" rx="28" ry="29" fill="#000" clip-path="url(#back)"/>
+    </mask>
+  </defs>
+  <ellipse cx="50" cy="54" rx="25" ry="26" mask="url(#orb)"/>
+  <ellipse cx="50" cy="56" rx="38" ry="10" transform="rotate(-14 50 56)" fill="none" stroke="#000" stroke-width="4.4" mask="url(#ring)"/>
+  <circle cx="83" cy="52" r="5"/>
+</svg>

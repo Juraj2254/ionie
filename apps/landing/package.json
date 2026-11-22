@@ -2,5 +2,14 @@
   "name": "@ionie/landing",
   "private": true,
   "version": "0.1.0",
-  "description": "Static landing page for ionie.io; Vercel serves public/ without a build"
+  "type": "module",
+  "description": "Static landing page for ionie.io; Vercel serves public/ without a build. The glass logo island is bundled into public/assets by build.mjs",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
 }

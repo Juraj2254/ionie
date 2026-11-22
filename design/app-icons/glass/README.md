@@ -1,6 +1,6 @@
 # Glass icons and widgets (exploration)
 
-Glossy app icons, home-screen and Lock Screen widgets and idle loops for ionie, made after Juraj's reference set (17 Nov 2026): squircle tiles with a glass rim, inner glow, a gradient fill and one bold glyph. Juraj chose **Lilac flame** for the test version (17 Nov 2026); `export.mjs` writes it to the app, the web shortcut and the landing (list in developer guide §3). The flat set in `../` is no longer shipped.
+Glossy app icons, home-screen and Lock Screen widgets and idle loops for ionie, made after Juraj's reference set (17 Nov 2026): squircle tiles with a glass rim, inner glow, a gradient fill and one bold glyph. Juraj chose **Lilac flame** for the test version (17 Nov 2026). Since 22 Nov 2026 the shipped icons are stills of the glass slab logo instead (`design/brand/logo/render.mjs`, ADR 0013). `export.mjs` would overwrite them, so do not run it unless you mean to revert. The flat set in `../` is no longer shipped.
 
 ![preview](preview.png)
 

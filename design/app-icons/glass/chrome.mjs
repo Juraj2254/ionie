@@ -4,9 +4,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 
-export async function openChrome(bin) {
+export async function openChrome(bin, extraArgs = []) {
 	const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'ionie-glass-'));
-	const chrome = spawn(bin, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--hide-scrollbars', '--force-color-profile=srgb', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+	const chrome = spawn(bin, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--hide-scrollbars', '--force-color-profile=srgb', ...extraArgs, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
 	const wsUrl = await new Promise((ok, fail) => {
 		let buf = '';
 		chrome.stderr.on('data', d => { buf += d; const m = buf.match(/ws:\/\/\S+/); if (m) ok(m[0]); });

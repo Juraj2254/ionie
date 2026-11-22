@@ -14,6 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/logo.css">
+  <link rel="modulepreload" href="/assets/logo.js">
   <style>
     :root {
       --sodium: #ffb81c; --sodium-lip: #d98c00;
@@ -30,10 +32,10 @@
       display: grid; place-items: center; padding: 2rem 1.5rem;
     }
     main { max-width: 36rem; text-align: center; }
-    .mark { width: 96px; height: 96px; border-radius: 24px; }
+    .mark { width: min(100%, 520px); height: min(520px, 56svh); margin: 0 auto; }
     h1 {
       font: 800 clamp(2.5rem, 8vw, 4.5rem)/1.05 var(--font-display);
-      margin: 1.5rem 0 1rem; letter-spacing: -0.01em;
+      margin: 0 0 1rem; letter-spacing: -0.01em;
     }
     p { margin: 0 0 2rem; font-size: 1.25rem; }
     .cta {
@@ -51,10 +53,11 @@
 </head>
 <body>
   <main>
-    <img class="mark" src="/icon.png" alt="" width="96" height="96">
+    <div class="mark" data-glass-logo="/logo.svg" data-background="#fff8e7"></div>
     <h1>Find when you glow.</h1>
     <p>ionie learns when your energy peaks and tells you when to do the day's hardest task.</p>
     <a class="cta" href="https://app.ionie.io">Open ionie</a>
   </main>
+  <script type="module" src="/assets/logo.js"></script>
 </body>
 </html>

@@ -207,6 +207,18 @@ importers:
         specifier: ^3.0.0
         version: 3.2.7(@types/node@26.6.6)(lightningcss@1.33.0)(supports-color@8.1.1)(terser@5.51.2)(tsx@4.23.15)
 
+  apps/landing:
+    devDependencies:
+      esbuild:
+        specifier: ^0.28.2
+        version: 0.28.2
+      react:
+        specifier: 19.3.0
+        version: 19.3.0
+      react-dom:
+        specifier: 19.3.0
+        version: 19.3.0(react@19.3.0)
+
   apps/mobile:
     dependencies:
       '@expo-google-fonts/baloo-2':

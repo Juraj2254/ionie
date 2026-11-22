@@ -24,6 +24,7 @@ The chosen technology for every part of the ionie app, why, and what was rejecte
 | Hosting | Vercel, Git-driven: `ionie-app` (root `apps/mobile`, esbuild server bundle, fra1) on `app.ionie.io`; `ionie-landing` (static `apps/landing`) on `ionie.io` | esbuild 0.28.2 | [0006](decisions/0006-deployment.md) |
 | Newsletter (after the study) | Brevo: lists, editor, campaigns, sender domain `ionie.io` | hosted | [0009](decisions/0009-brevo-email.md) |
 | Brand | `packages/ui-tokens` from `design/brand/tokens.css`; Baloo 2 and Nunito via `@expo-google-fonts` | 0.4.2 | [0007](decisions/0007-brand-and-motion.md) |
+| Logo | ReactDrops Glass Slab Logo (vendored WebGL 2 component), live on the landing via an esbuild-bundled React island; settled stills for every app icon | glass-slab-logo 0.1.0, react 19.3.0 | [0013](decisions/0013-glass-slab-logo.md) |
 | Motion | Reanimated 4; Skia and Rive when needed; Remotion for video | reanimated 4.7.1 | [0007](decisions/0007-brand-and-motion.md) |
 
 ## How the pieces connect

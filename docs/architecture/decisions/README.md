@@ -38,3 +38,4 @@ One file per decision. Each record states the context, the decision, the consequ
 | [0010](0010-agent-safe-react.md) | Agent-safe React: React Compiler, strict hooks lint, agent rules | Accepted |
 | [0011](0011-system-one-ux-evaluation.md) | System One only for bounded offline UX/CX evaluation, never the pilot runtime | Proposed |
 | [0012](0012-google-calendar-slot-events.md) | Google Calendar: write the recommended slot as an event, server-side OAuth, after the pilot | Proposed |
+| [0013](0013-glass-slab-logo.md) | Ray-traced glass logo (ReactDrops Glass Slab Logo): live on the landing, stills for every icon | Accepted |

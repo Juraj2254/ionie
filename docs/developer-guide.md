@@ -77,7 +77,7 @@ The mapped first-run flow, answer storage and usage events are specified in [pro
 
 ### App icon and home-screen shortcut
 
-The test version uses the glass icon **Lilac flame** (`design/app-icons/glass/`). `node design/app-icons/glass/export.mjs CHROME` regenerates every file below from `icons.mjs`; never edit the PNGs by hand.
+Since 22 Nov 2026 every icon is a still of the ray-traced **glass slab logo** ([ADR 0013](architecture/decisions/0013-glass-slab-logo.md)). The silhouette is `apps/landing/public/logo.svg`, the Lilac flame mark drawn flat, shown as 40 glass discs in the palette `#a8ecff`→`#9a6bff` on Cosmic Latte. To regenerate every file below, run `corepack pnpm --filter @ionie/landing build`, then `node design/brand/logo/render.mjs CHROME`. Never edit the PNGs by hand. The Android monochrome layer is the flat silhouette in white. `design/app-icons/glass/export.mjs` (Lilac flame) no longer writes these files.
 
 | Where | Files | Read by |
 |---|---|---|
@@ -87,6 +87,7 @@ The test version uses the glass icon **Lilac flame** (`design/app-icons/glass/`)
 | iPhone "Add to Home Screen" | `public/apple-touch-icon.png` (180, opaque) and the `apple-mobile-web-app-*` tags | `public/index.html` |
 | Android "Add to Home screen" / install | `public/icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | `public/manifest.webmanifest` |
 | Landing | `apps/landing/public/icon.png`, `apple-touch-icon.png`, `og-image.png` | `apps/landing/public/index.html` |
+| Landing hero (live, WebGL 2) | `<div data-glass-logo>` → `public/assets/logo.js` + `logo.css`, built from `apps/landing/src/logo.tsx` and the vendored component in `apps/landing/src/components/` | `apps/landing/public/index.html` |
 
 `public/index.html` is the Expo web template (single output); keep `<div id="root">`. The shortcut opens standalone (no browser bar), which iOS also requires for Web Push. Icons do not animate on any platform.
 
@@ -189,7 +190,7 @@ If a bug appears only in the built app, switch the compiler off in `app.json` an
 | URL | Vercel project | Source |
 |---|---|---|
 | <https://app.ionie.io> | `ionie-app` | `apps/mobile` (web export) + `apps/backend` (`/api/*`) |
-| <https://ionie.io> (`www` redirects) | `ionie-landing` | `apps/landing/public` |
+| <https://ionie.io> (`www` redirects) | `ionie-landing` | `apps/landing/public` (the glass logo bundle in `public/assets/` is built locally and committed; Vercel runs no build) |
 
 A push to `main` deploys only the project whose files changed; docs-only commits deploy nothing (skip rules in [ADR 0006](architecture/decisions/0006-deployment.md)). When the app starts using a new folder, add it to the `ignoreCommand` paths in `apps/mobile/vercel.json`, or its changes will not deploy.
 
@@ -219,6 +220,7 @@ A commit that changes app behaviour without updating this guide is incomplete.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-11-22 | Logo recreated as the ray-traced ReactDrops **Glass Slab Logo** (ADR 0013). New flat silhouette `apps/landing/public/logo.svg`. The landing hero now runs the live WebGL 2 component: refraction, Fresnel, total internal reflection, absorption, lit card, progressive sampling, reduced motion, visibility pausing. It is bundled with esbuild into the committed `public/assets/logo.js`. Every app, home-screen, favicon, Android and landing icon is regenerated as a settled still by `design/brand/logo/render.mjs`. `chrome.mjs` accepts extra Chromium flags | Juraj asked to recreate the logo in the glass slab style and apply it everywhere the logo appears |
 | 2026-11-22 | Added [motion-and-interactions.md](product/motion-and-interactions.md) and rule 12: evaluated all 10 iOS UX rules (9 adopted, 1 skipped), defined Reanimated 4 motion tokens, screen choreography, and Reduced Motion / Reduce Transparency fallbacks; added `P1`–`P4` process mockups and `H1`–`H2` Home concepts in `design/ux/mockups/` | Juraj asked to apply the sensible rules from the 10 iOS UX rules to mockups first and package the animation spec into docs for implementation agents |
 | 2026-11-22 | FR11 usage events end to end: typed `UsageEventBody` discriminated union (20 events, strict props, version literal), `UsageEventBatch`, pure `createUsageTracker` queue in `packages/contracts`; `POST /api/me/usage-events` in the backend; migration `20261122100000_usage_events.sql` (unapplied) with a drift test against the contract; `createApiUsageTracker` in `apps/mobile/src/services/usage.ts`. Proposed ADR 0012 for writing the recommended slot to Google Calendar, with its usage events already in the contract | Juraj asked to focus on collecting interactions, type-safe, and plans Google Calendar insertion of the recommended slot |
 | 2026-11-20 | Added the branded `Skeleton` loading component and replaced the root-layout `ActivityIndicator` with it. Lint now rejects `ActivityIndicator` imports (rule 11) | Juraj: never a loading spinner, always an animated, on-brand skeleton that previews the next screen |
