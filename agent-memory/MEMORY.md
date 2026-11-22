@@ -36,10 +36,10 @@ Durable context for Juraj and his agents. Session records under `sessions/` hold
 - Zero research jargon in app UI (Juraj, 22 Nov 2026): never label anything in user-facing app UI with `WHO-5`, `T0`, `T1`, `Karolinska`, `KSS`, `baseline`, `pilot`, `adherence` or `measurement`. Keep research identifiers strictly in code, APIs and database schemas; approved Croatian instrument item text remains verbatim.
 
 - Instrument freeze & KSS schedule (Juraj, 22 Nov 2026): Croatian instrument texts and 3 demographic items (`demo_age`, `demo_role`, `demo_schedule`) are frozen as `hr-2026-11-22` in `apps/mobile/src/constants/onboarding-copy.ts` (shared by T0 and T1). Karolinska sleepiness (1–9) is asked **only on measurement days (1–3 and 15–17)**.
-- Server keys generated locally into `.env` (22 Nov 2026): `CRON_SECRET`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `APP_URL`. `BREVO_API_KEY` and Supabase migrations still need to be applied via Juraj's Supabase/Brevo accounts (external browser tabs are not reachable from remote BB).
+- Live pilot infrastructure (22 Nov 2026): `schema.sql` and all 4 migrations applied to Supabase (`ifbyttgaeicgkphucgui`, 11 tables all with RLS + `delete_my_account()` RPC). Brevo domain `ionie.io` and sender `hello@ionie.io` authenticated via 7 Vercel DNS records. `BREVO_API_KEY`, `CRON_SECRET`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `APP_URL` synced to local `.env` and Vercel `ionie-app`.
 
 ## Open work
 
-- Pending live DB & mail setup: apply the 4 migrations in `supabase/migrations/` (`20261115000000` through `20261122140000_security_definer_rpcs.sql`) in Supabase SQL Editor, add `BREVO_API_KEY` + Brevo DNS records to Vercel (`ionie.io` / `ionie-app`), and configure Brevo SMTP in Supabase Auth for OTP e-mails.
+- Optional live polish before tomorrow's pilot: configure Brevo SMTP in Supabase Auth (so OTP codes avoid Supabase's 2/hr default limit), add a `reminder_recipients()` RPC if running automated cron reminders, and run a live end-to-end test on `https://app.ionie.io` from mobile data.
 - Personas (4) are still being defined with Juraj. Exact three demographic items and final instrument versions remain open. ADR 0008 (no AI model) stands until the requirements change.
 - iOS release planning: Apple Developer/App Store Connect access, bundle identifier, EAS config, live privacy/support pages, reviewer account, native physical-device evidence and all incomplete FR1–FR12 work are still unverified. The seven-day goal is submission readiness, not guaranteed approval.
