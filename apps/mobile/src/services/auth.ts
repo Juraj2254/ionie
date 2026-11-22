@@ -55,7 +55,7 @@ export function getApiUrl(): string {
   const configured = process.env.EXPO_PUBLIC_API_URL?.trim();
   if (configured) return configured.replace(/\/+$/, '');
   if (Platform.OS === 'web') return '';
-  return 'http://localhost:8787';
+  return 'https://app.ionie.io';
 }
 
 export function getSession(): StoredSession | null {
@@ -194,14 +194,20 @@ async function requestJson(
   }
 
   let res: Response;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15_000);
   try {
     res = await fetch(`${getApiUrl()}${path}`, {
       method: options.method,
       headers,
+      signal: controller.signal,
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
     });
-  } catch {
-    throw new ApiCallError('network', null, true);
+  } catch (err) {
+    const isTimeout = err instanceof Error && err.name === 'AbortError';
+    throw new ApiCallError(isTimeout ? 'timeout' : 'network', null, true);
+  } finally {
+    clearTimeout(timeout);
   }
 
   const data = await parseJsonOrThrow(res);
