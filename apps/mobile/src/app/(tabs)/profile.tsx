@@ -20,7 +20,7 @@ import {
   submitFinalWellbeing,
   type SummaryApiConfig,
 } from '@/features/summary';
-import { getAccessToken, getApiUrl } from '@/services/auth';
+import { clearSession, getAccessToken, getApiUrl } from '@/services/auth';
 import { createApiUsageTracker } from '@/services/usage';
 
 type ProfileView = 'profile' | 'weekly' | 'final-check' | 'final-feedback' | 'complete' | 'privacy' | 'deleted';
@@ -75,6 +75,10 @@ export default function ProfileTabScreen() {
 
       if (result.ok) {
         setProfile(result.data);
+      } else if (result.code === 'unauthorized') {
+        clearSession();
+        router.replace('/(onboarding)/email');
+        return;
       } else {
         setLoadError('Could not load your energy profile right now.');
       }
@@ -112,6 +116,10 @@ export default function ProfileTabScreen() {
 
       if (result.ok) {
         setWeeklySummary(result.data);
+      } else if (result.code === 'unauthorized') {
+        clearSession();
+        router.replace('/(onboarding)/email');
+        return;
       } else {
         setLoadError('Could not load your weekly pattern right now.');
       }
@@ -192,7 +200,14 @@ export default function ProfileTabScreen() {
         {view === 'privacy' ? (
           <AccountPrivacyView
             onDeleteAccount={() => deleteAccount(getApiConfig())}
-            onAccountDeleted={() => setView('deleted')}
+            onAccountDeleted={() => {
+              clearSession();
+              router.replace('/(onboarding)/email');
+            }}
+            onSignOut={() => {
+              clearSession();
+              router.replace('/(onboarding)/email');
+            }}
             onBack={() => setView('profile')}
           />
         ) : null}

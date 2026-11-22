@@ -9,12 +9,14 @@ import type {
 } from '@ionie/contracts';
 import { asksKss, recommendSlot, showsRecommendations } from '@ionie/decisions';
 import { color, font, shape, spacing } from '@ionie/ui-tokens';
+import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/Button';
 import { Skeleton } from '@/components/Skeleton';
 import { UndoToast } from '@/components/UndoToast';
+import { clearSession } from '@/services/auth';
 import { createApiUsageTracker } from '@/services/usage';
 import { AdherenceScreen } from './AdherenceScreen';
 import {
@@ -115,6 +117,10 @@ export function DailyHome({
       if (cancelled) return;
       if (res.ok) {
         setState(res.data);
+      } else if (res.error === 'unauthorized') {
+        clearSession();
+        router.replace('/(onboarding)/email');
+        return;
       }
       setLoading(false);
     });

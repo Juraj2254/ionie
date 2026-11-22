@@ -71,10 +71,12 @@ function DestructiveButton({
 export function AccountPrivacyView({
   onDeleteAccount,
   onAccountDeleted,
+  onSignOut,
   onBack,
 }: {
   onDeleteAccount: () => Promise<SummaryApiResult<{ ok: true }>>;
   onAccountDeleted: () => void;
+  onSignOut?: () => void;
   onBack: () => void;
 }) {
   const [confirmOpen, setConfirmOpen] = useState(false);
@@ -113,6 +115,9 @@ export function AccountPrivacyView({
         <Text style={styles.cardBody}>
           Your e-mail address for sign-in, your energy check-ins, daily tasks, recommended focus slots, and feedback. Your data is never sold or shared with advertisers.
         </Text>
+        {onSignOut ? (
+          <Button label="Sign out" variant="secondary" onPress={onSignOut} />
+        ) : null}
       </View>
 
       <View style={styles.dangerCard}>

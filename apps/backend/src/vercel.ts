@@ -24,9 +24,19 @@ async function readBody(req: VercelRequest): Promise<Uint8Array | string | undef
 
 export function createVercelHandler(fetchFn: (req: Request) => Response | Promise<Response>) {
   return async function handler(req: VercelRequest, res: ServerResponse) {
-    const proto = String(req.headers['x-forwarded-proto'] ?? 'https');
-    const host = String(req.headers['x-forwarded-host'] ?? req.headers.host ?? 'localhost');
-    const url = new URL(req.url ?? '/', `${proto}://${host}`);
+    const rawProto = String(req.headers['x-forwarded-proto'] ?? 'https').split(',')[0]?.trim().toLowerCase();
+    const proto = rawProto === 'http' ? 'http' : 'https';
+    const rawHost = String(req.headers['x-forwarded-host'] ?? req.headers.host ?? 'localhost').split(',')[0]?.trim();
+
+    let url: URL;
+    try {
+      url = new URL(req.url ?? '/', `${proto}://${rawHost}`);
+    } catch {
+      res.statusCode = 400;
+      res.setHeader('content-type', 'application/json');
+      res.end(JSON.stringify({ ok: false, reason: 'invalid' }));
+      return;
+    }
 
     const headers = new Headers();
     for (const [key, value] of Object.entries(req.headers)) {
