@@ -22,9 +22,10 @@ export function SleepinessScale({
     <View
       accessibilityRole="radiogroup"
       accessibilityLabel={SLEEPINESS_PROMPT}
+      accessibilityLanguage="hr"
       style={[styles.group, disabled && styles.locked]}
     >
-      <Text style={styles.prompt}>{SLEEPINESS_PROMPT}</Text>
+      <Text accessibilityLanguage="hr" style={styles.prompt}>{SLEEPINESS_PROMPT}</Text>
       <View style={styles.row}>
         {SLEEPINESS_OPTIONS.map((option) => {
           const selected = option.value === value;
@@ -33,7 +34,8 @@ export function SleepinessScale({
               key={option.value}
               accessibilityRole="radio"
               accessibilityState={{ checked: selected, disabled: !!disabled }}
-              accessibilityLabel={`${option.value} of 9, ${option.label}`}
+              accessibilityLabel={`${option.value} od 9, ${option.label}`}
+              accessibilityLanguage="hr"
               disabled={disabled}
               onPress={() => {
                 if (Platform.OS !== 'web') void Haptics.selectionAsync();
@@ -47,12 +49,12 @@ export function SleepinessScale({
         })}
       </View>
       <View style={styles.ends}>
-        <Text style={styles.end}>1 · Izuzetno budan/budna</Text>
-        <Text style={styles.end}>9 · Vrlo pospan/pospana</Text>
+        <Text accessibilityLanguage="hr" style={styles.end}>1 · Izuzetno budan/budna</Text>
+        <Text accessibilityLanguage="hr" style={styles.end}>9 · Vrlo pospan/pospana</Text>
       </View>
       {selectedItem ? (
         <View style={styles.selectedCaption}>
-          <Text style={styles.selectedText}>
+          <Text accessibilityLanguage="hr" style={styles.selectedText}>
             {selectedItem.value} — {selectedItem.label}
           </Text>
         </View>

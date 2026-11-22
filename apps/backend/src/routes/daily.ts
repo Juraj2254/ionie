@@ -31,11 +31,15 @@ function parseLocalDate(iso: string): Date {
   return new Date(y, m - 1, d);
 }
 
-function formatUtcDate(d: Date): string {
-  const y = d.getUTCFullYear();
-  const m = String(d.getUTCMonth() + 1).padStart(2, '0');
-  const day = String(d.getUTCDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
+const ZAGREB_DATE_FORMATTER = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Europe/Zagreb',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+function formatZagrebDate(d: Date): string {
+  return ZAGREB_DATE_FORMATTER.format(d);
 }
 
 export interface StoredDailyTask {
@@ -138,7 +142,7 @@ export function createSupabaseDailyStore(url: string, anonKey: string): DailySto
         .order('created_at', { ascending: true });
       if (error) throw new Error(`check-ins lookup failed: ${error.message}`);
       return (data as { cognitive_energy: number; local_hour: number; created_at: string }[]).map((row) => ({
-        localDate: row.created_at.slice(0, 10),
+        localDate: formatZagrebDate(new Date(row.created_at)),
         localHour: row.local_hour,
         cognitive: row.cognitive_energy,
         createdAt: row.created_at,
@@ -157,7 +161,8 @@ export function createSupabaseDailyStore(url: string, anonKey: string): DailySto
     },
 
     async insertDailyTask(token, userId, input) {
-      const { data, error } = await asUser(token)
+      const client = asUser(token);
+      const { data, error } = await client
         .from('daily_tasks')
         .insert({
           user_id: userId,
@@ -167,7 +172,21 @@ export function createSupabaseDailyStore(url: string, anonKey: string): DailySto
         })
         .select('id')
         .single();
-      if (error) throw new Error(`daily task insert failed: ${error.message}`);
+      if (error) {
+        if (error.code === '23505') {
+          const { data: existing, error: lookupError } = await client
+            .from('daily_tasks')
+            .select('id')
+            .eq('user_id', userId)
+            .eq('task_date', input.taskDate)
+            .single();
+          if (lookupError || !existing) {
+            throw new Error(`daily task duplicate lookup failed: ${lookupError?.message ?? 'missing row'}`);
+          }
+          return (existing as { id: string }).id;
+        }
+        throw new Error(`daily task insert failed: ${error.message}`);
+      }
       return (data as { id: string }).id;
     },
 
@@ -287,7 +306,7 @@ export function createDailyRoutes(options: { store: DailyStore | null; now?: () 
       if (!parsedDate.success) return c.json(fail('invalid'), 400);
       localDate = parsedDate.data;
     } else {
-      localDate = formatUtcDate(getNow());
+      localDate = formatZagrebDate(getNow());
     }
 
     const store = options.store!;
@@ -339,7 +358,7 @@ export function createDailyRoutes(options: { store: DailyStore | null; now?: () 
     const store = options.store!;
     const token = c.get('token');
     const userId = c.get('userId');
-    const taskDate = parsed.data.localDate ?? formatUtcDate(getNow());
+    const taskDate = parsed.data.localDate ?? formatZagrebDate(getNow());
 
     const cohortStartDate = await store.getCohortStartDate(token, userId);
     const day = cohortStartDate ? studyDay(parseLocalDate(cohortStartDate), parseLocalDate(taskDate)) : 1;
@@ -358,7 +377,7 @@ export function createDailyRoutes(options: { store: DailyStore | null; now?: () 
 
   // FR5: Compute and persist deterministic slot recommendation v1 (ADR 0008).
   app.post('/api/me/recommendations', async (c) => {
-    let localDate = formatUtcDate(getNow());
+    let localDate = formatZagrebDate(getNow());
     const text = await c.req.text();
     if (text.trim().length > 0) {
       let raw: unknown;
@@ -408,7 +427,7 @@ export function createDailyRoutes(options: { store: DailyStore | null; now?: () 
 
     const recommendationId =
       parsed.data.recommendationId ??
-      (await store.findPendingAdherenceRecommendationId(token, userId, formatUtcDate(getNow())));
+      (await store.findPendingAdherenceRecommendationId(token, userId, formatZagrebDate(getNow())));
     if (!recommendationId) return c.json(fail('invalid'), 400);
 
     const id = await store.insertAdherence(token, userId, recommendationId, parsed.data.answer);

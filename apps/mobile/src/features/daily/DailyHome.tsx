@@ -155,7 +155,10 @@ export function DailyHome({
       source: 'manual',
     };
 
-    // Rule 2: Optimistic close + immediate pill update on Home.
+    const prevMorningDone = state.morningDone;
+    const prevAfternoonDone = state.afternoonDone;
+
+    // Rule 2: Optimistic close + immediate pill update on Home, with rollback on failure.
     setQuickSheetOpen(false);
     applyCheckInLocally(values, localHour);
 
@@ -167,6 +170,12 @@ export function DailyHome({
         trackerRef.current?.track('check_in', { checkInId: res.data.id, source: payload.source });
         void trackerRef.current?.flush();
       } else {
+        setState((prev) => ({
+          ...prev,
+          morningDone: prevMorningDone,
+          afternoonDone: prevAfternoonDone,
+        }));
+        setWindowNotice(null);
         setOfflineDraft({ kind: 'check_in', payload });
         trackSaveFailure('check_in', res.error);
       }
@@ -497,17 +506,30 @@ export function DailyHome({
         )}
 
         {canShowRecommendations ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={state.taskTitle ? `Today's focus: ${state.taskTitle}` : "Set today's focus task"}
-            onPress={() => setView('task')}
-            style={styles.focusTile}
-          >
-            <Text style={styles.focusEyebrow}>Today&apos;s focus</Text>
-            <Text style={styles.focusTitle}>
-              {state.taskTitle ?? (state.taskSkipped ? 'Skipped for today' : 'Pick your one main task')}
-            </Text>
-          </Pressable>
+          state.taskTitle !== null || state.taskSkipped ? (
+            <View
+              accessible
+              accessibilityLabel={
+                state.taskTitle ? `Today's focus: ${state.taskTitle}` : "Today's focus: Skipped for today"
+              }
+              style={[styles.focusTile, styles.focusTileLocked]}
+            >
+              <Text style={styles.focusEyebrow}>Today&apos;s focus</Text>
+              <Text style={styles.focusTitle}>
+                {state.taskTitle ?? 'Skipped for today'}
+              </Text>
+            </View>
+          ) : (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Set today's focus task"
+              onPress={() => setView('task')}
+              style={styles.focusTile}
+            >
+              <Text style={styles.focusEyebrow}>Today&apos;s focus</Text>
+              <Text style={styles.focusTitle}>Pick your one main task</Text>
+            </Pressable>
+          )
         ) : null}
 
         <View style={styles.actions}>
@@ -527,12 +549,14 @@ export function DailyHome({
         </View>
       ) : null}
 
-      <QuickCheckInSheet
-        visible={quickSheetOpen}
-        asksKss={askSleepinessToday}
-        onClose={() => setQuickSheetOpen(false)}
-        onSave={handleQuickCheckInSave}
-      />
+      {quickSheetOpen ? (
+        <QuickCheckInSheet
+          visible
+          asksKss={askSleepinessToday}
+          onClose={() => setQuickSheetOpen(false)}
+          onSave={handleQuickCheckInSave}
+        />
+      ) : null}
     </SafeAreaView>
   );
 }
@@ -599,7 +623,7 @@ const styles = StyleSheet.create({
     fontVariant: ['tabular-nums'],
   },
   statusPillTextDone: {
-    color: color.bariumLip,
+    color: color.bariumDarkLip,
   },
   promptCard: {
     backgroundColor: color.xenonTint,
@@ -677,6 +701,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.screenX,
     paddingVertical: 14,
     gap: 4,
+  },
+  focusTileLocked: {
+    backgroundColor: color.cosmicLatte,
   },
   focusEyebrow: {
     fontFamily: font.textBold,

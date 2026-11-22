@@ -29,6 +29,8 @@ function createFakeDailyStore(initial?: {
     listCheckIns: async () => checkIns,
     getDailyTask: async (_t, _u, taskDate) => tasks[taskDate] ?? null,
     insertDailyTask: async (_t, _u, input) => {
+      const existing = tasks[input.taskDate];
+      if (existing) return existing.id;
       tasks[input.taskDate] = { id: TASK_ID_1, title: input.title, skipped: input.skipped };
       return TASK_ID_1;
     },
@@ -170,19 +172,37 @@ describe('Daily loop API routes', () => {
       const app = createDailyRoutes({ store });
       expect((await jsonReq(app, '/api/me/today?localDate=27-11-2026', { token: 'valid' })).status).toBe(400);
     });
+
+    it('uses Europe/Zagreb date when localDate is omitted around Croatian midnight', async () => {
+      // 2026-11-26T23:30:00Z is 2026-11-27 00:30 CET (Day 5 from 2026-11-23), not Day 4.
+      const { store } = createFakeDailyStore({ cohortStartDate: '2026-11-23' });
+      const app = createDailyRoutes({ store, now: () => new Date('2026-11-26T23:30:00Z') });
+      const res = await jsonReq(app, '/api/me/today', { token: 'valid' });
+      expect(res.status).toBe(200);
+      const body = await res.json();
+      expect(body.studyDay).toBe(5);
+    });
   });
 
   describe('POST /api/me/tasks', () => {
-    it('stores a task with localDate on Day 4+', async () => {
+    it('stores a task with localDate on Day 4+ and handles duplicate task_date idempotently', async () => {
       const { store, tasks } = createFakeDailyStore({ cohortStartDate: '2026-11-23' });
       const app = createDailyRoutes({ store });
-      const res = await jsonReq(app, '/api/me/tasks', {
+      const first = await jsonReq(app, '/api/me/tasks', {
         method: 'POST',
         token: 'valid',
         body: { localDate: '2026-11-26', title: 'Write chapter 3' },
       });
-      expect(res.status).toBe(201);
-      expect(await res.json()).toEqual({ ok: true, id: TASK_ID_1 });
+      expect(first.status).toBe(201);
+      expect(await first.json()).toEqual({ ok: true, id: TASK_ID_1 });
+
+      const duplicate = await jsonReq(app, '/api/me/tasks', {
+        method: 'POST',
+        token: 'valid',
+        body: { localDate: '2026-11-26', title: 'Attempted overwrite' },
+      });
+      expect(duplicate.status).toBe(201);
+      expect(await duplicate.json()).toEqual({ ok: true, id: TASK_ID_1 });
       expect(tasks['2026-11-26']).toEqual({ id: TASK_ID_1, title: 'Write chapter 3', skipped: false });
     });
 
