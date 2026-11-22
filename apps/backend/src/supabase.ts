@@ -34,5 +34,22 @@ export function createSupabaseStore(url: string, anonKey: string): Store {
       if (error) throw new Error(`check-in insert failed: ${error.message}`);
       return (data as { id: string }).id;
     },
+    async insertUsageEvents(token, userId, events) {
+      const rows = events.map((e) => ({
+        id: e.id,
+        user_id: userId,
+        event_name: e.event.name,
+        event_version: e.event.v,
+        props: e.event.props,
+        occurred_at: e.occurredAt,
+        session_id: e.sessionId,
+        platform: e.platform,
+        app_version: e.appVersion,
+      }));
+      const { error } = await asUser(token)
+        .from('usage_events')
+        .upsert(rows, { onConflict: 'id', ignoreDuplicates: true });
+      if (error) throw new Error(`usage-event insert failed: ${error.message}`);
+    },
   };
 }

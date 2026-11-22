@@ -126,9 +126,11 @@ Keep the existing FR11 events and add only events needed to locate onboarding fr
 | `who5_baseline_saved` | WHO-5 T0 succeeds | Measures baseline completion. |
 | `onboarding_completed` | All required Day 1 setup records exist | Funnel completion. |
 | `check_in`, `task_entered`, `recommendation_shown`, `adherence_answered`, `weekly_summary_opened` | The corresponding product action succeeds or is shown | Existing FR11 core-loop events. |
-| `save_failed` | A section save returns an error | Separates technical failure from abandonment; contains a controlled error code. |
+| `notification_opened` | The app opens from a 10:00 or 16:00 reminder | Separates reminder-driven from self-started use; carries the slot. |
+| `save_failed` | A section save returns an error | Separates technical failure from abandonment; contains a controlled section and error code. |
+| `calendar_connect_started`, `calendar_connected`, `calendar_connect_failed`, `calendar_disconnected`, `slot_added_to_calendar`, `slot_calendar_dismissed` | Google Calendar actions ([ADR 0012](../architecture/decisions/0012-google-calendar-slot-events.md), proposed; emitted only once it ships) | Measures whether people act on the recommended slot through their calendar. |
 
-Every row contains `id`, `user_id`, `event_name`, `event_version`, `occurred_at` (client), `received_at` (server), `session_id`, `platform` and `app_version`. A step event may additionally contain a controlled `step_id`; a failure may contain a controlled `error_code`. It contains no e-mail, IP address, free text, task text, research answer or accessibility setting.
+Every row contains `id` (client-generated, so a retried batch is stored once), `user_id`, `event_name`, `event_version`, `props`, `occurred_at` (client), `received_at` (server), `session_id`, `platform` and `app_version`. `props` holds only ids of other rows or values from closed lists (for example a step, a reminder slot, a section and error code), and each event's shape is fixed by the `UsageEventBody` union in `packages/contracts`, which rejects unknown props. It contains no e-mail, IP address, free text, task text, research answer or accessibility setting. Implemented 22 Nov 2026: contract, `POST /api/me/usage-events`, migration `20261122100000_usage_events.sql` (not yet applied) and the app-side tracker; no screen emits events until sign-in exists.
 
 ### Questions the data can answer
 

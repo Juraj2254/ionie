@@ -18,7 +18,7 @@ Start here to find any document in this repository. Everything is English (langu
 |---|---|
 | [developer-guide.md](developer-guide.md) | Living rules: product constraints, architecture, API, screens, FR status, recommendation logic, data, accessibility, React rules, checklist, change log |
 | [architecture/tech-stack.md](architecture/tech-stack.md) | Technology per area with resolved versions, what matches and differs from the hackathon, risks, rejected options |
-| [architecture/decisions/](architecture/decisions/README.md) | One record per technical decision (0001–0011) |
+| [architecture/decisions/](architecture/decisions/README.md) | One record per technical decision (0001–0012) |
 | [../apps/mobile/README.md](../apps/mobile/README.md) | Run the Expo app on a phone or in the browser, web export |
 | [../apps/mobile/AGENTS.md](../apps/mobile/AGENTS.md) | Expo instructions and React rules for agents |
 | [../apps/backend/README.md](../apps/backend/README.md) | Run and configure the Hono API, tests, Vercel bundle |

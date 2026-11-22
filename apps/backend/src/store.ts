@@ -1,4 +1,4 @@
-import type { CheckInRequest } from '@ionie/contracts';
+import type { CheckInRequest, UsageEvent } from '@ionie/contracts';
 
 /**
  * Data access used by the API. The production implementation is Supabase
@@ -10,4 +10,6 @@ export interface Store {
   verify(token: string): Promise<string | null>;
   /** Inserts one check-in as that user and returns its id. */
   insertCheckIn(token: string, userId: string, input: CheckInRequest): Promise<string>;
+  /** Stores FR11 usage events as that user. Re-sent ids are ignored, so a retried batch is stored once. */
+  insertUsageEvents(token: string, userId: string, events: UsageEvent[]): Promise<void>;
 }

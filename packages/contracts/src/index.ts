@@ -50,10 +50,9 @@ export type Who5Request = z.infer<typeof Who5Request>;
 /** WHO-5 percentage score (raw sum × 4), Topp et al. (2015). */
 export const who5Percent = (items: readonly number[]) => items.reduce((sum, item) => sum + item, 0) * 4;
 
-/** FR11: usage log, every check-in, open, recommendation and answer with a timestamp. */
-export const USAGE_EVENTS = ['app_open', 'check_in', 'task_entered', 'recommendation_shown', 'adherence_answered', 'weekly_summary_opened'] as const;
-export const UsageEvent = z.object({ type: z.enum(USAGE_EVENTS), at: z.string().datetime() });
-export type UsageEvent = z.infer<typeof UsageEvent>;
+/** FR11: usage events (typed per event) and the client queue that sends them. */
+export * from './usage';
+export * from './usage-tracker';
 
 /** Error body for every non-2xx API response. */
 export const API_ERRORS = ['unauthorized', 'invalid', 'unavailable', 'rate_limited'] as const;

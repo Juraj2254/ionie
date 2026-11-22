@@ -20,6 +20,7 @@ The chosen technology for every part of the ionie app, why, and what was rejecte
 | Database | Supabase Postgres with row-level security, behind the backend | supabase-js 2.119.0 | [0003](decisions/0003-backend-and-data.md) |
 | Authentication | Supabase Auth e-mail one-time code through the backend | — | [0004](decisions/0004-authentication.md) (proposed) |
 | Reminders | Web Push (VAPID, `web-push`) plus a scheduler; e-mail fallback | — | [0005](decisions/0005-notifications.md) (proposed) |
+| Calendar | **Proposed only:** Google Calendar API, write-only, server-side OAuth in Hono; one tap writes the recommended slot as an event; after the pilot | — | [0012](decisions/0012-google-calendar-slot-events.md) (proposed) |
 | Hosting | Vercel, Git-driven: `ionie-app` (root `apps/mobile`, esbuild server bundle, fra1) on `app.ionie.io`; `ionie-landing` (static `apps/landing`) on `ionie.io` | esbuild 0.28.2 | [0006](decisions/0006-deployment.md) |
 | Newsletter (after the study) | Brevo: lists, editor, campaigns, sender domain `ionie.io` | hosted | [0009](decisions/0009-brevo-email.md) |
 | Brand | `packages/ui-tokens` from `design/brand/tokens.css`; Baloo 2 and Nunito via `@expo-google-fonts` | 0.4.2 | [0007](decisions/0007-brand-and-motion.md) |

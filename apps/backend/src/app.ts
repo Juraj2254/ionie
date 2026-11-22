@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { cors } from 'hono/cors';
-import { CheckInRequest, type ApiErrorCode } from '@ionie/contracts';
+import { CheckInRequest, UsageEventBatch, type ApiErrorCode } from '@ionie/contracts';
 import type { Store } from './store.js';
 
 type Env = { Variables: { userId: string; token: string } };
@@ -45,6 +45,16 @@ export function createApp(options: { store: Store | null; origins?: string[] }) 
     if (!parsed.success) return c.json(fail('invalid'), 400);
     const id = await options.store!.insertCheckIn(c.get('token'), c.get('userId'), parsed.data);
     return c.json({ ok: true as const, id }, 201);
+  });
+
+  // FR11: a batch of usage events. Identity comes from the token, receipt time from the database.
+  app.post('/api/me/usage-events', async (c) => {
+    let raw: unknown;
+    try { raw = await c.req.json(); } catch { return c.json(fail('invalid'), 400); }
+    const parsed = UsageEventBatch.safeParse(raw);
+    if (!parsed.success) return c.json(fail('invalid'), 400);
+    await options.store!.insertUsageEvents(c.get('token'), c.get('userId'), parsed.data.events);
+    return c.json({ ok: true as const, accepted: parsed.data.events.length }, 202);
   });
 
   app.onError((_error, c) => c.json(fail('unavailable'), 500));

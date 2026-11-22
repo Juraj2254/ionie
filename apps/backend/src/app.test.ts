@@ -1,23 +1,27 @@
 import { describe, expect, it } from 'vitest';
-import type { CheckInRequest } from '@ionie/contracts';
+import type { CheckInRequest, UsageEvent } from '@ionie/contracts';
 import { createApp } from './app';
 import type { Store } from './store';
 
 function fakeStore() {
   const rows: { userId: string; input: CheckInRequest }[] = [];
+  const events: { userId: string; event: UsageEvent }[] = [];
   const store: Store = {
     verify: async (token) => (token === 'valid' ? 'user-a' : null),
     insertCheckIn: async (_token, userId, input) => {
       rows.push({ userId, input });
       return '00000000-0000-4000-8000-000000000001';
     },
+    insertUsageEvents: async (_token, userId, batch) => {
+      for (const event of batch) events.push({ userId, event });
+    },
   };
-  return { store, rows };
+  return { store, rows, events };
 }
 
 const checkIn = { cognitive: 5, physical: 3, localHour: 10, source: 'notification' };
-const post = (app: ReturnType<typeof createApp>, body: unknown, token?: string) =>
-  app.request('/api/me/check-ins', {
+const post = (app: ReturnType<typeof createApp>, body: unknown, token?: string, path = '/api/me/check-ins') =>
+  app.request(path, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     body: JSON.stringify(body),
@@ -60,5 +64,43 @@ describe('API', () => {
     const other = await app.request('/api/health', { headers: { Origin: 'https://evil.example' } });
     expect(ok.headers.get('Access-Control-Allow-Origin')).toBe('http://localhost:8081');
     expect(other.headers.get('Access-Control-Allow-Origin')).toBeNull();
+  });
+
+  describe('usage events', () => {
+    const ID = '00000000-0000-4000-8000-000000000001';
+    const usage = (name: string, props: object) => ({
+      id: ID, occurredAt: '2026-11-23T09:00:00.000+01:00', sessionId: ID, platform: 'web', appVersion: '0.1.0', event: { name, v: 1, props },
+    });
+    const send = (app: ReturnType<typeof createApp>, body: unknown, token?: string) => post(app, body, token, '/api/me/usage-events');
+
+    it('stores a valid batch as the token owner', async () => {
+      const { store, events } = fakeStore();
+      const res = await send(createApp({ store }), { events: [usage('app_open', {}), usage('onboarding_step_viewed', { step: 'consent' })] }, 'valid');
+      expect(res.status).toBe(202);
+      expect(await res.json()).toEqual({ ok: true, accepted: 2 });
+      expect(events.map((e) => [e.userId, e.event.event.name])).toEqual([['user-a', 'app_open'], ['user-a', 'onboarding_step_viewed']]);
+    });
+
+    it('rejects the whole batch when one event is invalid or carries extra data', async () => {
+      const { store, events } = fakeStore();
+      const app = createApp({ store });
+      expect((await send(app, { events: [usage('app_open', {}), usage('task_entered', { title: 'secret' })] }, 'valid')).status).toBe(400);
+      expect((await send(app, { events: [{ ...usage('app_open', {}), userId: 'user-b' }] }, 'valid')).status).toBe(400);
+      expect(events).toHaveLength(0);
+    });
+
+    it('needs a valid token', async () => {
+      const { store, events } = fakeStore();
+      expect((await send(createApp({ store }), { events: [usage('app_open', {})] })).status).toBe(401);
+      expect(events).toHaveLength(0);
+    });
+
+    it('accepts a full batch of 50 within the body limit', async () => {
+      const { store, events } = fakeStore();
+      const big = usage('save_failed', { section: 'calendar_event', error: 'permission_denied' });
+      const res = await send(createApp({ store }), { events: Array(50).fill(big) }, 'valid');
+      expect(res.status).toBe(202);
+      expect(events).toHaveLength(50);
+    });
   });
 });

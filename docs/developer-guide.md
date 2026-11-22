@@ -11,7 +11,7 @@ How the ionie app is built and which rules keep it valid during the pilot study.
 | Platform | Expo SDK 58 app; participants use the web export, developers use Expo Go |
 | AI models | None in the app or recommendation runtime ([ADR 0008](architecture/decisions/0008-no-ai-model.md)); offline UX/CX evaluation with Jev is proposed only ([ADR 0011](architecture/decisions/0011-system-one-ux-evaluation.md)) |
 | Source of truth | [product/requirements.md](product/requirements.md) (FR1–FR12), then [product/pilot-study.md](product/pilot-study.md) |
-| Last reviewed | 2026-11-20 |
+| Last reviewed | 2026-11-22 |
 
 ## 1. Rules that constrain the code
 
@@ -39,7 +39,7 @@ Three layers. Details and diagram: [tech-stack.md](architecture/tech-stack.md).
 | API | `apps/backend` | Hono routes, validation, CORS, body limit. Supabase URL and publishable key. |
 | Data | `supabase/` | Schema, RLS policies, migrations. Supabase Auth. |
 
-Shared code: `packages/contracts` (Zod payloads), `packages/decisions` (recommendation and study schedule), `packages/ui-tokens` (brand).
+Shared code: `packages/contracts` (Zod payloads plus the pure `createUsageTracker` queue), `packages/decisions` (recommendation and study schedule), `packages/ui-tokens` (brand).
 
 ### API
 
@@ -47,6 +47,7 @@ Shared code: `packages/contracts` (Zod payloads), `packages/decisions` (recommen
 |---|---|---|---|---|
 | `GET /api/health` | none | — | `{ ready }`; `ready` is false when Supabase is not configured | implemented |
 | `POST /api/me/check-ins` | Bearer | `CheckInRequest` | `201 { ok, id }`; `400 invalid`, `401 unauthorized`, `503 unavailable` | implemented, needs migration |
+| `POST /api/me/usage-events` | Bearer | `UsageEventBatch` (1–50 events) | `202 { ok, accepted }`; `400 invalid` (whole batch), `401`, `503` | implemented, needs migration |
 | `POST /api/auth/code`, `/verify`, `/refresh` | none | e-mail, code | session | proposed (ADR 0004) |
 | `POST /api/cron/reminders` | cron secret | — | — | proposed (ADR 0005) |
 
@@ -104,7 +105,7 @@ Components: `EnergyScale` (radio group, 44 pt targets, haptic tick on native, 6 
 | FR8 | Weekly summary (pilot: days 7 and 14) | Not started |
 | FR9 | Personalised notifications | Proposed, ADR 0005 |
 | FR10 | WHO-5 at T0 and T1 | Contract `Who5Request` and `who5Percent` |
-| FR11 | Usage log with timestamps | Contract `UsageEvent` only |
+| FR11 | Usage log with timestamps | Typed contract (`UsageEventBody` union, 20 events), API, migration and app tracker done; migration unapplied; no screen emits events until sign-in (FR1) |
 | FR12 | Pilot phase per participant | Done for the old 14-day version: `studyDay`, `studyPhase`, `showsRecommendations`, `asksKss`; 17 days pending |
 
 ## 4. Recommendation logic
@@ -130,7 +131,9 @@ When the slot logic lands, delete R1–R7 and its tests in the same commit and u
 
 - Schema: `supabase/schema.sql` (profiles, check_ins, recommendations, adherence, who5_responses, consents; RLS "own rows" select/insert only). `supabase/waitlist.sql` is the landing waitlist.
 - Migrations: `supabase/migrations/`. `20261115000000_check_ins_energy.sql` adds `cognitive_energy`, `physical_energy`, `source` and makes `kss` and `sleep_quality` nullable. **Not applied yet**; until it is, `POST /api/me/check-ins` fails with 500 against the live database.
-- Still to add ([pilot-study.md](product/pilot-study.md)): `daily_tasks`, `demographic_responses`, `usage_events`, instrument `text_version` on WHO-5 and slot fields on `recommendations` (both averages, value counts, rule, shown text). The onboarding data contract is mapped in [product/onboarding-research-flow.md](product/onboarding-research-flow.md).
+- `20261122100000_usage_events.sql` adds `usage_events` (FR11) with RLS own-rows select/insert and check constraints for event name, platform, version format and object-only `props`. **Not applied yet.** `apps/backend/src/schema.test.ts` fails if its `event_name` or `platform` list drifts from `USAGE_EVENT_NAMES`/`PLATFORMS` in the contract.
+- Usage events (FR11): the app calls `tracker.track(name, props)` from `apps/mobile/src/services/usage.ts` after an action succeeds; props are typed per event name and validated again at runtime, the queue sends batches of up to 50 and keeps them on network or 5xx errors, and drops a batch the server rejects (400/413). Events never carry answers, task text, free text or accessibility settings (contract uses `.strict()`). Vocabulary and analysis questions: [onboarding-research-flow.md §6](product/onboarding-research-flow.md#6-measure-the-funnel-with-a-small-event-vocabulary). Calendar events are reserved for [ADR 0012](architecture/decisions/0012-google-calendar-slot-events.md) (proposed).
+- Still to add ([pilot-study.md](product/pilot-study.md)): `daily_tasks`, `demographic_responses`, instrument `text_version` on WHO-5 and slot fields on `recommendations` (both averages, value counts, rule, shown text). The onboarding data contract is mapped in [product/onboarding-research-flow.md](product/onboarding-research-flow.md).
 - RLS is tested end to end in `apps/backend/src/rls.integration.test.ts` with two real accounts and the publishable key. It skips without credentials. Run it after every schema change:
   `cd apps/backend && node --env-file=../../.env node_modules/vitest/vitest.mjs run src/rls.integration.test.ts`
 - Participant data leaves the phone only to the backend and Supabase. Pilot data is deleted after the analysis (by 30 Sep 2027); a production launch uses a new Supabase project ([pilot-study.md](product/pilot-study.md#data-and-privacy)). No analytics SDK, no model provider.
@@ -215,6 +218,7 @@ A commit that changes app behaviour without updating this guide is incomplete.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-11-22 | FR11 usage events end to end: typed `UsageEventBody` discriminated union (20 events, strict props, version literal), `UsageEventBatch`, pure `createUsageTracker` queue in `packages/contracts`; `POST /api/me/usage-events` in the backend; migration `20261122100000_usage_events.sql` (unapplied) with a drift test against the contract; `createApiUsageTracker` in `apps/mobile/src/services/usage.ts`. Proposed ADR 0012 for writing the recommended slot to Google Calendar, with its usage events already in the contract | Juraj asked to focus on collecting interactions, type-safe, and plans Google Calendar insertion of the recommended slot |
 | 2026-11-20 | Added the branded `Skeleton` loading component and replaced the root-layout `ActivityIndicator` with it. Lint now rejects `ActivityIndicator` imports (rule 11) | Juraj: never a loading spinner, always an animated, on-brand skeleton that previews the next screen |
 | 2026-11-19 | Implemented the truthful onboarding progress. `setupProgress` in `packages/decisions` counts ten real units, rejects out-of-range input and switches to a remaining-count near the end; tests cover it. The accessible `SetupProgress` component in `apps/mobile` shows text plus a programmatic value, with no animation. Not yet mounted; the onboarding slice wires it | Juraj asked to solve the accessibility problem from the supplied progress video: goal-gradient progress without its manipulation ([onboarding-research-flow.md](product/onboarding-research-flow.md#3-apply-the-video-without-copying-its-manipulation)) |
 | 2026-11-19 | Mapped an accessibility-first seven-day iOS submission sprint and the low-friction onboarding/data flow; added proposed ADR 0011 for bounded offline System One UX/CX evaluation. No application behaviour changed | Juraj asked for the mobile development process, video-informed question screens, usage research storage and a practical Jev role before code starts |
