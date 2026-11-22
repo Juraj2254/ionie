@@ -15,6 +15,7 @@ export function OnboardingShell({
   title,
   hero = false,
   bubble,
+  bubbleLanguage,
   onBack,
   footer,
   children,
@@ -23,6 +24,7 @@ export function OnboardingShell({
   title: string;
   hero?: boolean;
   bubble?: string;
+  bubbleLanguage?: string;
   onBack?: () => void;
   footer: ReactNode;
   children: ReactNode;
@@ -63,7 +65,11 @@ export function OnboardingShell({
             </Text>
             {bubble ? (
               <View style={styles.bubble}>
-                <Text textBreakStrategy="balanced" style={styles.bubbleText}>
+                <Text
+                  accessibilityLanguage={bubbleLanguage}
+                  textBreakStrategy="balanced"
+                  style={styles.bubbleText}
+                >
                   {bubble}
                 </Text>
               </View>

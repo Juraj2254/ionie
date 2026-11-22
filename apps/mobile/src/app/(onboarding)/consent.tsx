@@ -26,6 +26,7 @@ function ConsentCheckbox({
 }) {
   return (
     <Pressable
+      accessibilityLanguage="hr"
       accessibilityRole="checkbox"
       accessibilityState={{ checked }}
       onPress={onToggle}
@@ -37,7 +38,7 @@ function ConsentCheckbox({
       >
         {checked ? <Text style={styles.checkboxMark}>✓</Text> : null}
       </View>
-      <Text style={styles.checkboxLabel}>{label}</Text>
+      <Text accessibilityLanguage="hr" style={styles.checkboxLabel}>{label}</Text>
     </Pressable>
   );
 }
@@ -102,8 +103,8 @@ export default function ConsentScreen() {
       }
     >
       <View style={styles.card}>
-        <Text style={styles.summaryText}>{CONSENT_COPY.summary}</Text>
-        {expanded ? <Text style={styles.fullText}>{CONSENT_COPY.fullText}</Text> : null}
+        <Text accessibilityLanguage="hr" style={styles.summaryText}>{CONSENT_COPY.summary}</Text>
+        {expanded ? <Text accessibilityLanguage="hr" style={styles.fullText}>{CONSENT_COPY.fullText}</Text> : null}
         <Pressable
           accessibilityRole="button"
           accessibilityState={{ expanded }}
@@ -134,7 +135,7 @@ export default function ConsentScreen() {
       </View>
 
       {errorText ? (
-        <View accessibilityLiveRegion="polite" style={styles.errorBox}>
+        <View accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.errorBox}>
           <Text style={styles.errorText}>{errorText}</Text>
         </View>
       ) : null}

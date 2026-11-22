@@ -145,6 +145,7 @@ export default function AboutScreen() {
       }}
       title="About you"
       bubble={currentItem.prompt}
+      bubbleLanguage="hr"
       onBack={step > 0 ? handleBack : undefined}
       footer={
         <Button
@@ -157,7 +158,11 @@ export default function AboutScreen() {
         />
       }
     >
-      <Animated.View accessibilityRole="radiogroup" style={[styles.optionsList, stepAnimatedStyle]}>
+      <Animated.View
+        accessibilityLanguage="hr"
+        accessibilityRole="radiogroup"
+        style={[styles.optionsList, stepAnimatedStyle]}
+      >
         {currentItem.options.map((option) => (
           <OptionRow
             key={option.value}
@@ -170,7 +175,7 @@ export default function AboutScreen() {
       </Animated.View>
 
       {errorText ? (
-        <View accessibilityLiveRegion="polite" style={styles.errorBox}>
+        <View accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.errorBox}>
           <Text style={styles.errorText}>{errorText}</Text>
         </View>
       ) : null}

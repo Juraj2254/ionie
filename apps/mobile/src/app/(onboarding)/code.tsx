@@ -180,8 +180,9 @@ export default function CodeScreen() {
     >
       <View style={styles.otpContainer}>
         <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="6-digit code input"
+          accessible={false}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
           onPress={() => inputRef.current?.focus()}
           style={styles.boxesPressable}
         >
@@ -234,7 +235,7 @@ export default function CodeScreen() {
       ) : null}
 
       {errorText ? (
-        <View accessibilityLiveRegion="polite" style={styles.errorBox}>
+        <View accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.errorBox}>
           <Text style={styles.errorText}>{errorText}</Text>
         </View>
       ) : null}

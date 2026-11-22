@@ -154,8 +154,8 @@ export default function WellbeingScreen() {
       ) : null}
 
       <Animated.View style={[styles.questionBlock, stepAnimatedStyle]}>
-        <Text style={styles.promptText}>{currentItem.prompt}</Text>
-        <View accessibilityRole="radiogroup" style={styles.optionsList}>
+        <Text accessibilityLanguage="hr" style={styles.promptText}>{currentItem.prompt}</Text>
+        <View accessibilityLanguage="hr" accessibilityRole="radiogroup" style={styles.optionsList}>
           {WELLBEING_OPTIONS.map((option) => (
             <OptionRow
               key={option.value}
@@ -169,7 +169,7 @@ export default function WellbeingScreen() {
       </Animated.View>
 
       {errorText ? (
-        <View accessibilityLiveRegion="polite" style={styles.errorBox}>
+        <View accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.errorBox}>
           <Text style={styles.errorText}>{errorText}</Text>
         </View>
       ) : null}

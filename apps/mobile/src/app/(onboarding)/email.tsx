@@ -114,7 +114,7 @@ export default function EmailScreen() {
       </View>
 
       {networkBlocked ? (
-        <View accessibilityLiveRegion="polite" style={styles.recoveryCard}>
+        <View accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.recoveryCard}>
           <Text style={styles.recoveryTitle}>Can&apos;t reach ionie right now</Text>
           <Text style={styles.recoveryBody}>
             Check your connection or switch off restricted Wi-Fi, then try again.
@@ -123,7 +123,7 @@ export default function EmailScreen() {
       ) : null}
 
       {errorText ? (
-        <View accessibilityLiveRegion="polite" style={styles.errorBox}>
+        <View accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.errorBox}>
           <Text style={styles.errorText}>{errorText}</Text>
         </View>
       ) : null}
