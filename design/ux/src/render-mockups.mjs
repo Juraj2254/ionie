@@ -388,11 +388,254 @@ const K = {
 }
 const SKELETONS = [['K1', 'Loading check-in'], ['K2', 'Loading slot'], ['K3', 'Loading week']]
 
-const BUILDER = { ...A, ...B, ...C, ...E, ...K }
+/** Semi-circular segmented energy arc (08:00 -> 20:00, 12 hourly segments) inspired by the Sleep arc reference. */
+function energyArcSvg() {
+  const cx = 160, cy = 136, rOuter = 122, rInner = 94
+  const segs = 12
+  const startDeg = 186, endDeg = -6
+  const gap = 3.0
+  const step = (endDeg - startDeg) / segs
+  const fills = [
+    '#ffe9a8', // 08
+    '#2fa84a', // 09 peak
+    '#2fa84a', // 10 peak
+    '#2fa84a', // 11 peak
+    '#ffdc75', // 12
+    '#ffe9a8', // 13
+    '#fff1cc', // 14
+    '#f4ebd6', // 15
+    '#f4ebd6', // 16
+    '#f4ebd6', // 17
+    '#f4ebd6', // 18
+    '#f4ebd6', // 19
+  ]
+  const polar = (r, deg) => {
+    const rad = (deg * Math.PI) / 180
+    return [cx + r * Math.cos(rad), cy - r * Math.sin(rad)]
+  }
+  const paths = fills.map((fill, i) => {
+    const a1 = startDeg + i * step - gap / 2
+    const a2 = startDeg + (i + 1) * step + gap / 2
+    const [x1, y1] = polar(rOuter, a1)
+    const [x2, y2] = polar(rOuter, a2)
+    const [x3, y3] = polar(rInner, a2)
+    const [x4, y4] = polar(rInner, a1)
+    return `<path d="M${x1.toFixed(1)},${y1.toFixed(1)} A${rOuter},${rOuter} 0 0 1 ${x2.toFixed(1)},${y2.toFixed(1)} L${x3.toFixed(1)},${y3.toFixed(1)} A${rInner},${rInner} 0 0 0 ${x4.toFixed(1)},${y4.toFixed(1)} Z" fill="${fill}"/>`
+  }).join('')
+  return `<svg width="320" height="150" viewBox="0 0 320 150" style="display:block;margin:0 auto">
+    ${paths}
+    <text x="20" y="147" font-size="11" font-weight="800" fill="#76603f" font-family="Nunito,sans-serif">08:00</text>
+    <text x="300" y="147" text-anchor="end" font-size="11" font-weight="800" fill="#76603f" font-family="Nunito,sans-serif">20:00</text>
+  </svg>`
+}
+
+/** Sunlit bee habitat scene (inspired by the cozy character room reference). */
+function beeHabitat() {
+  return `<div class="habitat">
+    <svg class="hab-bg" viewBox="0 0 402 260" width="402" height="260" aria-hidden="true">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffe7ad"/>
+          <stop offset="100%" stop-color="#fff4d6"/>
+        </linearGradient>
+        <linearGradient id="sunbeam" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fffdf4" stop-opacity="0.72"/>
+          <stop offset="100%" stop-color="#fffdf4" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect width="402" height="260" fill="url(#wall)"/>
+      <!-- sunlit arched window -->
+      <path d="M46,168 L46,102 A34,34 0 0 1 114,102 L114,168 Z" fill="#cfe3ff" stroke="#fff8e7" stroke-width="5"/>
+      <circle cx="80" cy="102" r="14" fill="#ffb81c" opacity="0.9"/>
+      <line x1="80" y1="68" x2="80" y2="168" stroke="#fff8e7" stroke-width="3.5"/>
+      <line x1="46" y1="124" x2="114" y2="124" stroke="#fff8e7" stroke-width="3.5"/>
+      <polygon points="114,98 275,222 160,222 46,168" fill="url(#sunbeam)"/>
+      <!-- honeycomb wall shelf on right -->
+      <g opacity="0.5" fill="#ffb81c">
+        <polygon points="334,82 352,92 352,112 334,122 316,112 316,92"/>
+        <polygon points="366,100 384,110 384,130 366,140 348,130 348,110" opacity="0.65"/>
+        <polygon points="334,122 352,132 352,152 334,162 316,152 316,132" opacity="0.45"/>
+      </g>
+      <!-- cozy floor band -->
+      <path d="M0,204 Q201,188 402,204 L402,260 L0,260 Z" fill="#f7e3b2"/>
+      <!-- little potted plant left -->
+      <rect x="34" y="178" width="26" height="22" rx="6" fill="#d98c00"/>
+      <ellipse cx="42" cy="170" rx="8" ry="14" transform="rotate(-18 42 170)" fill="#2fa84a"/>
+      <ellipse cx="53" cy="168" rx="8" ry="15" transform="rotate(16 53 168)" fill="#2fa84a"/>
+      <!-- small desk clock right -->
+      <circle cx="348" cy="184" r="16" fill="#fff" stroke="#f0e4c8" stroke-width="3"/>
+      <line x1="348" y1="184" x2="348" y2="175" stroke="#3b2817" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="348" y1="184" x2="355" y2="184" stroke="#2fa84a" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <div class="hab-top">
+      <span class="hab-pill">Day 6 of 17</span>
+      <span class="hab-pill glow">12 check-ins</span>
+    </div>
+    <div class="hab-bubble">Morning glow! 09–12 is yours.</div>
+    <div class="hab-bee">${beeSvg(144, { mood: 'happy', glow: 0.95, color: GLOW[5] })}</div>
+  </div>`
+}
+
+const H = {
+  /** H1: Home (Today) — Sunlit Bee Habitat + Semi-circular Energy Arc + 2-up action tiles. */
+  H1: () => shell(SODIUM, `
+    ${beeHabitat()}
+    <div class="content h1">
+      <div class="dayrow">
+        <span class="today-lbl">Today · Mon 23 Nov</span>
+        <span class="mini-pills"><span class="mp on">AM 6</span><span class="mp">PM ···</span></span>
+      </div>
+      <div class="card arc-card">
+        <div class="arc-head"><span>Today’s energy</span><span class="arc-badge">5.4 avg</span></div>
+        <div class="arc-wrap">
+          ${energyArcSvg()}
+          <div class="arc-center">
+            <span class="arc-tag">BEST SLOT</span>
+            <b>09:00 – 12:00</b>
+            <small>Morning peak</small>
+          </div>
+        </div>
+        <div class="arc-metrics">
+          <div><span>Mind</span><b>6 / 7</b></div>
+          <div><span>Body</span><b>4 / 7</b></div>
+          <div><span>Next</span><b>16:00</b></div>
+        </div>
+      </div>
+      <div class="tiles">
+        <div class="tile green">
+          <span class="ticon">★</span>
+          <b>Today’s focus</b>
+          <span>Finish Q4 report</span>
+        </div>
+        <div class="tile amber">
+          <span class="ticon">⚡</span>
+          <b>Check in</b>
+          <span>15s · Afternoon</span>
+        </div>
+      </div>
+      <div class="push"></div>
+    </div>
+    ${cta(primary('Log 16:00 check-in', true))}
+    ${tabbar('Today')}`,
+    {
+      extraCss: `
+        .habitat { position:relative; height:254px; flex-shrink:0; overflow:hidden; border-radius:0 0 34px 34px; box-shadow:0 6px 20px rgba(59,40,23,.07); }
+        .hab-bg { position:absolute; inset:0; width:100%; height:100%; }
+        .hab-top { position:relative; z-index:3; display:flex; justify-content:space-between; padding:54px 20px 0; }
+        .hab-pill { background:rgba(255,255,255,.8); backdrop-filter:blur(14px); border:1.5px solid rgba(255,255,255,.92); border-radius:999px; padding:5px 12px; font-size:12px; font-weight:800; color:#3b2817; box-shadow:0 4px 10px rgba(59,40,23,.08); }
+        .hab-pill.glow { background:rgba(47,168,74,.16); border-color:rgba(47,168,74,.38); color:#1f7f36; }
+        .hab-bubble { position:relative; z-index:3; width:fit-content; margin:8px auto 0; background:#fff; border-radius:18px; padding:7px 14px; font-size:14px; font-weight:800; color:#3b2817; box-shadow:0 3px 0 rgba(59,40,23,.08); }
+        .hab-bubble:after { content:''; position:absolute; left:50%; bottom:-7px; transform:translateX(-50%); border:7px solid transparent; border-top-color:#fff; border-bottom:0; }
+        .hab-bee { position:relative; z-index:3; display:flex; justify-content:center; margin-top:4px; }
+        .content.h1 { padding:10px 18px 0; gap:10px; }
+        .dayrow { display:flex; align-items:center; justify-content:space-between; padding:0 4px; }
+        .today-lbl { font-family:'Baloo 2',sans-serif; font-size:20px; font-weight:800; color:#3b2817; }
+        .mini-pills { display:flex; gap:6px; }
+        .mp { padding:4px 10px; border-radius:999px; font-size:12px; font-weight:800; background:#fff; border:2px solid #f0e4c8; color:#76603f; }
+        .mp.on { background:#ffedc2; border-color:#ffb81c; color:#3b2817; }
+        .arc-card { padding:12px 14px 10px; border-radius:26px; }
+        .arc-head { display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:15px; margin-bottom:0; }
+        .arc-badge { font-size:12px; font-weight:800; color:#1f7f36; background:#ddf5e2; padding:3px 10px; border-radius:999px; }
+        .arc-wrap { position:relative; margin-top:2px; }
+        .arc-center { position:absolute; left:0; right:0; bottom:18px; display:flex; flex-direction:column; align-items:center; }
+        .arc-tag { font-size:10px; font-weight:800; letter-spacing:1px; color:#1f7f36; }
+        .arc-center b { font-family:'Baloo 2',sans-serif; font-size:23px; font-weight:800; line-height:1.1; color:#3b2817; }
+        .arc-center small { font-size:12px; font-weight:700; color:#76603f; }
+        .arc-metrics { display:flex; justify-content:space-between; border-top:1.5px solid #f5ebd4; padding-top:8px; margin-top:4px; text-align:center; }
+        .arc-metrics div { flex:1; display:flex; flex-direction:column; gap:1px; }
+        .arc-metrics span { font-size:11px; font-weight:800; color:#76603f; text-transform:uppercase; letter-spacing:.4px; }
+        .arc-metrics b { font-family:'Baloo 2',sans-serif; font-size:17px; font-weight:800; color:#3b2817; line-height:1.1; }
+        .tiles { display:flex; gap:10px; }
+        .tile { flex:1; border-radius:20px; padding:11px 13px; display:flex; flex-direction:column; gap:2px; border:2px solid transparent; border-bottom-width:5px; }
+        .tile.green { background:#ddf5e2; border-color:#2fa84a; }
+        .tile.amber { background:#ffedc2; border-color:#d98c00; }
+        .tile .ticon { width:28px; height:28px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:14px; margin-bottom:2px; }
+        .tile.green .ticon { background:#2fa84a; color:#fff; }
+        .tile.amber .ticon { background:#ffb81c; color:#3b2817; }
+        .tile b { font-size:14px; font-weight:800; color:#3b2817; }
+        .tile span:last-child { font-size:12px; font-weight:700; color:#5e492e; }
+        .cta { padding-top:6px; }
+      `,
+    },
+  ),
+
+  /** H2: Home (Daily path variant) — 7-day glow strip + winding daily journey + bee companion. */
+  H2: () => shell(BARIUM, `
+    <div class="h2-top">
+      <div class="h2-head">
+        <div>
+          <h1>Today</h1>
+          <p>Day 6 · Morning peak</p>
+        </div>
+        <span class="h2-chip">Avg 5.4</span>
+      </div>
+      <div class="wstrip">
+        ${[['M', 6], ['T', 5], ['W', 4], ['T', 5], ['F', 6], ['S', 0], ['S', 0]].map(([d, v], i) => `
+          <div class="wd${i === 4 ? ' today' : ''}">
+            <span>${d}</span>
+            <i style="background:${v ? GLOW[v - 1] : '#f2e8cf'}">${v || '·'}</i>
+          </div>`).join('')}
+      </div>
+    </div>
+    <div class="path-stage">
+      <svg class="trail" viewBox="0 0 362 420" width="362" height="420" aria-hidden="true">
+        <path d="M84,64 C228,82 246,158 158,204 C82,244 102,318 264,344" fill="none" stroke="#c8efd1" stroke-width="26" stroke-linecap="round"/>
+        <path d="M84,64 C228,82 246,158 158,204 C82,244 102,318 264,344" fill="none" stroke="#fff8e7" stroke-width="3" stroke-dasharray="8 10" stroke-linecap="round"/>
+      </svg>
+      <div class="node done" style="left:55px;top:35px">
+        <span class="ncirc">✓</span>
+        <div class="ncard"><b>10:00 Check-in</b><span>Mind 6 · Body 4</span></div>
+      </div>
+      <div class="node active" style="left:125px;top:171px">
+        <span class="ncirc">★</span>
+        <div class="ncard"><b>09:00 – 12:00</b><span>Finish Q4 report</span></div>
+      </div>
+      <div class="path-bee">${beeSvg(106, { mood: 'happy', glow: 0.85, color: GLOW[5] })}</div>
+      <div class="node next" style="right:68px;top:315px">
+        <div class="ncard"><b>Afternoon buzz</b><span>15s check-in</span></div>
+        <span class="ncirc">16</span>
+      </div>
+    </div>
+    ${cta(primary('Log 16:00 check-in'))}
+    ${tabbar('Today')}`,
+    {
+      extraCss: `
+        .h2-top { padding:56px 20px 10px; background:linear-gradient(180deg, #c8efd1 0%, #fff8e7 100%); flex-shrink:0; }
+        .h2-head { display:flex; justify-content:space-between; align-items:flex-start; }
+        .h2-head h1 { font-size:32px; line-height:1; }
+        .h2-head p { font-size:14px; font-weight:700; color:#1f7f36; margin-top:2px; }
+        .h2-chip { background:#fff; border:2px solid #2fa84a; border-radius:999px; padding:5px 12px; font-weight:800; font-size:13px; color:#1f7f36; }
+        .wstrip { display:flex; justify-content:space-between; margin-top:12px; background:#fff; border:2px solid #f0e4c8; border-radius:20px; padding:8px 10px; }
+        .wd { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:11px; font-weight:800; color:#76603f; }
+        .wd i { font-style:normal; width:30px; height:30px; border-radius:15px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:#3b2817; }
+        .wd.today i { border:2.5px solid #3b2817; }
+        .path-stage { position:relative; width:362px; height:420px; margin:0 auto; flex:1; }
+        .trail { position:absolute; top:0; left:0; width:362px; height:420px; }
+        .node { position:absolute; display:flex; align-items:center; gap:10px; z-index:2; }
+        .ncirc { width:58px; height:58px; border-radius:29px; display:flex; align-items:center; justify-content:center; font-family:'Baloo 2',sans-serif; font-size:22px; font-weight:800; flex-shrink:0; }
+        .node.done .ncirc { background:#ffb81c; border-bottom:5px solid #d98c00; color:#3b2817; }
+        .node.active .ncirc { width:66px; height:66px; border-radius:33px; background:#2fa84a; border-bottom:6px solid #1f7f36; color:#fff; box-shadow:0 0 0 8px rgba(47,168,74,.22); }
+        .node.next .ncirc { background:#fff; border:2.5px solid #e4d5b3; border-bottom-width:5px; color:#76603f; font-size:18px; }
+        .ncard { background:#fff; border:2px solid #f0e4c8; border-radius:16px; padding:8px 12px; box-shadow:0 4px 12px rgba(59,40,23,.06); white-space:nowrap; }
+        .ncard b { display:block; font-size:14px; font-weight:800; color:#3b2817; }
+        .ncard span { display:block; font-size:12px; font-weight:700; color:#76603f; }
+        .path-bee { position:absolute; left:10px; top:160px; z-index:3; }
+      `,
+    },
+  ),
+}
+
+const HOMES = [['H1', 'Home · Habitat & Arc'], ['H2', 'Home · Daily Path']]
+
+const BUILDER = { ...H, ...A, ...B, ...C, ...E, ...K }
 
 mkdirSync(OUT, { recursive: true })
 let count = 0
-const all = [...screens.filter((x) => PHONE_SCREENS.has(x.id)), ...SKELETONS.map(([id, title]) => ({ id, title }))]
+const all = [
+  ...HOMES.map(([id, title]) => ({ id, title })),
+  ...screens.filter((x) => PHONE_SCREENS.has(x.id)),
+  ...SKELETONS.map(([id, title]) => ({ id, title })),
+]
 for (const s of all) {
   const html = s.id === 'B1' ? lockScreen() : BUILDER[s.id](s)
   writeFileSync(new URL(`${s.id}-${slug(s.title)}.html`, OUT), html)
@@ -403,6 +646,7 @@ console.log(`${count} mockup HTML files in ${OUT.pathname} (+ gallery ${GALLERY.
 
 function buildGallery(items) {
   const groups = [
+    ['H', 'Home concepts (Today)'],
     ['A', 'Onboarding'],
     ['B', 'Daily loop'],
     ['C', 'Weekly & pilot end'],
