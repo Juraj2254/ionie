@@ -1,10 +1,11 @@
 import { MOTION, color, font, shape, spacing } from '@ionie/ui-tokens';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect } from 'react';
+import { AccessibilityInfo, Platform, StyleSheet, Text, View } from 'react-native';
 import Animated, { Easing, FadeIn, SlideInDown, useReducedMotion } from 'react-native-reanimated';
 import { Button } from './Button';
 
 /**
- * Full-screen save feedback panel (P5, motion-and-interactions.md §3):
+ * Bottom save feedback panel (P5, motion-and-interactions.md §3):
  * Slides up in 200 ms with overshoot; Reduced Motion falls back to a 140 ms fade.
  */
 export function FeedbackPanel({
@@ -26,11 +27,18 @@ export function FeedbackPanel({
     ? FadeIn.duration(MOTION.TIMING_REDUCED_MS)
     : SlideInDown.duration(MOTION.PANEL_IN.duration).easing(Easing.bezier(x1, y1, x2, y2));
 
+  useEffect(() => {
+    if (Platform.OS !== 'web') {
+      AccessibilityInfo.announceForAccessibility(message ? `${headline}. ${message}` : headline);
+    }
+  }, [headline, message]);
+
   const isSuccess = tone === 'success';
 
   return (
     <Animated.View
       entering={entering}
+      accessibilityRole="alert"
       accessibilityLiveRegion="polite"
       style={[styles.panel, isSuccess ? styles.success : styles.offline]}
     >

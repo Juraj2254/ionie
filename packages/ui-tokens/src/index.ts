@@ -10,7 +10,7 @@ export const color = {
   sodium: '#ffb81c', sodiumLip: '#d98c00', sodiumTint: '#ffedc2',
   xenon: '#1670d4', xenonLip: '#0f57ad', xenonTint: '#dcebff',
   potassium: '#8550f2', potassiumLip: '#6633d1', potassiumTint: '#ede4ff',
-  barium: '#2fa84a', bariumLip: '#1f7f36', bariumTint: '#ddf5e2',
+  barium: '#2fa84a', bariumLip: '#1f7f36', bariumDarkLip: '#145c26', bariumTint: '#ddf5e2',
   /** Form errors only. */
   strontium: '#d93a31', strontiumLip: '#a82820', strontiumTint: '#ffe1de',
   /** All text, instead of black. */
@@ -59,6 +59,8 @@ export const motion = { fast: 150, base: 250 } as const;
 /** Reanimated 4 motion tokens (docs/product/motion-and-interactions.md §2). */
 export const MOTION = {
   SPRING_SNAPPY: { damping: 22, stiffness: 420, mass: 0.7 },
+  SCALE_SELECTED: 1.14,
+  SCALE_PEAK: 1.18,
   SPRING_SHEET: { damping: 26, stiffness: 300, mass: 0.9 },
   SPRING_CARD: { damping: 24, stiffness: 260, mass: 0.95 },
   TIMING_MICRO_MS: 160,

@@ -2,7 +2,7 @@ import { ENERGY_MAX, ENERGY_MIN } from '@ionie/contracts';
 import { MOTION, color, font, glow } from '@ionie/ui-tokens';
 import * as Haptics from 'expo-haptics';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useReducedMotion, withSpring } from 'react-native-reanimated';
 
 const values = Array.from({ length: ENERGY_MAX - ENERGY_MIN + 1 }, (_, i) => ENERGY_MIN + i);
 
@@ -18,29 +18,25 @@ function ScaleDot({
   onSelect: () => void;
 }) {
   const reduced = useReducedMotion();
-  const scale = useSharedValue(1);
-  const targetScale = selected ? (value === 7 ? 1.18 : 1.14) : 1;
+  const targetScale = selected ? (value === ENERGY_MAX ? MOTION.SCALE_PEAK : MOTION.SCALE_SELECTED) : 1;
 
   const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: reduced ? targetScale : scale.get() }],
+    transform: [{ scale: reduced ? targetScale : withSpring(targetScale, MOTION.SPRING_SNAPPY) }],
   }));
 
   const handlePress = () => {
     if (Platform.OS !== 'web') void Haptics.selectionAsync();
-    scale.set(
-      reduced
-        ? targetScale
-        : withSpring(value === 7 ? 1.18 : 1.14, MOTION.SPRING_SNAPPY),
-    );
     onSelect();
   };
+
+  const endSuffix = value === ENERGY_MIN ? ', Drained' : value === ENERGY_MAX ? ', Fully rested' : '';
 
   return (
     <Animated.View style={animatedStyle}>
       <Pressable
         accessibilityRole="radio"
-        accessibilityState={{ selected }}
-        accessibilityLabel={`${label} ${value} of ${ENERGY_MAX}`}
+        accessibilityState={{ checked: selected }}
+        accessibilityLabel={`${label} ${value} of ${ENERGY_MAX}${endSuffix}`}
         onPress={handlePress}
         style={[
           styles.dot,
@@ -54,7 +50,7 @@ function ScaleDot({
   );
 }
 
-/** FR2: one 1–7 energy row with described end points, wrapping cleanly at 200% text. */
+/** FR2: one 1–7 energy row with described end points, fitting 360 px phones and wrapping at 200% text. */
 export function EnergyScale({ label, value, onChange }: { label: string; value: number | null; onChange: (value: number) => void }) {
   return (
     <View accessibilityRole="radiogroup" accessibilityLabel={label} style={styles.group}>
@@ -81,7 +77,7 @@ export function EnergyScale({ label, value, onChange }: { label: string; value: 
 const styles = StyleSheet.create({
   group: { gap: 10 },
   label: { fontFamily: font.textBold, fontSize: 18, color: color.carbon },
-  row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 8 },
   dot: {
     minWidth: 44,
     minHeight: 44,

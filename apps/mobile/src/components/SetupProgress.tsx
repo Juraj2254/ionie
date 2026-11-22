@@ -1,6 +1,6 @@
 import { setupProgress, type OnboardingProgressInput } from '@ionie/decisions';
 import { color, font, spacing } from '@ionie/ui-tokens';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, type DimensionValue } from 'react-native';
 
 /**
  * Truthful setup indicator for onboarding screens (onboarding-research-flow.md §3–4,
@@ -9,10 +9,11 @@ import { StyleSheet, Text, View } from 'react-native';
  */
 export function SetupProgress({ input }: { input: OnboardingProgressInput }) {
   const p = setupProgress(input);
-  const percent = `${Math.round((p.done / p.total) * 100)}%` as const;
+  const percent: DimensionValue = `${Math.round((p.done / p.total) * 100)}%`;
 
   return (
     <View
+      accessible
       accessibilityRole="progressbar"
       accessibilityLabel={p.label}
       accessibilityValue={{ min: 0, max: p.total, now: p.done }}

@@ -98,7 +98,12 @@ export function recommendSlot(entries: readonly SlotCheckIn[], todayIsoDate: str
   const morningAvg = morningRaw === null ? null : round2(morningRaw);
   const afternoonAvg = afternoonRaw === null ? null : round2(afternoonRaw);
 
-  if (morningCount < MIN_VALUES_PER_WINDOW || afternoonCount < MIN_VALUES_PER_WINDOW) {
+  if (
+    morningCount < MIN_VALUES_PER_WINDOW ||
+    afternoonCount < MIN_VALUES_PER_WINDOW ||
+    morningRaw === null ||
+    afternoonRaw === null
+  ) {
     return {
       slot: 'morning',
       block: '09:00-12:00',
@@ -107,11 +112,11 @@ export function recommendSlot(entries: readonly SlotCheckIn[], todayIsoDate: str
       afternoonAvg,
       morningCount,
       afternoonCount,
-      explanation: 'Based on our default morning slot until you log at least two morning and two afternoon check-ins.',
+      explanation: 'We start with mornings. Log two morning and two afternoon check-ins to personalise this.',
     };
   }
 
-  const diff = morningRaw! - afternoonRaw!;
+  const diff = morningRaw - afternoonRaw;
   if (Math.abs(diff) < MIN_AVG_DIFFERENCE) {
     return {
       slot: 'morning',
@@ -125,7 +130,7 @@ export function recommendSlot(entries: readonly SlotCheckIn[], todayIsoDate: str
     };
   }
 
-  if (afternoonRaw! > morningRaw!) {
+  if (afternoonRaw > morningRaw) {
     return {
       slot: 'afternoon',
       block: '14:00-17:00',

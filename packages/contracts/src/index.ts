@@ -91,8 +91,9 @@ export type CheckInRequest = z.infer<typeof CheckInRequest>;
 export const CheckInResponse = z.object({ ok: z.literal(true), id: z.string().uuid() });
 export type CheckInResponse = z.infer<typeof CheckInResponse>;
 
-/** FR4: the single most important task of the day, one line (or skipped). */
+/** FR4: the single most important task of the day, one line (or skipped). Client sends localDate so UTC midnight never shifts Croatian dates. */
 export const DailyTaskRequest = z.object({
+  localDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   title: z.string().trim().min(1).max(120).optional(),
   skipped: z.boolean().optional(),
 }).refine((v) => v.skipped === true || (typeof v.title === 'string' && v.title.length > 0), {
@@ -178,10 +179,11 @@ export type Who5Request = z.infer<typeof Who5Request>;
 export const who5Percent = (items: readonly number[]) => items.reduce((sum, item) => sum + item, 0) * 4;
 
 /** Day 17 final feedback: 3 acceptance ratings (1–7) + optional open note. */
+export const Rating1to7 = z.number().int().min(1).max(7);
 export const FinalFeedbackRequest = z.object({
-  usefulness: Energy,
-  easeOfUse: Energy,
-  keepUsing: Energy,
+  usefulness: Rating1to7,
+  easeOfUse: Rating1to7,
+  keepUsing: Rating1to7,
   openNote: z.string().trim().max(1000).optional(),
 });
 export type FinalFeedbackRequest = z.infer<typeof FinalFeedbackRequest>;

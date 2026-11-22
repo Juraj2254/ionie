@@ -55,7 +55,7 @@ create table if not exists public.final_feedback (
 	usefulness  smallint not null check (usefulness between 1 and 7),
 	ease_of_use smallint not null check (ease_of_use between 1 and 7),
 	keep_using  smallint not null check (keep_using between 1 and 7),
-	open_note   text,
+	open_note   text check (open_note is null or char_length(open_note) <= 1000),
 	created_at  timestamptz not null default now()
 );
 

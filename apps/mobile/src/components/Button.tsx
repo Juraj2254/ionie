@@ -1,22 +1,23 @@
 import { MOTION, color, font, shape, spacing } from '@ionie/ui-tokens';
 import * as Haptics from 'expo-haptics';
-import { Platform, Pressable, StyleSheet, Text } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 
 export type ButtonAccent = 'sodium' | 'xenon' | 'barium' | 'potassium';
 export type ButtonVariant = 'primary' | 'secondary';
 
+/** All pairings meet WCAG 2.2 AA (>= 4.5:1): carbon on sodium (8.1:1), white on xenon/bariumLip/potassium. */
 const ACCENTS: Record<ButtonAccent, { face: string; lip: string; text: string }> = {
   sodium: { face: color.sodium, lip: color.sodiumLip, text: color.carbon },
   xenon: { face: color.xenon, lip: color.xenonLip, text: color.white },
-  barium: { face: color.barium, lip: color.bariumLip, text: color.white },
+  barium: { face: color.bariumLip, lip: color.bariumDarkLip, text: color.white },
   potassium: { face: color.potassium, lip: color.potassiumLip, text: color.white },
 };
 
 /**
  * Tactile 3D button (duolingo-pattern-study.md §2–3, motion-and-interactions.md §2):
- * 50 px height, 16 px squircle radius, 4 px bottom lip that presses down 4 px over 100 ms.
- * Disabled state has no lip (#efe6d2).
+ * 50 px height, 16 px squircle radius, static 4 px lip layer behind the face.
+ * Pressing moves only the face down 4 px over 100 ms so the lip collapses cleanly.
  */
 export function Button({
   label,
@@ -35,16 +36,12 @@ export function Button({
   const press = useSharedValue(0);
   const palette = ACCENTS[accent];
 
-  const animatedStyle = useAnimatedStyle(() => {
-    const offset = press.get() * MOTION.LIP_PX;
-    return {
-      transform: [{ translateY: offset }],
-    };
-  });
+  const faceAnimatedStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: press.get() * MOTION.LIP_PX }],
+  }));
 
   const handlePressIn = () => {
     if (disabled) return;
-    if (Platform.OS !== 'web') void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     press.set(reduced ? 1 : withTiming(1, { duration: MOTION.PRESS_MS, easing: Easing.linear }));
   };
 
@@ -52,43 +49,55 @@ export function Button({
     press.set(reduced ? 0 : withTiming(0, { duration: MOTION.PRESS_MS, easing: Easing.linear }));
   };
 
-  const surfaceStyle = disabled
-    ? styles.disabled
-    : variant === 'secondary'
-      ? {
-          backgroundColor: color.white,
-          borderWidth: 2,
-          borderColor: color.stardust,
-          borderBottomWidth: shape.lip,
-          borderBottomColor: color.stardust,
-        }
-      : {
-          backgroundColor: palette.face,
-          borderBottomWidth: shape.lip,
-          borderBottomColor: palette.lip,
-        };
+  const handlePress = () => {
+    if (disabled) return;
+    if (Platform.OS !== 'web') void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    onPress();
+  };
 
-  const textColor = disabled ? color.regolith : variant === 'secondary' ? color.carbon : palette.text;
+  const isSecondary = variant === 'secondary';
+  const lipColor = isSecondary ? color.stardust : palette.lip;
+  const faceStyle = disabled
+    ? styles.disabledFace
+    : isSecondary
+      ? styles.secondaryFace
+      : { backgroundColor: palette.face };
+  const textColor = disabled ? color.regolith : isSecondary ? color.carbon : palette.text;
 
   return (
-    <Animated.View style={animatedStyle}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ disabled: !!disabled }}
-        disabled={disabled}
-        onPress={onPress}
-        onPressIn={handlePressIn}
-        onPressOut={handlePressOut}
-        style={[styles.base, surfaceStyle]}
-      >
-        <Text style={[styles.label, { color: textColor }]}>{label}</Text>
-      </Pressable>
-    </Animated.View>
+    <View style={styles.wrapper}>
+      {!disabled ? <View pointerEvents="none" style={[styles.lip, { backgroundColor: lipColor }]} /> : null}
+      <Animated.View style={faceAnimatedStyle}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ disabled: !!disabled }}
+          disabled={disabled}
+          onPress={handlePress}
+          onPressIn={handlePressIn}
+          onPressOut={handlePressOut}
+          style={[styles.face, faceStyle]}
+        >
+          <Text style={[styles.label, { color: textColor }]}>{label}</Text>
+        </Pressable>
+      </Animated.View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  base: {
+  wrapper: {
+    paddingBottom: MOTION.LIP_PX,
+  },
+  lip: {
+    position: 'absolute',
+    top: MOTION.LIP_PX,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    borderRadius: shape.radius,
+    borderCurve: 'continuous',
+  },
+  face: {
     minHeight: spacing.buttonHeight,
     borderRadius: shape.radius,
     borderCurve: 'continuous',
@@ -97,9 +106,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.screenX,
     paddingVertical: 12,
   },
-  disabled: {
+  secondaryFace: {
+    backgroundColor: color.white,
+    borderWidth: 2,
+    borderColor: color.stardust,
+  },
+  disabledFace: {
     backgroundColor: color.disabledSurface,
-    borderBottomWidth: 0,
   },
   label: {
     fontFamily: font.textBold,
