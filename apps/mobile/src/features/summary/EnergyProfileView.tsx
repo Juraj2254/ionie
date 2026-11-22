@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
     fontFamily: font.text,
     fontSize: 13,
     lineHeight: 18,
-    color: color.regolith,
+    color: color.carbon,
     fontVariant: ['tabular-nums'],
   },
   barTrack: {

@@ -258,7 +258,7 @@ const styles = StyleSheet.create({
     fontFamily: font.textBold,
     fontSize: 12,
     lineHeight: 16,
-    color: color.regolith,
+    color: color.carbon,
   },
   slotValue: {
     fontFamily: font.displayBold,

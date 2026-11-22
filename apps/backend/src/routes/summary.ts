@@ -8,6 +8,7 @@ import {
   type ApiErrorCode,
   type WeeklySummaryDay,
 } from '@ionie/contracts';
+import { windowForHour } from '@ionie/decisions';
 
 export type SummaryEnv = { Variables: { userId: string; token: string } };
 
@@ -21,18 +22,18 @@ export interface SummaryCheckInRow {
 
 export interface DeleteAccountResult {
   deleted: boolean;
-  /** Present when deletion could not run because server admin credentials are missing. */
-  reason?: 'admin_key_missing';
+  /** Present when the Postgres SECURITY DEFINER RPC `delete_my_account` is not yet deployed. */
+  reason?: 'rpc_not_deployed';
 }
 
 /**
  * Data access required by Lane C routes (C1 profile, C2 weekly summary,
  * C4 final feedback, and account deletion).
  *
- * All reads and writes forward the participant's JWT so Supabase RLS applies.
- * Account deletion is the single exception: deleting a row from `auth.users`
- * requires `SUPABASE_SERVICE_ROLE_KEY` (or a dedicated SECURITY DEFINER RPC)
- * after the participant's JWT has already been verified.
+ * Every call forwards the participant's JWT with the publishable key so
+ * Supabase RLS applies (ADR 0003). Account deletion invokes the dedicated
+ * `delete_my_account` SECURITY DEFINER RPC as that user, so no secret or
+ * service_role key ever lives in the backend.
  */
 export interface SummaryStore {
   verify(token: string): Promise<string | null>;
@@ -48,21 +49,11 @@ export const AccountDeletionRequest = z.object({
 });
 export type AccountDeletionRequest = z.infer<typeof AccountDeletionRequest>;
 
-const MORNING_START = 8;
-const MORNING_END = 12;
-const AFTERNOON_START = 13;
-const AFTERNOON_END = 19;
 const PILOT_TIMEZONE = 'Europe/Zagreb';
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 const fail = (reason: ApiErrorCode) => ({ ok: false as const, reason });
 const round2 = (n: number) => Math.round(n * 100) / 100;
-
-function windowForHour(localHour: number): 'morning' | 'afternoon' | null {
-  if (localHour >= MORNING_START && localHour <= MORNING_END) return 'morning';
-  if (localHour >= AFTERNOON_START && localHour <= AFTERNOON_END) return 'afternoon';
-  return null;
-}
 
 /** Formats an ISO timestamp as YYYY-MM-DD in the pilot timezone (Europe/Zagreb). */
 export function toLocalDate(isoTimestamp: string, timeZone = PILOT_TIMEZONE): string {
@@ -235,9 +226,9 @@ export function registerSummaryRoutes(app: Hono<SummaryEnv>, store: SummaryStore
   });
 
   // C5 / Privacy: explicit permanent account deletion.
-  // Requires `{ confirm: "DELETE" }` and server-side Supabase admin credentials
-  // (`SUPABASE_SERVICE_ROLE_KEY`) because `auth.users` deletion cannot run with
-  // the publishable anon key.
+  // Requires `{ confirm: "DELETE" }` and invokes the Postgres SECURITY DEFINER
+  // RPC `delete_my_account` using the user's JWT + publishable key (ADR 0003).
+  // Returns 503 unavailable if the RPC is not yet deployed.
   app.delete('/api/me/account', async (c) => {
     let raw: unknown;
     try { raw = await c.req.json(); } catch { return c.json(fail('invalid'), 400); }
@@ -273,19 +264,13 @@ export function createSummaryApp(options: { store: SummaryStore | null; now?: ()
 }
 
 /**
- * Production Supabase implementation for Lane C routes.
+ * Production Supabase implementation for Lane C routes (ADR 0003).
  *
- * - Normal queries use `anonKey` + participant JWT so RLS applies.
- * - `deleteAccount` requires `serviceRoleKey` (`SUPABASE_SERVICE_ROLE_KEY` on Vercel)
- *   to delete the verified user from `auth.users` (which cascades to all tables).
- *   If `serviceRoleKey` is omitted, `deleteAccount` returns `{ deleted: false, reason: 'admin_key_missing' }`
- *   so the route responds 503 instead of failing silently.
+ * Every query — including `deleteAccount` via the `delete_my_account`
+ * SECURITY DEFINER RPC — uses `anonKey` (publishable key) + the participant's
+ * JWT so RLS applies and no secret key is ever configured in the backend.
  */
-export function createSupabaseSummaryStore(
-  url: string,
-  anonKey: string,
-  serviceRoleKey?: string,
-): SummaryStore {
+export function createSupabaseSummaryStore(url: string, anonKey: string): SummaryStore {
   if (anonKey.startsWith('sb_secret_')) {
     throw new Error('SUPABASE_ANON_KEY holds a secret key; use the publishable key so RLS applies.');
   }
@@ -360,16 +345,13 @@ export function createSupabaseSummaryStore(
       throw new Error(`final feedback insert failed: ${error?.message ?? 'unknown'}`);
     },
 
-    async deleteAccount(_token, userId) {
-      if (!serviceRoleKey) {
-        return { deleted: false, reason: 'admin_key_missing' };
+    async deleteAccount(token) {
+      const { error } = await asUser(token).rpc('delete_my_account');
+      if (!error) return { deleted: true };
+      if (error.code === '42883' || error.code === 'PGRST202') {
+        return { deleted: false, reason: 'rpc_not_deployed' };
       }
-      const admin = createClient(url, serviceRoleKey, {
-        auth: { persistSession: false, autoRefreshToken: false },
-      });
-      const { error } = await admin.auth.admin.deleteUser(userId);
-      if (error) throw new Error(`account deletion failed: ${error.message}`);
-      return { deleted: true };
+      throw new Error(`account deletion failed: ${error.message}`);
     },
   };
 }

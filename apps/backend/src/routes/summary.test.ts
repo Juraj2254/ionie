@@ -11,7 +11,7 @@ import {
 function fakeSummaryStore(options?: {
   checkIns?: SummaryCheckInRow[];
   cohortStartDate?: string | null;
-  hasAdminKey?: boolean;
+  hasDeleteRpc?: boolean;
 }) {
   const feedback: { userId: string; input: FinalFeedbackRequest; id: string }[] = [];
   const deletedUsers: string[] = [];
@@ -28,8 +28,8 @@ function fakeSummaryStore(options?: {
       return { id, alreadySubmitted: false };
     },
     deleteAccount: async (_token, userId) => {
-      if (options?.hasAdminKey === false) {
-        return { deleted: false, reason: 'admin_key_missing' };
+      if (options?.hasDeleteRpc === false) {
+        return { deleted: false, reason: 'rpc_not_deployed' };
       }
       deletedUsers.push(userId);
       return { deleted: true };
@@ -174,8 +174,8 @@ describe('Lane C routes', () => {
     expect(feedback).toHaveLength(1);
   });
 
-  it('DELETE /api/me/account requires explicit confirmation and handles missing admin key', async () => {
-    const { store, deletedUsers } = fakeSummaryStore({ hasAdminKey: true });
+  it('DELETE /api/me/account requires explicit confirmation and handles missing delete_my_account RPC', async () => {
+    const { store, deletedUsers } = fakeSummaryStore({ hasDeleteRpc: true });
     const app = createSummaryApp({ store });
 
     const del = (targetApp: ReturnType<typeof createSummaryApp>, body: unknown, token?: string) =>
@@ -194,9 +194,9 @@ describe('Lane C routes', () => {
     expect(ok.status).toBe(200);
     expect(deletedUsers).toEqual(['user-a']);
 
-    // When SUPABASE_SERVICE_ROLE_KEY is missing, responds 503 unavailable
-    const noKeyApp = createSummaryApp({ store: fakeSummaryStore({ hasAdminKey: false }).store });
-    const missing = await del(noKeyApp, { confirm: 'DELETE' }, 'valid');
+    // When delete_my_account RPC is not yet deployed, responds 503 unavailable
+    const noRpcApp = createSummaryApp({ store: fakeSummaryStore({ hasDeleteRpc: false }).store });
+    const missing = await del(noRpcApp, { confirm: 'DELETE' }, 'valid');
     expect(missing.status).toBe(503);
     expect(await missing.json()).toEqual({ ok: false, reason: 'unavailable' });
   });

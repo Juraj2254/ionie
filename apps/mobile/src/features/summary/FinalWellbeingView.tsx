@@ -1,7 +1,14 @@
 import type { Who5Request } from '@ionie/contracts';
-import { color, font, shape, spacing } from '@ionie/ui-tokens';
-import { useState } from 'react';
+import { MOTION, color, font, shape, spacing } from '@ionie/ui-tokens';
+import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 import { Button } from '@/components/Button';
 import { OptionRow } from '@/components/OptionRow';
 import type { SummaryApiResult } from './api';
@@ -21,6 +28,8 @@ type DraftAnswers = [
  * One Croatian item per screen, preserving approved order.
  * Back edits the local unsubmitted draft; saving is NEVER optimistic — the view
  * waits for server confirmation and preserves all 5 answers if saving fails.
+ * Progress fill animates over MOTION.PROGRESS_MS and steps transition with
+ * MOTION.STEP_MS / MOTION.STEP_SHIFT_PX (falling back to a Reduced Motion fade).
  */
 export function FinalWellbeingView({
   onSubmit,
@@ -31,18 +40,54 @@ export function FinalWellbeingView({
   onCompleted: () => void;
   onCancel: () => void;
 }) {
+  const reduced = useReducedMotion();
   const [step, setStep] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
   const [answers, setAnswers] = useState<DraftAnswers>([null, null, null, null, null]);
   const [saving, setSaving] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
+  const totalSteps = WELLBEING_ITEMS.length;
+  const progress = useSharedValue(1 / totalSteps);
+  const stepOffset = useSharedValue(0);
+  const stepOpacity = useSharedValue(1);
+
+  useEffect(() => {
+    const targetProgress = (step + 1) / totalSteps;
+    progress.set(
+      reduced
+        ? targetProgress
+        : withTiming(targetProgress, { duration: MOTION.PROGRESS_MS, easing: Easing.inOut(Easing.ease) }),
+    );
+  }, [step, totalSteps, reduced, progress]);
+
+  useEffect(() => {
+    if (reduced) {
+      stepOffset.set(0);
+      stepOpacity.set(0);
+      stepOpacity.set(withTiming(1, { duration: MOTION.TIMING_REDUCED_MS, easing: Easing.linear }));
+      return;
+    }
+    stepOffset.set(direction * MOTION.STEP_SHIFT_PX);
+    stepOpacity.set(0);
+    stepOffset.set(withTiming(0, { duration: MOTION.STEP_MS, easing: Easing.inOut(Easing.ease) }));
+    stepOpacity.set(withTiming(1, { duration: MOTION.STEP_MS, easing: Easing.inOut(Easing.ease) }));
+  }, [step, direction, reduced, stepOffset, stepOpacity]);
+
+  const progressFillStyle = useAnimatedStyle(() => ({
+    transform: [{ scaleX: progress.get() }],
+  }));
+
+  const stepContentStyle = useAnimatedStyle(() => ({
+    opacity: stepOpacity.get(),
+    transform: [{ translateX: stepOffset.get() }],
+  }));
+
   const item = WELLBEING_ITEMS[step];
   const selected = answers[step];
-  const isLast = step === WELLBEING_ITEMS.length - 1;
-  const totalSteps = WELLBEING_ITEMS.length;
+  const isLast = step === totalSteps - 1;
   const remaining = totalSteps - step;
   const progressLabel = remaining <= 2 ? `${remaining} ${remaining === 1 ? 'question' : 'questions'} left` : `Question ${step + 1} of ${totalSteps}`;
-  const fillPct: `${number}%` = `${Math.round(((step + 1) / totalSteps) * 100)}%`;
 
   const selectScore = (score: number) => {
     if (saving) return;
@@ -58,6 +103,7 @@ export function FinalWellbeingView({
     if (saving) return;
     setErrorMessage(null);
     if (step > 0) {
+      setDirection(-1);
       setStep(step - 1);
     } else {
       onCancel();
@@ -69,6 +115,7 @@ export function FinalWellbeingView({
     setErrorMessage(null);
 
     if (!isLast) {
+      setDirection(1);
       setStep(step + 1);
       return;
     }
@@ -109,7 +156,7 @@ export function FinalWellbeingView({
       >
         <Text style={styles.progressText}>{progressLabel}</Text>
         <View accessibilityElementsHidden style={styles.progressTrack}>
-          <View style={[styles.progressFill, { width: fillPct }]} />
+          <Animated.View style={[styles.progressFill, progressFillStyle]} />
         </View>
       </View>
 
@@ -118,26 +165,28 @@ export function FinalWellbeingView({
         <Text style={styles.lead}>Over the last two weeks, how often have you felt this way?</Text>
       </View>
 
-      <View style={styles.promptCard}>
-        <Text accessibilityLanguage="hr" style={styles.promptHr}>{item.promptHr}</Text>
-      </View>
+      <Animated.View style={[styles.stepBody, stepContentStyle]}>
+        <View style={styles.promptCard}>
+          <Text accessibilityLanguage="hr" style={styles.promptHr}>{item.promptHr}</Text>
+        </View>
 
-      <View
-        accessibilityRole="radiogroup"
-        accessibilityLabel={item.promptHr}
-        accessibilityLanguage="hr"
-        style={styles.options}
-      >
-        {WELLBEING_OPTIONS.map((opt) => (
-          <OptionRow
-            key={opt.score}
-            label={opt.labelHr}
-            selected={selected === opt.score}
-            accent="barium"
-            onPress={() => selectScore(opt.score)}
-          />
-        ))}
-      </View>
+        <View
+          accessibilityRole="radiogroup"
+          accessibilityLabel={item.promptHr}
+          accessibilityLanguage="hr"
+          style={styles.options}
+        >
+          {WELLBEING_OPTIONS.map((opt) => (
+            <OptionRow
+              key={opt.score}
+              label={opt.labelHr}
+              selected={selected === opt.score}
+              accent="barium"
+              onPress={() => selectScore(opt.score)}
+            />
+          ))}
+        </View>
+      </Animated.View>
 
       {errorMessage ? (
         <View accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.errorBox}>
@@ -181,11 +230,14 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   progressFill: {
+    width: '100%',
     height: '100%',
     borderRadius: spacing.progressHeight / 2,
     borderCurve: 'continuous',
     backgroundColor: color.barium,
+    transformOrigin: 'left',
   },
+  stepBody: { gap: 20 },
   header: { gap: 4 },
   title: {
     fontFamily: font.displayBold,
