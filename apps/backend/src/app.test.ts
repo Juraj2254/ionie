@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { CheckInRequest, UsageEvent } from '@ionie/contracts';
 import { createApp } from './app';
+import type { OnboardingStore } from './routes/onboarding';
 import type { Store } from './store';
 
 function fakeStore() {
@@ -46,6 +47,23 @@ describe('API', () => {
     const res = await post(createApp({ store }), checkIn, 'valid');
     expect(res.status).toBe(201);
     expect(rows).toEqual([{ userId: 'user-a', input: checkIn }]);
+  });
+
+  it('refuses a check-in before consent is granted', async () => {
+    const { store, rows } = fakeStore();
+    const onboarding: OnboardingStore = {
+      verify: async (token) => (token === 'valid' ? 'user-a' : null),
+      sendAuthCode: async () => ({ ok: true }),
+      verifyAuthCode: async () => ({ ok: false, reason: 'unauthorized' }),
+      refreshSession: async () => ({ ok: false, reason: 'unauthorized' }),
+      getOnboardingCounts: async () => ({ consentSaved: false, demographicsCount: 0, who5Count: 0 }),
+      saveConsent: async () => ({ created: true }),
+      saveDemographics: async () => ({ created: true }),
+      saveWho5: async () => ({ created: true }),
+    };
+    const app = createApp({ store, onboarding });
+    expect((await post(app, checkIn, 'valid')).status).toBe(400);
+    expect(rows).toHaveLength(0);
   });
 
   it('rejects out-of-range values instead of clamping them', async () => {

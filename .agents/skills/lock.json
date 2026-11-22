@@ -39,6 +39,12 @@
       "source_path": ".agents/skills/reel-director",
       "revision": "unrecorded — provenance not yet verified (copied 2026-11-20)",
       "local_modifications": "Excluded examples/, out/ and __pycache__; no changes to instructions or code"
+    },
+    "security-audit": {
+      "source": "https://github.com/cloudflare/security-audit-skill",
+      "source_path": "skills/security-audit",
+      "revision": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "local_modifications": "Added upstream root LICENSE (MIT, Cloudflare) into the skill folder; no changes to instructions, schema or validators"
     }
   }
 }

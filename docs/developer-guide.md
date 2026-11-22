@@ -59,6 +59,8 @@ Shared code: `packages/contracts` (Zod payloads plus the pure `createUsageTracke
 
 Every `/api/me/*` request verifies the token with Supabase Auth and runs the query as that participant, so RLS applies ([ADR 0003](architecture/decisions/0003-backend-and-data.md)). Errors use `{ ok: false, reason }` with reasons from `API_ERRORS`.
 
+Every research/health write (`check-ins`, `tasks`, `recommendations`, `adherence`, `final-feedback`) also enforces the consent gate server-side: it refuses with `400 invalid` until a granted `consents` row exists, matching `/demographics` and `/who5` ([onboarding-research-flow.md](product/onboarding-research-flow.md) §1). `POST /tasks` and `POST /recommendations` accept a client `localDate` only within ±1 day of the server's Europe/Zagreb date, so a participant cannot unlock the baseline or pre-write future-dated research rows; `GET /api/me/today` still accepts any valid `localDate` for display.
+
 ### Keys and environment
 
 | Variable | Where | Note |
@@ -228,6 +230,7 @@ A commit that changes app behaviour without updating this guide is incomplete.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-11-22 | Security audit fixes (low severity): enforced the consent gate on all research/health writes — `POST /api/me/check-ins`, `/tasks`, `/recommendations`, `/adherence`, `/final-feedback` — reusing `getOnboardingCounts().consentSaved`, and bound a client `localDate` to ±1 day of the server Zagreb date on `/tasks` and `/recommendations` so a participant cannot unlock the baseline or pre-write future rows. Added regression tests. | Cloudflare `security-audit` skill confirmed two research-record-integrity findings ahead of the 23 Nov pilot |
 | 2026-11-22 | Session lifecycle fixes & security hardening: cleared session and redirected to `/(onboarding)/email` after account deletion, sign-out, and `401` expiry across `index.tsx`, `profile.tsx`, and `DailyHome.tsx`; added server-derived onboarding resume on `/`; added security headers (`X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`) to `apps/mobile/vercel.json`; hardened `Host`/`X-Forwarded-Proto` handling in `vercel.ts` with simulation tests. | Juraj caught post-deletion stale-view bug and requested edge-case simulations + security audit |
 | 2026-11-22 | Fixed floating tab-bar overlap across `profile.tsx`, `DailyHome`, `CheckInScreen`, `TodayTaskScreen`, `AdherenceScreen`, and `RecommendedSlotView`; replaced `ZoomIn` (`scale(0)`) with `FadeIn` on `B5`; shipped 100% local `.ics` calendar export (`calendar-ics.ts`) on `B5`; added [expansion-roadmap.md](product/expansion-roadmap.md) covering all-calendar sync and the post-pilot iOS Screen Time Energy Shield widget. | Juraj requested a layout/accessibility overlap audit, universal calendar prep, and the post-pilot expansion plan |
 | 2026-11-22 | Live pilot infrastructure ready: applied `schema.sql` and all 4 migrations to Supabase (`ifbyttgaeicgkphucgui`, 11 tables with RLS + `delete_my_account` RPC), authenticated `ionie.io` and `hello@ionie.io` in Brevo via Vercel DNS, and synced `BREVO_API_KEY`, `CRON_SECRET`, `VAPID_*`, and `APP_URL` to Vercel `ionie-app`. | Pilot launch readiness for 23 Nov 2026 |

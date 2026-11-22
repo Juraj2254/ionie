@@ -31,6 +31,21 @@ function parseLocalDate(iso: string): Date {
   return new Date(y, m - 1, d);
 }
 
+const DAY_MS = 86_400_000;
+
+/**
+ * Accepts a client localDate only within ±1 day of the server's Europe/Zagreb
+ * date, so the client cannot unlock a later study phase or write future-dated
+ * research rows. Returns the resolved date, or null when the client date is out
+ * of range.
+ */
+function acceptLocalDate(client: string | undefined, now: Date): string | null {
+  const server = formatZagrebDate(now);
+  if (!client) return server;
+  const diff = Math.abs(Date.parse(`${client}T00:00:00Z`) - Date.parse(`${server}T00:00:00Z`));
+  return diff <= DAY_MS ? client : null;
+}
+
 const ZAGREB_DATE_FORMATTER = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Europe/Zagreb',
   year: 'numeric',
@@ -279,9 +294,17 @@ export function createSupabaseDailyStore(url: string, anonKey: string): DailySto
  * - POST /api/me/recommendations
  * - POST /api/me/adherence
  */
-export function createDailyRoutes(options: { store: DailyStore | null; now?: () => Date }) {
+export function createDailyRoutes(options: {
+  store: DailyStore | null;
+  now?: () => Date;
+  consentSaved?: (token: string, userId: string) => Promise<boolean>;
+}) {
   const app = new Hono<DailyEnv>();
   const getNow = options.now ?? (() => new Date());
+  const requireConsent = async (token: string, userId: string): Promise<boolean> => {
+    if (!options.consentSaved) return true;
+    return options.consentSaved(token, userId);
+  };
 
   app.use('/api/me/*', async (c, next) => {
     if (!options.store) return c.json(fail('unavailable'), 503);
@@ -358,7 +381,9 @@ export function createDailyRoutes(options: { store: DailyStore | null; now?: () 
     const store = options.store!;
     const token = c.get('token');
     const userId = c.get('userId');
-    const taskDate = parsed.data.localDate ?? formatZagrebDate(getNow());
+    const taskDate = acceptLocalDate(parsed.data.localDate, getNow());
+    if (!taskDate) return c.json(fail('invalid'), 400);
+    if (!(await requireConsent(token, userId))) return c.json(fail('invalid'), 400);
 
     const cohortStartDate = await store.getCohortStartDate(token, userId);
     const day = cohortStartDate ? studyDay(parseLocalDate(cohortStartDate), parseLocalDate(taskDate)) : 1;
@@ -377,7 +402,7 @@ export function createDailyRoutes(options: { store: DailyStore | null; now?: () 
 
   // FR5: Compute and persist deterministic slot recommendation v1 (ADR 0008).
   app.post('/api/me/recommendations', async (c) => {
-    let localDate = formatZagrebDate(getNow());
+    let requestedDate: string | undefined;
     const text = await c.req.text();
     if (text.trim().length > 0) {
       let raw: unknown;
@@ -388,12 +413,15 @@ export function createDailyRoutes(options: { store: DailyStore | null; now?: () 
       }
       const parsed = RecommendationRequestBody.safeParse(raw);
       if (!parsed.success) return c.json(fail('invalid'), 400);
-      if (parsed.data.localDate) localDate = parsed.data.localDate;
+      requestedDate = parsed.data.localDate;
     }
 
     const store = options.store!;
     const token = c.get('token');
     const userId = c.get('userId');
+    const localDate = acceptLocalDate(requestedDate, getNow());
+    if (!localDate) return c.json(fail('invalid'), 400);
+    if (!(await requireConsent(token, userId))) return c.json(fail('invalid'), 400);
 
     const cohortStartDate = await store.getCohortStartDate(token, userId);
     const day = cohortStartDate ? studyDay(parseLocalDate(cohortStartDate), parseLocalDate(localDate)) : 1;
@@ -424,6 +452,7 @@ export function createDailyRoutes(options: { store: DailyStore | null; now?: () 
     const store = options.store!;
     const token = c.get('token');
     const userId = c.get('userId');
+    if (!(await requireConsent(token, userId))) return c.json(fail('invalid'), 400);
 
     const recommendationId =
       parsed.data.recommendationId ??

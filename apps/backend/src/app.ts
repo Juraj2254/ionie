@@ -39,6 +39,14 @@ export function createApp(options: CreateAppOptions) {
 
   app.get('/api/health', (c) => c.json({ ready: !!options.store }));
 
+  // Consent must precede every research/health write (onboarding-research-flow.md §1).
+  // Fail open only when no onboarding store is wired (test-only configs); production always wires it.
+  const consentSaved = async (token: string, userId: string): Promise<boolean> => {
+    if (!options.onboarding) return true;
+    const counts = await options.onboarding.getOnboardingCounts(token, userId);
+    return counts.consentSaved;
+  };
+
   // Public auth + onboarding routes (/api/auth/* and /api/me/onboarding|consent|demographics|who5).
   if (options.onboarding !== undefined) {
     app.route('/', createOnboardingRoutes({ store: options.onboarding }));
@@ -61,6 +69,7 @@ export function createApp(options: CreateAppOptions) {
     try { raw = await c.req.json(); } catch { return c.json(fail('invalid'), 400); }
     const parsed = CheckInRequest.safeParse(raw);
     if (!parsed.success) return c.json(fail('invalid'), 400);
+    if (!(await consentSaved(c.get('token'), c.get('userId')))) return c.json(fail('invalid'), 400);
     const id = await options.store!.insertCheckIn(c.get('token'), c.get('userId'), parsed.data);
     return c.json({ ok: true as const, id }, 201);
   });
@@ -76,10 +85,10 @@ export function createApp(options: CreateAppOptions) {
   });
 
   if (options.daily !== undefined) {
-    app.route('/', createDailyRoutes({ store: options.daily }));
+    app.route('/', createDailyRoutes({ store: options.daily, consentSaved }));
   }
   if (options.summary !== undefined) {
-    app.route('/', createSummaryApp({ store: options.summary }));
+    app.route('/', createSummaryApp({ store: options.summary, consentSaved }));
   }
   if (options.reminders) {
     app.route('/', createReminderRoutes(options.reminders));

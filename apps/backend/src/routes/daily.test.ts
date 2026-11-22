@@ -187,7 +187,7 @@ describe('Daily loop API routes', () => {
   describe('POST /api/me/tasks', () => {
     it('stores a task with localDate on Day 4+ and handles duplicate task_date idempotently', async () => {
       const { store, tasks } = createFakeDailyStore({ cohortStartDate: '2026-11-23' });
-      const app = createDailyRoutes({ store });
+      const app = createDailyRoutes({ store, now: () => new Date('2026-11-26T10:00:00Z') });
       const first = await jsonReq(app, '/api/me/tasks', {
         method: 'POST',
         token: 'valid',
@@ -208,7 +208,7 @@ describe('Daily loop API routes', () => {
 
     it('stores a skipped task on Day 4+', async () => {
       const { store, tasks } = createFakeDailyStore({ cohortStartDate: '2026-11-23' });
-      const app = createDailyRoutes({ store });
+      const app = createDailyRoutes({ store, now: () => new Date('2026-11-26T10:00:00Z') });
       const res = await jsonReq(app, '/api/me/tasks', {
         method: 'POST',
         token: 'valid',
@@ -220,7 +220,7 @@ describe('Daily loop API routes', () => {
 
     it('rejects tasks during baseline Days 1–3 and invalid payloads', async () => {
       const { store, tasks } = createFakeDailyStore({ cohortStartDate: '2026-11-23' });
-      const app = createDailyRoutes({ store });
+      const app = createDailyRoutes({ store, now: () => new Date('2026-11-25T10:00:00Z') });
       const resBaseline = await jsonReq(app, '/api/me/tasks', {
         method: 'POST',
         token: 'valid',
@@ -241,7 +241,7 @@ describe('Daily loop API routes', () => {
   describe('POST /api/me/recommendations', () => {
     it('rejects recommendation requests during Days 1–3', async () => {
       const { store, insertedRecommendations } = createFakeDailyStore({ cohortStartDate: '2026-11-23' });
-      const app = createDailyRoutes({ store });
+      const app = createDailyRoutes({ store, now: () => new Date('2026-11-25T10:00:00Z') });
       const res = await jsonReq(app, '/api/me/recommendations', {
         method: 'POST',
         token: 'valid',
@@ -261,7 +261,7 @@ describe('Daily loop API routes', () => {
           { localDate: '2026-11-24', localHour: 16, cognitive: 7, createdAt: '2026-11-24T15:00:00Z' },
         ],
       });
-      const app = createDailyRoutes({ store });
+      const app = createDailyRoutes({ store, now: () => new Date('2026-11-26T10:00:00Z') });
       const res = await jsonReq(app, '/api/me/recommendations', {
         method: 'POST',
         token: 'valid',
@@ -298,7 +298,7 @@ describe('Daily loop API routes', () => {
           { localDate: '2026-11-23', localHour: 10, cognitive: 6, createdAt: '2026-11-23T09:00:00Z' },
         ],
       });
-      const app = createDailyRoutes({ store });
+      const app = createDailyRoutes({ store, now: () => new Date('2026-11-26T10:00:00Z') });
       const res = await jsonReq(app, '/api/me/recommendations', {
         method: 'POST',
         token: 'valid',
@@ -308,6 +308,18 @@ describe('Daily loop API routes', () => {
       const body = await res.json();
       expect(body.ruleId).toBe('not_enough_data');
       expect(body.block).toBe('09:00-12:00');
+    });
+
+    it('rejects a client localDate far outside the server date (study-schedule bypass)', async () => {
+      const { store, insertedRecommendations } = createFakeDailyStore({ cohortStartDate: '2026-11-22' });
+      const app = createDailyRoutes({ store, now: () => new Date('2026-11-22T09:00:00Z') });
+      const res = await jsonReq(app, '/api/me/recommendations', {
+        method: 'POST',
+        token: 'valid',
+        body: { localDate: '2026-12-05' },
+      });
+      expect(res.status).toBe(400);
+      expect(insertedRecommendations).toHaveLength(0);
     });
   });
 
@@ -356,6 +368,44 @@ describe('Daily loop API routes', () => {
       const app = createDailyRoutes({ store });
       expect((await jsonReq(app, '/api/me/adherence', { method: 'POST', token: 'valid', body: { answer: 'maybe' } })).status).toBe(400);
       expect((await jsonReq(app, '/api/me/adherence', { method: 'POST', token: 'valid', body: { answer: 'no' } })).status).toBe(400);
+    });
+  });
+
+  describe('consent gate', () => {
+    const now = () => new Date('2026-11-26T10:00:00Z');
+    const consented = createDailyRoutes({ store: createFakeDailyStore().store, now, consentSaved: async () => true });
+    const notConsented = createDailyRoutes({ store: createFakeDailyStore().store, now, consentSaved: async () => false });
+
+    it('accepts research writes when consent is granted', async () => {
+      const res = await jsonReq(consented, '/api/me/tasks', {
+        method: 'POST',
+        token: 'valid',
+        body: { localDate: '2026-11-26', title: 'Write chapter 3' },
+      });
+      expect(res.status).toBe(201);
+    });
+
+    it('refuses tasks, recommendations and adherence without consent', async () => {
+      const task = await jsonReq(notConsented, '/api/me/tasks', {
+        method: 'POST',
+        token: 'valid',
+        body: { localDate: '2026-11-26', title: 'Too early' },
+      });
+      expect(task.status).toBe(400);
+
+      const rec = await jsonReq(notConsented, '/api/me/recommendations', {
+        method: 'POST',
+        token: 'valid',
+        body: { localDate: '2026-11-26' },
+      });
+      expect(rec.status).toBe(400);
+
+      const adh = await jsonReq(notConsented, '/api/me/adherence', {
+        method: 'POST',
+        token: 'valid',
+        body: { recommendationId: REC_ID_1, answer: 'yes' },
+      });
+      expect(adh.status).toBe(400);
     });
   });
 });

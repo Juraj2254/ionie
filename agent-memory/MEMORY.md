@@ -40,6 +40,7 @@ Durable context for Juraj and his agents. Session records under `sessions/` hold
 
 ## Open work
 
+- Security audit (22 Nov 2026, Cloudflare `security-audit` skill): two low-severity findings confirmed and fixed in the same change (missing consent gate on research writes; client `localDate` bypassing the study-day gate). Four leads remain **needs-validation**, blocked on deployment facts — full trace and owner checks in `~/security-audit-skill/ionie/run-1/NEEDS-VALIDATION.md` (adherence FK not owner-bound; shared OTP rate-limit bucket; sign-out leaves the refresh token redeemable; own-row RLS leaves `cohort_start_date` writable via direct PostgREST).
 - Optional live polish before tomorrow's pilot: configure Brevo SMTP in Supabase Auth (so OTP codes avoid Supabase's 2/hr default limit), add a `reminder_recipients()` RPC if running automated cron reminders, and run a live end-to-end test on `https://app.ionie.io` from mobile data.
 - Personas (4) are still being defined with Juraj. Exact three demographic items and final instrument versions remain open. ADR 0008 (no AI model) stands until the requirements change.
 - iOS release planning: Apple Developer/App Store Connect access, bundle identifier, EAS config, live privacy/support pages, reviewer account, native physical-device evidence and all incomplete FR1–FR12 work are still unverified. The seven-day goal is submission readiness, not guaranteed approval.

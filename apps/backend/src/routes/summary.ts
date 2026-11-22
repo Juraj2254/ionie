@@ -181,8 +181,12 @@ function defaultWeekForCohort(cohortStartDate: string, todayIsoDate: string): 1 
  * Registers Lane C routes onto an existing Hono app whose `/api/me/*` middleware
  * already verifies the Bearer token and sets `userId` and `token`.
  */
-export function registerSummaryRoutes(app: Hono<SummaryEnv>, store: SummaryStore, options?: { now?: () => Date }) {
+export function registerSummaryRoutes(app: Hono<SummaryEnv>, store: SummaryStore, options?: { now?: () => Date; consentSaved?: (token: string, userId: string) => Promise<boolean> }) {
   const now = options?.now ?? (() => new Date());
+  const requireConsent = async (token: string, userId: string): Promise<boolean> => {
+    if (!options?.consentSaved) return true;
+    return options.consentSaved(token, userId);
+  };
 
   // FR6: individual energy profile.
   app.get('/api/me/profile', async (c) => {
@@ -221,6 +225,8 @@ export function registerSummaryRoutes(app: Hono<SummaryEnv>, store: SummaryStore
     const parsed = FinalFeedbackRequest.safeParse(raw);
     if (!parsed.success) return c.json(fail('invalid'), 400);
 
+    if (!(await requireConsent(c.get('token'), c.get('userId')))) return c.json(fail('invalid'), 400);
+
     const result = await store.insertFinalFeedback(c.get('token'), c.get('userId'), parsed.data);
     return c.json({ ok: true as const, id: result.id }, result.alreadySubmitted ? 200 : 201);
   });
@@ -242,7 +248,7 @@ export function registerSummaryRoutes(app: Hono<SummaryEnv>, store: SummaryStore
 }
 
 /** Standalone Hono app for Lane C routes (used in tests or sub-router mounting). */
-export function createSummaryApp(options: { store: SummaryStore | null; now?: () => Date }) {
+export function createSummaryApp(options: { store: SummaryStore | null; now?: () => Date; consentSaved?: (token: string, userId: string) => Promise<boolean> }) {
   const app = new Hono<SummaryEnv>();
 
   app.use('/api/me/*', async (c, next) => {
@@ -256,7 +262,7 @@ export function createSummaryApp(options: { store: SummaryStore | null; now?: ()
   });
 
   if (options.store) {
-    registerSummaryRoutes(app, options.store, { now: options.now });
+    registerSummaryRoutes(app, options.store, { now: options.now, consentSaved: options.consentSaved });
   }
 
   app.onError((_error, c) => c.json(fail('unavailable'), 500));
