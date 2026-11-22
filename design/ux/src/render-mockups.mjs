@@ -9,6 +9,10 @@
 // at the bottom within thumb reach, one brand accent per section (xenon onboarding,
 // sodium energy, barium task/slot, potassium profile/summary, strontium errors only),
 // and loading is a branded skeleton of the next screen, never a spinner (K1-K3).
+// Spacing, sizes and copy length follow the measured Duolingo patterns (22 Nov 2026,
+// docs/product/duolingo-pattern-study.md): 16 px side padding, 50 px buttons with radius 16
+// and a 4 px lip, 62 px option rows with radius 12, a single 16 px progress pill, 25 px
+// question titles, a compact 110 px bee + bubble header on question screens, bubbles <= 7 words.
 // Research items stay Croatian-verbatim placeholders, visually secondary.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { screens } from './spec.js'
@@ -64,33 +68,42 @@ const CSS = `
   .sky { position:relative; background:var(--sky); border-radius:0 0 36px 36px; padding:56px 20px 14px; display:flex; align-items:center; gap:6px; overflow:hidden; flex-shrink:0; }
   .sky .deco { position:absolute; border-radius:50%; background:#fff; opacity:.35; }
   .sky .hexdeco { position:absolute; width:46px; height:52px; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:var(--face); opacity:.14; }
-  .bubble { position:relative; z-index:2; background:#fff; border-radius:22px; padding:12px 16px; font-weight:800; font-size:16px; line-height:1.3; box-shadow:0 3px 0 rgba(59,40,23,.08); max-width:210px; text-wrap:balance; }
-  .bubble:after { content:''; position:absolute; left:-8px; bottom:16px; border:9px solid transparent; border-right-color:#fff; border-left:0; }
+  .bubble { position:relative; z-index:2; background:#fff; border:2px solid #f0e4c8; border-radius:16px; padding:12px 16px; font-weight:700; font-size:17px; line-height:24px; max-width:210px; text-wrap:balance; }
+  .bubble:after { content:''; position:absolute; left:-9px; top:50%; margin-top:-8px; border:8px solid transparent; border-right-color:#fff; border-left:0; filter:drop-shadow(-2px 0 0 #f0e4c8); }
   .bubble small { display:block; font-weight:700; font-size:12px; color:#76603f; margin-top:2px; }
   .sky.stack { flex-direction:column; justify-content:center; gap:0; }
   .sky.stack .bubble { max-width:300px; text-align:center; font-size:19px; padding:14px 20px; }
-  .sky.stack .bubble:after { left:50%; bottom:-9px; transform:translateX(-50%); border:9px solid transparent; border-top-color:#fff; border-bottom:0; }
+  .sky.stack .bubble:after { left:50%; top:auto; margin-top:0; bottom:-9px; transform:translateX(-50%); border:8px solid transparent; border-top-color:#fff; border-bottom:0; filter:drop-shadow(0 2px 0 #f0e4c8); }
+  .sky.compact { border-radius:0; background:transparent; padding:104px 16px 0; gap:12px; min-height:0 !important; }
+  .sky.compact .deco, .sky.compact .hexdeco { display:none; }
   .sky.stack .bubble small { font-size:14px; }
   .beeholder { position:relative; z-index:2; flex-shrink:0; }
-  .content { flex:1; min-height:0; display:flex; flex-direction:column; padding:16px 22px 0; gap:12px; position:relative; }
+  .content { flex:1; min-height:0; display:flex; flex-direction:column; padding:16px 16px 0; gap:12px; position:relative; }
   .push { flex:1; }
-  .cta { display:flex; flex-direction:column; gap:10px; padding:10px 22px 0; }
-  h1 { font-family:'Baloo 2',sans-serif; font-size:30px; font-weight:800; margin:0; line-height:1.1; text-wrap:balance; }
+  .cta { display:flex; flex-direction:column; gap:12px; padding:20px 16px 0; border-top:2px solid #f0e4c8; margin-top:12px; }
+  h1 { font-family:'Baloo 2',sans-serif; font-size:25px; font-weight:800; margin:0; line-height:31px; text-wrap:balance; }
+  h1.hero { font-size:32px; line-height:40px; }
   h1 em { font-style:normal; color:var(--lip); }
   p { margin:0; font-size:16px; font-weight:600; color:#76603f; line-height:1.4; text-wrap:pretty; }
-  .strip { display:flex; gap:5px; align-items:center; position:absolute; z-index:3; top:60px; left:22px; right:22px; }
-  .unit { flex:1; height:10px; border-radius:6px; border:2px solid #3b2817; background:#fff; }
-  .unit.on { background:var(--face); border-color:var(--lip); }
-  .left { font-size:13px; font-weight:800; color:#3b2817; margin-left:6px; white-space:nowrap; }
-  .back { position:absolute; z-index:4; top:50px; left:16px; width:44px; height:44px; border-radius:22px; background:linear-gradient(180deg, rgba(255,255,255,.78) 0%, rgba(255,255,255,.52) 100%); backdrop-filter:blur(18px) saturate(180%); border:1.5px solid rgba(255,255,255,.9); box-shadow:0 6px 18px rgba(59,40,23,.12), inset 0 1px 0 rgba(255,255,255,.95); display:flex; align-items:center; justify-content:center; color:#3b2817; }
-  .with-back .strip { left:70px; }
-  .primary { min-height:58px; background:var(--face); border-bottom:6px solid var(--lip); border-radius:20px; display:flex; align-items:center; justify-content:center; font-size:19px; font-weight:800; color:#fff; letter-spacing:.2px; }
+  .strip { display:flex; gap:10px; align-items:center; position:absolute; z-index:3; top:64px; left:16px; right:16px; }
+  .track { flex:1; height:16px; border-radius:8px; background:#f0e4c8; overflow:hidden; }
+  .track span { display:block; height:100%; border-radius:8px; background:var(--face); box-shadow:inset 0 4px 0 rgba(255,255,255,.3); }
+  .left { font-size:13px; font-weight:800; color:#3b2817; white-space:nowrap; }
+  .back { position:absolute; z-index:4; top:50px; left:12px; width:44px; height:44px; border-radius:22px; background:linear-gradient(180deg, rgba(255,255,255,.78) 0%, rgba(255,255,255,.52) 100%); backdrop-filter:blur(18px) saturate(180%); border:1.5px solid rgba(255,255,255,.9); box-shadow:0 6px 18px rgba(59,40,23,.12), inset 0 1px 0 rgba(255,255,255,.95); display:flex; align-items:center; justify-content:center; color:#3b2817; }
+  .with-back .strip { left:66px; }
+  .primary { box-sizing:border-box; min-height:50px; padding:0 16px; background:var(--face); border-bottom:4px solid var(--lip); border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:800; color:#fff; letter-spacing:.8px; text-transform:uppercase; }
+  .primary.off { background:#efe6d2; border-bottom-color:#efe6d2; color:#b3a17d; }
+  .primary.pressed { transform:translateY(4px); border-bottom-width:0; margin-bottom:4px; }
   .primary.dark { color:#3b2817; }
-  .btn { min-height:54px; background:#fff; border:2px solid #f0e4c8; border-bottom-width:5px; border-radius:20px; display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:800; }
-  .ghost { text-align:center; font-weight:800; color:var(--lip); font-size:16px; padding:4px; }
-  .field { min-height:58px; background:#fff; border:2px solid #f0e4c8; border-radius:18px; display:flex; align-items:center; padding:0 18px; font-size:17px; color:#76603f; font-weight:700; gap:10px; }
+  .btn { box-sizing:border-box; min-height:50px; background:#fff; border:2px solid #f0e4c8; border-bottom-width:4px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:800; letter-spacing:.8px; text-transform:uppercase; }
+  .ghost { text-align:center; font-weight:800; color:var(--lip); font-size:15px; letter-spacing:.8px; text-transform:uppercase; padding:4px; }
+  .field { box-sizing:border-box; min-height:50px; background:#fff; border:2px solid #f0e4c8; border-radius:12px; display:flex; align-items:center; padding:0 18px; font-size:17px; color:#76603f; font-weight:700; gap:10px; }
   .field.focus { border-color:var(--face); box-shadow:0 0 0 4px var(--tint); color:#3b2817; }
-  .card { background:#fff; border:2px solid #f0e4c8; border-radius:24px; padding:14px 16px; }
+  .card { background:#fff; border:2px solid #f0e4c8; border-bottom-width:4px; border-radius:16px; padding:12px 16px; }
+  .opt { box-sizing:border-box; min-height:62px; display:flex; align-items:center; gap:16px; background:#fff; border:2px solid #f0e4c8; border-bottom-width:4px; border-radius:12px; padding:0 16px; font-size:17px; line-height:24px; font-weight:800; }
+  .opt .em { width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; background:var(--tint); color:var(--lip); font-size:18px; }
+  .opt.on { border-color:var(--face); background:var(--tint); color:var(--lip); }
+  .optlist { display:flex; flex-direction:column; gap:12px; }
   .research { background:#fff; border:2px dashed #d9c79a; border-radius:18px; padding:12px 14px; font-size:14px; font-weight:700; line-height:1.4; color:#76603f; }
   .research .hr { display:inline-block; background:#f0e4c8; color:#3b2817; font-weight:800; font-size:10px; letter-spacing:.6px; padding:2px 8px; border-radius:8px; margin-bottom:4px; }
   .dots { display:flex; justify-content:space-between; }
@@ -100,7 +113,7 @@ const CSS = `
   .lbl { font-weight:800; font-size:15px; margin-bottom:10px; display:flex; justify-content:space-between; }
   .lbl span { color:#76603f; font-size:13px; }
   .chips { display:flex; gap:8px; flex-wrap:wrap; }
-  .chip { padding:11px 16px; border-radius:16px; border:2px solid #f0e4c8; border-bottom-width:4px; background:#fff; font-weight:800; font-size:15px; }
+  .chip { padding:12px 16px; border-radius:12px; border:2px solid #f0e4c8; border-bottom-width:4px; background:#fff; font-weight:800; font-size:17px; }
   .chip.on { background:var(--face); border-color:var(--lip); color:#fff; }
   /* iOS 26/27 Liquid Glass floating capsule tab bar */
   .tabbar { display:flex; justify-content:space-between; align-items:center; gap:4px; margin:10px 20px 2px; padding:5px 6px; border-radius:999px; background:linear-gradient(180deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.58) 100%); backdrop-filter:blur(22px) saturate(180%); border:1.5px solid rgba(255,255,255,.92); box-shadow:0 10px 26px rgba(59,40,23,.12), inset 0 1.5px 0 rgba(255,255,255,.96), inset 0 -1px 0 rgba(59,40,23,.06); flex-shrink:0; }
@@ -127,7 +140,9 @@ ${body}
 }
 
 /** The sky band: bee + speech bubble; decorations in the section colour. */
-function sky({ line, sub = '', mood = 'talk', glow = 0.6, beeW = 150, color = '#ffb81c', height = 0, top = '', flip = false }) {
+function sky({ line, sub = '', mood = 'talk', glow = 0.6, beeW = 150, color = '#ffb81c', height = 0, top = '', flip = false, compact = false }) {
+  // Compact = Duolingo question header: 110 px bee at left, one-line bubble at right, no band.
+  if (compact) return `<div class="sky compact"><div class="beeholder">${beeSvg(110, { mood, glow, color, flip })}</div>${line ? `<div class="bubble">${line}</div>` : ''}</div>`
   const deco = `<span class="deco" style="width:120px;height:120px;right:-30px;top:30px"></span>
     <span class="deco" style="width:60px;height:60px;left:150px;top:44px"></span>
     <span class="hexdeco" style="right:24px;bottom:18px"></span><span class="hexdeco" style="right:70px;bottom:44px;transform:scale(.6)"></span>`
@@ -143,7 +158,7 @@ const backBtn = `<span class="back" aria-label="Back"><svg width="11" height="18
 function strip(done) {
   const left = 10 - done
   return `<div class="strip" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${done}">
-    ${Array.from({ length: 10 }, (_, i) => `<span class="unit${i < done ? ' on' : ''}"></span>`).join('')}
+    <span class="track"><span style="width:${done * 10}%"></span></span>
     <span class="left">${left === 0 ? 'done' : left <= 3 ? `${left} left` : `${done} of 10`}</span></div>`
 }
 
@@ -174,50 +189,49 @@ function scale(label, sel, ends = ['Drained', 'Fully rested'], n = 7, from = 1) 
 
 const A = {
   A1: () => shell(XENON, `
-    ${sky({ line: 'Hi, I’m ionie!', sub: 'I learn when you glow.', mood: 'happy', glow: 0.9, beeW: 190, height: 360 })}
+    ${sky({ line: 'Hi, I’m ionie!', mood: 'happy', glow: 0.9, beeW: 190, height: 360 })}
     <div class="content">
-      <h1>Plan your day<br>by <em>energy</em>, not by clock.</h1>
-      <p>Two 15-second check-ins a day. I find your best slot for the task that matters.</p>
+      <h1 class="hero">Plan your day by <em>energy</em></h1>
+      <p>Two quick check-ins a day. I find your best slot.</p>
       <div class="push"></div>
       <div class="field focus">✉&nbsp; you@email.com</div>
     </div>
-    ${cta(primary('Send my code'), ghost('Already have a code?'))}`),
+    ${cta(primary('Send code'), ghost('Have a code?'))}`),
   A2: () => shell(XENON, `
     ${backBtn}${strip(1)}
-    ${sky({ line: 'Code’s on its way!', sub: 'Check you@email.com', mood: 'talk', glow: 0.6, beeW: 200, height: 340 })}
+    ${sky({ line: 'Check your e-mail!', mood: 'talk', glow: 0.6, compact: true })}
     <div class="content">
-      <h1>Type the <em>6 digits</em></h1>
+      <h1>Enter the <em>6 digits</em></h1>
       <div class="codes">${['4', '8', '1', '', '', ''].map((d, i) => `<span class="cb${i === 3 ? ' cur' : ''}">${d}</span>`).join('')}</div>
       <p style="text-align:center">Codes last 10 minutes.</p>
       <div class="push"></div>
     </div>
-    ${cta(primary('Verify'), ghost('Send a new code'))}`,
-    { bodyClass: 'with-back', extraCss: '.codes { display:flex; gap:8px; justify-content:center; } .cb { width:50px; height:62px; border-radius:16px; border:2px solid #f0e4c8; border-bottom-width:5px; background:#fff; font-family:"Baloo 2"; font-size:30px; font-weight:800; display:flex; align-items:center; justify-content:center; } .cb.cur { border-color:#1670d4; box-shadow:0 0 0 4px #dcebff; }' }),
+    ${cta(primary('Verify'), ghost('New code'))}`,
+    { bodyClass: 'with-back', extraCss: '.codes { display:flex; gap:8px; justify-content:center; } .cb { box-sizing:border-box; width:50px; height:62px; border-radius:12px; border:2px solid #f0e4c8; border-bottom-width:4px; background:#fff; font-family:"Baloo 2"; font-size:30px; font-weight:800; display:flex; align-items:center; justify-content:center; } .cb.cur { border-color:#1670d4; box-shadow:0 0 0 4px #dcebff; }' }),
   A3: () => shell(XENON, `
     ${backBtn}${strip(2)}
-    ${sky({ line: 'Quick paperwork,', sub: 'then the fun part.', mood: 'calm', glow: 0.5, beeW: 180, height: 300 })}
+    ${sky({ line: 'Quick paperwork first.', mood: 'calm', glow: 0.5, compact: true })}
     <div class="content">
-      <h1>Before we <em>start</em></h1>
       ${research('Consent summary: three short points about the 17-day pilot. Text from Juraj.')}
       <div class="push"></div>
-      <div class="check card"><span class="box on">✓</span>I’m 18 or older</div>
-      <div class="check card"><span class="box on">✓</span>I agree to take part</div>
+      <div class="optlist">
+        <div class="opt on"><span class="box on">✓</span>I’m 18 or older</div>
+        <div class="opt on"><span class="box on">✓</span>I agree to take part</div>
+      </div>
     </div>
-    ${cta(primary('Let’s go'))}`,
-    { bodyClass: 'with-back', extraCss: '.check { display:flex; align-items:center; gap:14px; font-size:17px; font-weight:800; padding:14px 16px; } .box { width:30px; height:30px; border:3px solid #3b2817; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; } .box.on { background:#1670d4; border-color:#0f57ad; }' }),
+    ${cta(primary('Continue'))}`,
+    { bodyClass: 'with-back', extraCss: '.box { width:28px; height:28px; border:2px solid #0f57ad; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; flex-shrink:0; } .box.on { background:#1670d4; }' }),
   A4: () => shell(XENON, `
-    ${backBtn}${strip(4)}
-    ${sky({ line: 'Three taps.', sub: 'Promise.', mood: 'wink', glow: 0.5, beeW: 190, height: 320 })}
+    ${backBtn}${strip(3)}
+    ${sky({ line: 'How old are you?', mood: 'wink', glow: 0.5, compact: true })}
     <div class="content">
-      <div><div class="lbl">Age</div>${chips(['18–20', '21–24', '25–28'], 1)}</div>
-      <div><div class="lbl">I’m a…</div>${chips(['Student', 'Marketer', 'Both'], 0)}</div>
-      <div><div class="lbl">I usually focus best…</div>${chips(['Morning', 'Afternoon', 'Not sure'], 2)}</div>
+      <div class="optlist">${['18–20', '21–24', '25–28'].map((t, i) => `<div class="opt${i === 1 ? ' on' : ''}"><span class="em">${['◔', '◑', '◕'][i]}</span>${t}</div>`).join('')}</div>
       <div class="push"></div>
     </div>
     ${cta(primary('Continue'))}`, { bodyClass: 'with-back' }),
   A5: () => shell(XENON, `
     ${backBtn}${strip(6)}
-    ${sky({ line: 'Five quick ones', sub: 'about the last two weeks.', mood: 'calm', glow: 0.5, beeW: 190, height: 330 })}
+    ${sky({ line: 'About the last two weeks.', mood: 'calm', glow: 0.5, compact: true })}
     <div class="content">
       <div class="qno">Question 2 of 5</div>
       ${research('WHO-5 item 2. Croatian text from Juraj, shown exactly as approved.')}
@@ -227,19 +241,19 @@ const A = {
     ${cta(primary('Next'))}`,
     { bodyClass: 'with-back', extraCss: '.qno { font-weight:800; color:#0f57ad; font-size:14px; letter-spacing:.4px; } .card .lbl { display:none; }' }),
   A6: () => shell(XENON, `
-    ${sky({ line: 'Can I buzz you twice a day?', sub: 'Never more. Promise.', mood: 'happy', glow: 0.8, beeW: 220, height: 420 })}
+    ${sky({ line: 'Can I buzz you twice a day?', mood: 'happy', glow: 0.8, beeW: 220, height: 420 })}
     <div class="content">
-      <div class="times"><div class="card t"><b>10:00</b><span>morning check-in</span></div><div class="card t"><b>16:00</b><span>afternoon check-in</span></div></div>
-      <p style="text-align:center">You can switch nudges off anytime.</p>
+      <div class="times"><div class="card t"><b>10:00</b><span>morning</span></div><div class="card t"><b>16:00</b><span>afternoon</span></div></div>
+      <p style="text-align:center">Switch nudges off anytime.</p>
       <div class="push"></div>
     </div>
-    ${cta(primary('Turn on nudges'), ghost('Not now'))}`,
-    { extraCss: '.times { display:flex; gap:12px; } .t { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; } .t b { font-family:"Baloo 2"; font-size:34px; color:#0f57ad; } .t span { font-size:13px; font-weight:800; color:#76603f; }' }),
+    ${cta(primary('Turn on'), ghost('Not now'))}`,
+    { extraCss: '.times { display:flex; gap:12px; } .t { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; } .t b { font-family:"Baloo 2"; font-size:34px; color:#0f57ad; } .t span { font-size:14px; font-weight:800; color:#76603f; }' }),
 }
 
 const B = {
   B2: () => shell(SODIUM, `
-    ${sky({ line: 'How charged are you right now?', mood: 'talk', glow: 0.8, beeW: 140, height: 190, color: GLOW[5] })}
+    ${sky({ line: 'How charged are you?', mood: 'talk', glow: 0.8, beeW: 140, height: 190, color: GLOW[5] })}
     <div class="content">
       <div class="card">${scale('Mind', 6)}</div>
       <div class="card">${scale('Body', 4)}</div>
@@ -249,24 +263,24 @@ const B = {
     ${cta(primary('Save', true))}
     ${tabbar('Today')}`, { extraCss: '.bubble u { text-decoration-color:#ffb81c; text-decoration-thickness:4px; }' }),
   B3: () => shell(BARIUM, `
-    ${sky({ line: 'Yesterday you planned', sub: '“Finish the Q4 report”', mood: 'calm', glow: 0.5, beeW: 140, height: 260 })}
+    ${sky({ line: 'Did you do it in your slot?', mood: 'calm', glow: 0.5, compact: true })}
     <div class="content">
-      <h1>Did you do it in<br>your <em>slot</em>?</h1>
+      <div class="yday">Yesterday · <b>Finish the Q4 report</b></div>
+      <div class="optlist">${['Yes, in my slot', 'Partly', 'Not this time'].map((t, i) => `<div class="opt${i === 0 ? ' on' : ''}"><span class="em">${['✓', '½', '–'][i]}</span>${t}</div>`).join('')}</div>
       <div class="push"></div>
-      <div class="opts">${['Yes, in my slot', 'Partly', 'Not this time'].map((t, i) => `<div class="card opt${i === 0 ? ' on' : ''}"><span class="em">${['✓', '½', '–'][i]}</span>${t}</div>`).join('')}</div>
       ${research('Adherence question. Croatian text from Juraj.')}
     </div>
     ${cta(primary('Continue'))}`,
-    { extraCss: '.opts { display:flex; flex-direction:column; gap:10px; } .opt { display:flex; align-items:center; gap:14px; font-weight:800; font-size:17px; padding:14px 16px; } .opt .em { width:34px; height:34px; border-radius:12px; background:#ddf5e2; display:flex; align-items:center; justify-content:center; color:#1f7f36; } .opt.on { border-color:#2fa84a; background:#f3fcf5; } .opt.on .em { background:#2fa84a; color:#fff; }' }),
+    { extraCss: '.yday { font-size:15px; font-weight:700; color:#76603f; } .yday b { color:#3b2817; } .opt.on .em { background:#2fa84a; color:#fff; }' }),
   B4: () => shell(BARIUM, `
-    ${sky({ line: 'What’s your big one today?', sub: 'I’ll find it a time slot.', mood: 'talk', glow: 0.7, beeW: 140, height: 260 })}
+    ${sky({ line: 'What’s your big one today?', mood: 'talk', glow: 0.7, beeW: 140, height: 260 })}
     <div class="content">
       <div class="field focus">Finish the Q4 report<span class="caret"></span></div>
       <div><div class="lbl">Ideas</div>${chips(['Write', 'Study', 'Design', 'Plan'], -1)}</div>
       <div class="push"></div>
     </div>
     ${peek('right', 470, { w: 190, mood: 'wink', color: GLOW[4] })}
-    ${cta(primary('Find my slot'), ghost('Skip for today'))}
+    ${cta(primary('Find slot'), ghost('Skip today'))}
     ${tabbar('Today')}`, { extraCss: '.caret { width:2px; height:22px; background:#2fa84a; }' }),
   B5: () => shell(BARIUM, `
     ${sky({ line: 'Your mornings glow brightest!', mood: 'happy', glow: 1, beeW: 160, height: 290, color: GLOW[6] })}
@@ -281,7 +295,7 @@ const B = {
       <div class="day">${Array.from({ length: 12 }, (_, i) => `<span class="h${i >= 1 && i < 4 ? ' on' : ''}">${i % 2 === 0 ? `<b>${8 + i}</b>` : ''}</span>`).join('')}</div>
       <div class="push"></div>
     </div>
-    ${cta(primary('Add to my day'), ghost('Extra check-in'))}
+    ${cta(primary('Add it'), ghost('Extra check-in'))}
     ${tabbar('Today')}`,
     { extraCss: '.slot { background:#fff; border:3px solid #2fa84a; border-bottom-width:7px; border-radius:28px; padding:20px; display:flex; flex-direction:column; gap:6px; margin-top:-46px; position:relative; z-index:3; } .tag { font-size:12px; font-weight:800; letter-spacing:1px; color:#1f7f36; } .big { font-family:"Baloo 2"; font-size:40px; font-weight:800; line-height:1; } .task { font-weight:800; font-size:17px; } .mini { display:flex; flex-direction:column; gap:6px; margin-top:8px; } .mrow { display:flex; align-items:center; gap:10px; font-weight:800; font-size:13px; } .mrow span:first-child { width:84px; } .mtrack { flex:1; height:12px; background:#ddf5e2; border-radius:8px; overflow:hidden; } .mtrack span { display:block; height:100%; border-radius:8px; } .day { display:flex; gap:4px; margin-top:6px; } .day .h { flex:1; height:46px; border-radius:10px; background:#ddf5e2; position:relative; } .day .h.on { background:#2fa84a; } .day .h b { position:absolute; bottom:-18px; left:0; font-size:11px; color:#76603f; } .why { font-size:12px; font-weight:700; color:#76603f; margin-top:4px; }' }),
 }
@@ -294,7 +308,7 @@ function honeycomb() {
 
 const C = {
   C1: () => shell(POTASSIUM, `
-    ${sky({ line: 'Here’s your pattern', sub: 'from 12 check-ins so far.', mood: 'calm', glow: 0.6, beeW: 130, height: 230 })}
+    ${sky({ line: 'Here’s your pattern!', mood: 'calm', glow: 0.6, beeW: 130, height: 230 })}
     <div class="content">
       <div class="card">
         <div class="lbl">Your day, on average</div>
@@ -303,24 +317,24 @@ const C = {
       <div class="stats"><div class="card s"><b>10:00</b><span>your peak</span></div><div class="card s"><b>12</b><span>check-ins</span></div></div>
       <div class="push"></div>
     </div>
-    ${cta(primary('See my week'))}
+    ${cta(primary('See week'))}
     ${tabbar('Profile')}`,
     { extraCss: '.curve { display:flex; align-items:flex-end; justify-content:space-between; height:140px; padding:0 6px; } .cbar { display:flex; flex-direction:column; align-items:center; gap:6px; } .cbar span { width:38px; border-radius:12px; display:block; } .cbar b { font-size:12px; color:#76603f; } .stats { display:flex; gap:12px; } .s { flex:1; display:flex; flex-direction:column; align-items:center; } .s b { font-family:"Baloo 2"; font-size:30px; color:#6633d1; line-height:1.1; } .s span { font-size:13px; font-weight:800; color:#76603f; }' }),
   C2: () => shell(POTASSIUM, `
     ${backBtn}
-    ${sky({ line: 'Your week, cell by cell', sub: 'Brighter = more energy', mood: 'happy', glow: 0.8, beeW: 130, height: 230 })}
+    ${sky({ line: 'Your week, cell by cell', mood: 'happy', glow: 0.8, beeW: 130, height: 230 })}
     <div class="content">
       <div class="card">${honeycomb()}<div class="hleg"><span>top: morning</span><span>bottom: afternoon</span></div></div>
       <div class="insight"><span class="ic">★</span><div><b>Monday morning</b> was your brightest.<br>Afternoons dip mid-week.</div></div>
       <div class="push"></div>
     </div>
     ${peek('right', 560, { w: 170, mood: 'wink', glow: 0.4 })}
-    ${cta(primary('Back to today'))}
+    ${cta(primary('Done'))}
     ${tabbar('Week')}`,
     { bodyClass: 'with-back', extraCss: '.hgrid { display:flex; justify-content:center; gap:2px; } .hcol { display:flex; flex-direction:column; align-items:center; gap:2px; } .hcol.off { margin-top:24px; } .hex { width:46px; height:52px; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; } .hex.best { outline:none; filter:drop-shadow(0 0 6px #ffb81c); } .hd { font-size:12px; font-weight:800; color:#76603f; margin-top:4px; } .hleg { display:flex; justify-content:space-between; font-size:12px; font-weight:800; color:#76603f; margin-top:10px; } .insight { display:flex; gap:12px; align-items:center; background:#ede4ff; border-radius:20px; padding:14px 16px; font-weight:700; font-size:15px; line-height:1.35; } .ic { width:40px; height:40px; border-radius:14px; background:#8550f2; color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }' }),
   C3: () => shell(POTASSIUM, `
     ${backBtn}
-    ${sky({ line: 'One last look back.', sub: 'Five taps, like day one.', mood: 'calm', glow: 0.6, beeW: 190, height: 330 })}
+    ${sky({ line: 'One last look back.', mood: 'calm', glow: 0.6, compact: true })}
     <div class="content">
       <div class="qno">Question 1 of 5</div>
       ${research('WHO-5 item 1 (final). Croatian text from Juraj.')}
@@ -331,7 +345,7 @@ const C = {
     { bodyClass: 'with-back', extraCss: '.qno { font-weight:800; color:#6633d1; font-size:14px; } .card .lbl { display:none; }' }),
   C4: () => shell(POTASSIUM, `
     ${backBtn}
-    ${sky({ line: 'How was it for you?', sub: 'Honest answers help most.', mood: 'talk', glow: 0.6, beeW: 130, height: 230 })}
+    ${sky({ line: 'How was it for you?', mood: 'talk', glow: 0.6, beeW: 130, height: 230 })}
     <div class="content">
       ${['Useful', 'Easy to use', 'Would keep using it'].map((q, i) => `<div><div class="lbl">${q}</div>${chips(['1', '2', '3', '4', '5', '6', '7'], [5, 6, 4][i])}</div>`).join('')}
       <div class="field">Anything else? (optional)</div>
@@ -341,12 +355,12 @@ const C = {
     { bodyClass: 'with-back', extraCss: '.chip { padding:9px 0; width:40px; text-align:center; }' }),
   C5: () => shell(POTASSIUM, `
     <div class="confetti">${Array.from({ length: 18 }, (_, i) => `<span style="left:${(i * 53) % 380}px;top:${60 + ((i * 97) % 300)}px;background:${['#ffb81c', '#8550f2', '#2fa84a', '#1670d4'][i % 4]};transform:rotate(${i * 37}deg)"></span>`).join('')}</div>
-    ${sky({ line: 'You did it!', sub: '17 days of glow, mapped.', mood: 'happy', glow: 1, beeW: 240, height: 460, color: GLOW[6] })}
+    ${sky({ line: 'You did it!', mood: 'happy', glow: 1, beeW: 240, height: 460, color: GLOW[6] })}
     <div class="content">
       <div class="card story"><span class="tag">YOUR STORY</span><b>You’re a morning glower.</b><span>Mornings beat afternoons 5.4 vs 4.1.</span></div>
       <div class="push"></div>
     </div>
-    ${cta(primary('See my full pattern'), ghost('What’s next for ionie'))}`,
+    ${cta(primary('See pattern'), ghost('What’s next'))}`,
     { extraCss: '.confetti span { position:absolute; z-index:1; width:10px; height:16px; border-radius:4px; } .story { display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; } .story .tag { font-size:12px; font-weight:800; letter-spacing:1px; color:#6633d1; } .story b { font-family:"Baloo 2"; font-size:26px; } .story span:last-child { font-weight:700; color:#76603f; }' }),
 }
 
@@ -358,13 +372,13 @@ function softScreen(accent, { line, sub, title, body, actions, mood = 'sleepy', 
 }
 
 const E = {
-  E1: () => softScreen(STRONTIUM, { line: 'Oops, that code went stale.', title: 'Let’s get you a fresh one', body: 'Codes last 10 minutes. We’ll send a new one to the same e-mail.', actions: [primary('Send a new code'), ghost('Change e-mail')] }),
-  E2: () => softScreen(SODIUM, { line: 'No signal here.', sub: 'Your answers are safe with me.', mood: 'calm', glow: 0.3, color: GLOW[3], title: 'Saved on this phone', body: 'I’ll send it the moment you’re back online. Nothing is lost.', actions: [primary('OK', true)] }),
-  E3: () => softScreen(XENON, { line: 'Bonus check-in!', mood: 'wink', glow: 0.4, color: GLOW[3], title: 'Saved as extra', body: 'It’s outside the 08–20 window or a second entry. It still counts for your pattern, just not for today’s slot.', actions: [primary('Back to today')] }),
-  E4: () => softScreen(BARIUM, { line: 'Still learning you!', sub: 'Two more check-ins.', mood: 'calm', glow: 0.4, color: GLOW[3], title: 'Not enough glow yet', body: 'Until your pattern shows, I’ll suggest the morning.', actions: [primary('Got it')] }),
-  E5: () => softScreen(XENON, { line: 'Welcome back!', mood: 'happy', glow: 0.6, color: GLOW[5], title: 'Pick up where you left off', body: 'Your consent is saved. Only the five well-being questions start again: about a minute.', actions: [primary('Continue')] }),
-  E6: () => softScreen(XENON, { line: 'No nudges? No problem.', mood: 'calm', glow: 0.4, color: GLOW[3], title: 'I’ll e-mail you instead', body: 'On check-in days you get a link at 10:00 and 16:00.', actions: [primary('Continue to check-in')] }),
-  E7: () => softScreen(STRONTIUM, { line: 'Something’s blocking me.', title: 'Your network blocks ionie', body: 'Work and campus networks sometimes block new sites. Try mobile data. Your data is safe either way.', actions: [primary('Try again'), ghost('Help')] }),
+  E1: () => softScreen(STRONTIUM, { line: 'That code went stale.', title: 'Get a fresh code', body: 'Codes last 10 minutes. We’ll send a new one.', actions: [primary('New code'), ghost('Change e-mail')] }),
+  E2: () => softScreen(SODIUM, { line: 'No signal here.', mood: 'calm', glow: 0.3, color: GLOW[3], title: 'Saved on this phone', body: 'I’ll send it once you’re back online.', actions: [primary('OK', true)] }),
+  E3: () => softScreen(XENON, { line: 'Bonus check-in!', mood: 'wink', glow: 0.4, color: GLOW[3], title: 'Saved as extra', body: 'It counts for your pattern, not today’s slot.', actions: [primary('Got it')] }),
+  E4: () => softScreen(BARIUM, { line: 'Still learning you!', mood: 'calm', glow: 0.4, color: GLOW[3], title: 'Two more check-ins', body: 'Until your pattern shows, I suggest mornings.', actions: [primary('Got it')] }),
+  E5: () => softScreen(XENON, { line: 'Welcome back!', mood: 'happy', glow: 0.6, color: GLOW[5], title: 'Pick up again', body: 'Consent is saved. Only the five questions restart.', actions: [primary('Continue')] }),
+  E6: () => softScreen(XENON, { line: 'No nudges? No problem.', mood: 'calm', glow: 0.4, color: GLOW[3], title: 'I’ll e-mail you instead', body: 'A link at 10:00 and 16:00 on check-in days.', actions: [primary('Check in')] }),
+  E7: () => softScreen(STRONTIUM, { line: 'Something’s blocking me.', title: 'Your network blocks ionie', body: 'Try mobile data. Your data is safe.', actions: [primary('Try again'), ghost('Help')] }),
 }
 
 /** Skeleton loading screens (never a spinner): low-fi outline of the next screen. */
@@ -515,7 +529,7 @@ const H = {
       </div>
       <div class="push"></div>
     </div>
-    ${cta(primary('Log 16:00 check-in', true))}
+    ${cta(primary('Check in', true))}
     ${tabbar('Today')}`,
     {
       extraCss: `
@@ -596,7 +610,7 @@ const H = {
         <span class="ncirc">16</span>
       </div>
     </div>
-    ${cta(primary('Log 16:00 check-in'))}
+    ${cta(primary('Check in'))}
     ${tabbar('Today')}`,
     {
       extraCss: `
@@ -631,7 +645,7 @@ const P = {
   /** P1: Rule 7/10 (One-tap OTP autofill) + Rule 3/10 (Tabular numbers). */
   P1: () => shell(XENON, `
     ${backBtn}${strip(1)}
-    ${sky({ line: 'Code’s on its way!', sub: 'Tap once to fill from Mail.', mood: 'talk', glow: 0.65, beeW: 165, height: 248 })}
+    ${sky({ line: 'Check your e-mail!', mood: 'talk', glow: 0.65, compact: true })}
     <div class="content p1c">
       <div class="rule-tag">RULE 7/10 · ONE-TAP AUTOFILL</div>
       <h1>One tap, <em>all 6 digits</em></h1>
@@ -686,7 +700,7 @@ const P = {
       <div class="card">${scale('Body', 5)}</div>
       <p class="drag-hint">↓ Drag sheet down or tap ✕ to close</p>
       <div class="push"></div>
-      ${primary('Save check-in', true)}
+      ${primary('Save', true)}
     </div>`,
     {
       extraCss: `
@@ -848,6 +862,55 @@ const P = {
       `,
     },
   ),
+  /** P5: Duolingo commit → feedback panel → Continue, applied to the full-screen check-in (B2). */
+  P5: () => shell(SODIUM, `
+    ${sky({ line: 'How charged are you?', mood: 'happy', glow: 0.9, beeW: 140, height: 190, color: GLOW[5] })}
+    <div class="content">
+      <div class="rule-tag">DUOLINGO · COMMIT → PANEL → CONTINUE</div>
+      <div class="card locked">${scale('Mind', 6)}</div>
+      <div class="card locked">${scale('Body', 4)}</div>
+      <div class="push"></div>
+    </div>
+    <div class="panel">
+      <div class="phead"><span class="pic">✓</span><div><b>Saved!</b><span>Afternoon check-in logged.</span></div></div>
+      ${primary('Continue')}
+      <div class="ann">slides up 200 ms · cubic-bezier(0.35, 1.8, 0.35, 0.83)</div>
+    </div>`,
+    {
+      extraCss: `
+        .rule-tag { align-self:flex-start; background:#ffedc2; color:#a86a00; font-size:10px; font-weight:800; letter-spacing:.7px; padding:3px 9px; border-radius:999px; }
+        .locked { opacity:.55; }
+        .panel { --face:#2fa84a; --lip:#1f7f36; background:#ddf5e2; padding:20px 16px 0; display:flex; flex-direction:column; gap:16px; }
+        .phead { display:flex; align-items:center; gap:12px; }
+        .pic { width:40px; height:40px; border-radius:20px; background:#fff; color:#2fa84a; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:22px; }
+        .phead b { display:block; font-family:'Baloo 2',sans-serif; font-size:24px; line-height:26px; color:#1f7f36; }
+        .phead span { font-size:15px; font-weight:700; color:#1f7f36; }
+        .ann { font-size:11px; font-weight:800; color:#1f7f36; opacity:.7; text-align:center; margin-top:-8px; }
+        .home { background:#1f7f36; }
+      `,
+    },
+  ),
+
+  /** P6: Duolingo one question per screen, Continue disabled until a choice exists (A4 step 2). */
+  P6: () => shell(XENON, `
+    ${backBtn}${strip(3)}
+    ${sky({ line: 'When do you focus best?', mood: 'talk', glow: 0.5, compact: true })}
+    <div class="content">
+      <div class="rule-tag">DUOLINGO · ONE QUESTION PER SCREEN</div>
+      <div class="optlist">${['Morning', 'Afternoon', 'Not sure yet'].map((t, i) => `<div class="opt${i === 1 ? ' tap' : ''}"><span class="em">${['☀', '◐', '?'][i]}</span>${t}${i === 1 ? '<span class="tapnote">fill 150 ms → border 180 ms</span>' : ''}</div>`).join('')}</div>
+      <div class="push"></div>
+    </div>
+    ${cta(primary('Continue').replace('class="primary"', 'class="primary off"'))}`,
+    {
+      bodyClass: 'with-back',
+      extraCss: `
+        .rule-tag { align-self:flex-start; background:#dcebff; color:#0f57ad; font-size:10px; font-weight:800; letter-spacing:.7px; padding:3px 9px; border-radius:999px; }
+        .opt.tap { background:linear-gradient(90deg, #dcebff 0 58%, #fff 58%); border-color:#9cc6f5; }
+        .tapnote { margin-left:auto; font-size:10px; font-weight:800; color:#0f57ad; letter-spacing:.3px; }
+      `,
+    },
+  ),
+
 }
 
 const PROCESS = [
@@ -855,6 +918,8 @@ const PROCESS = [
   ['P2', 'Rule 5 · Swipe-to-dismiss check-in sheet'],
   ['P3', 'Rule 6 · Shared-element slot expand'],
   ['P4', 'Rules 2 & 8 · Optimistic save & Undo toast'],
+  ['P5', 'Duolingo · Save, feedback panel, Continue'],
+  ['P6', 'Duolingo · One question, Continue off until answered'],
 ]
 
 const BUILDER = { ...H, ...P, ...A, ...B, ...C, ...E, ...K }
@@ -878,7 +943,7 @@ console.log(`${count} mockup HTML files in ${OUT.pathname} (+ gallery ${GALLERY.
 function buildGallery(items) {
   const groups = [
     ['H', 'Home concepts (Today)'],
-    ['P', 'Interaction & motion process (iOS rules 1–9)'],
+    ['P', 'Interaction & motion process (iOS rules, Duolingo patterns)'],
     ['A', 'Onboarding'],
     ['B', 'Daily loop'],
     ['C', 'Weekly & pilot end'],

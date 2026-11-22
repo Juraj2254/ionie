@@ -11,6 +11,7 @@ Start here to find any document in this repository. Everything is English (langu
 | [product/accessibility-first-sprint.md](product/accessibility-first-sprint.md) | Seven-day iOS submission plan: accessibility contract, daily workstreams, test matrix and release gates |
 | [product/onboarding-research-flow.md](product/onboarding-research-flow.md) | Low-friction onboarding, truthful progress, answer storage, usage events and bounded System One UX/CX evaluation |
 | [product/screen-map.md](product/screen-map.md) | Complete screen and user-flow map (lanes A–F), core flow, edge-case recovery paths and bounded offline System One (Jev) candidates |
+| [product/duolingo-pattern-study.md](product/duolingo-pattern-study.md) | Measured Duolingo spacing, motion timings, interaction patterns and copy length, and how ionie maps them |
 | [product/motion-and-interactions.md](product/motion-and-interactions.md) | 10 iOS interaction rules evaluation, Reanimated 4 motion tokens, screen-by-screen choreography, Liquid Glass and Reduced Motion rules |
 
 ## Build the app
