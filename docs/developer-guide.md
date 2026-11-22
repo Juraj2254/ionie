@@ -52,7 +52,10 @@ Shared code: `packages/contracts` (Zod payloads plus the pure `createUsageTracke
 | `POST /api/me/usage-events` | Bearer | `UsageEventBatch` (1–50 events) | `202 { ok, accepted }`; `400 invalid` (whole batch), `401`, `503` | implemented, needs migration |
 | `POST /api/me/push-subscriptions`, `DELETE` | Bearer | `PushSubscriptionRequest` / `{ endpoint }` | `201` / `200` | implemented, needs migration |
 | `GET`/`POST /api/cron/reminders` | Bearer `CRON_SECRET` | — | `{ ok, slot, sent }` | implemented, needs recipient RPC + keys |
-| `POST /api/auth/code`, `/verify`, `/refresh` | none | e-mail, code | session | Wave 1 (`journey-onboarding`) |
+| `POST /api/auth/code`, `/verify`, `/refresh` | none | e-mail, code | session | implemented (`routes/onboarding.ts`) |
+| `GET /api/me/onboarding`, `POST /consent`, `/demographics`, `/who5` | Bearer | onboarding payloads | status / `201` | implemented, needs migration |
+| `GET /api/me/today`, `POST /tasks`, `/recommendations`, `/adherence` | Bearer | daily loop payloads | `TodayStateResponse` / `201` | implemented, needs migration |
+| `GET /api/me/profile`, `/weekly-summary`, `POST /final-feedback`, `DELETE /account` | Bearer | summary / feedback / `{ confirm: "DELETE" }` | `200` / `201` | implemented, needs migration + `delete_my_account` RPC |
 
 Every `/api/me/*` request verifies the token with Supabase Auth and runs the query as that participant, so RLS applies ([ADR 0003](architecture/decisions/0003-backend-and-data.md)). Errors use `{ ok: false, reason }` with reasons from `API_ERRORS`.
 
@@ -74,7 +77,10 @@ Every `/api/me/*` request verifies the token with Supabase Auth and runs the que
 
 | Route | Screen | What it does |
 |---|---|---|
-| `/` (`src/app/index.tsx`) | Energy check-in | Two 1–7 scales (mental, physical) with "Drained" and "Fully rested" end labels, glow colours from `ui-tokens`, Save validates with `CheckInRequest`. Not yet sent to the backend, because sign-in (FR1) does not exist. |
+| `/` (`src/app/index.tsx`) | Entry redirect | Sends signed-in users to `/(tabs)/today` and signed-out users to `/(onboarding)/email`. |
+| `/(onboarding)/*` | Onboarding (`A1`–`A6`) | E-mail (`email.tsx`), OTP autofill (`code.tsx`), 18+ & consent (`consent.tsx`), 3 one-question items (`about.tsx`), 5 well-being screens (`wellbeing.tsx`), and notifications (`notifications.tsx`). |
+| `/(tabs)/today` | Daily loop (`H1`, `B2`–`B5`) | Home Energy Arc + bee mascot, Quick Check-in sheet (`P2`), full-screen check-in (`P5`), yesterday's slot (`B3`), today's task + Undo toast (`B4`/`P4`), and recommended slot (`B5`/`P3`). |
+| `/(tabs)/profile` | Profile & end (`C1`–`C5`) | Energy profile (`C1`), weekly honeycomb (`C2`), final well-being check (`C3`), final feedback (`C4`), completion state (`C5`), and account privacy/deletion. |
 
 The mapped first-run flow, answer storage and usage events are specified in [product/onboarding-research-flow.md](product/onboarding-research-flow.md). The seven-day native plan and release gates are in [product/accessibility-first-sprint.md](product/accessibility-first-sprint.md). These are plans, not implemented routes.
 
@@ -220,6 +226,7 @@ A commit that changes app behaviour without updating this guide is incomplete.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-11-22 | Wave 2 integration: merged all approved Wave 1 journeys (A Onboarding, B Daily Loop, C Weekly & End) into `main`. Mounted all route modules in `apps/backend/src/app.ts` and `config.ts`. Added `(tabs)/_layout.tsx`, wired auth session into `today.tsx` and `profile.tsx`, and switched root `/` to redirect between onboarding and Today. | Complete end-to-end FR1–FR12 code wiring after Quality Gate (`thr_78dg4hxjps`) approved all four Wave 1 branches |
 | 2026-11-22 | Integrated Wave 1 Journey B1 & Ops (`9bcce7a`): wired `POST`/`DELETE /api/me/push-subscriptions` and `GET`/`POST /api/cron/reminders` in `apps/backend/src/app.ts` and `config.ts`, enabled `DELETE` CORS, added a 10 s timeout on Brevo fetches, and added schema + ops tests. | Approved by Quality Gate (`thr_78dg4hxjps`); ready for live keys (`CRON_SECRET`, `BREVO_API_KEY`, `VAPID_*`) and recipient RPC |
 | 2026-11-22 | Wave 0 review fixes: fixed static lip layer in `Button` and `OptionRow`, fixed `EnergyScale` deselection scale and 360 px wrapping, switched `Button` barium accent to `bariumLip` (AA contrast), fixed radio `checked` state and `SetupProgress` `accessible`, added 5 s screen-reader-aware timer to `UndoToast`, added `localDate` to `DailyTaskRequest`, and tightened docs prose. | Quality Gate review (`thr_35m5ejbw6d`) caught five primitive/accessibility issues before Wave 1 screens inherit them |
 | 2026-11-22 | Wave 0 shared foundation: updated `study.ts` to 17 days (KSS days 1–3 and 15–17). Built `slot.ts` v1 and removed legacy `engine.ts`. Expanded shared Zod contracts, added `MOTION`/`spacing` tokens, updated UI primitives, added `20261122120000_pilot_core_tables.sql`, unlocked landscape in `app.json`, and added rule 13 (zero research jargon in app UI). | Prepare shared contracts, decisions, tokens, UI primitives and schema so all four Wave 1 user-journey threads can build in parallel without conflicts |

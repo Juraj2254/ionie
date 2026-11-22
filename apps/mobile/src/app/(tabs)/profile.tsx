@@ -1,6 +1,5 @@
 import type { EnergyProfileResponse, UsageTracker, WeeklySummaryResponse } from '@ionie/contracts';
 import { color, font, shape, spacing } from '@ionie/ui-tokens';
-import Constants from 'expo-constants';
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -20,6 +19,7 @@ import {
   submitFinalWellbeing,
   type SummaryApiConfig,
 } from '@/features/summary';
+import { getAccessToken, getApiUrl } from '@/services/auth';
 import { createApiUsageTracker } from '@/services/usage';
 
 type ProfileView = 'profile' | 'weekly' | 'final-check' | 'final-feedback' | 'complete' | 'privacy' | 'deleted';
@@ -31,19 +31,10 @@ const EMPTY_PROFILE: EnergyProfileResponse = {
   afternoonCount: 0,
 };
 
-function resolveApiUrl(): string {
-  const extra = Constants.expoConfig?.extra as { apiUrl?: string } | undefined;
-  return extra?.apiUrl ?? '';
-}
-
-function getSessionToken(): string | null {
-  return null;
-}
-
 function getApiConfig(): SummaryApiConfig {
   return {
-    apiUrl: resolveApiUrl(),
-    getToken: getSessionToken,
+    apiUrl: getApiUrl(),
+    getToken: getAccessToken,
   };
 }
 

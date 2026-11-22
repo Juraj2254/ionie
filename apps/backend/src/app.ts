@@ -2,15 +2,27 @@ import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { cors } from 'hono/cors';
 import { CheckInRequest, UsageEventBatch, type ApiErrorCode } from '@ionie/contracts';
+import { createDailyRoutes, type DailyStore } from './routes/daily.js';
+import { createOnboardingRoutes, type OnboardingStore } from './routes/onboarding.js';
 import { createReminderRoutes, type ReminderDeps } from './routes/reminders.js';
+import { createSummaryApp, type SummaryStore } from './routes/summary.js';
 import type { Store } from './store.js';
 
 type Env = { Variables: { userId: string; token: string } };
 
 const fail = (reason: ApiErrorCode) => ({ ok: false as const, reason });
 
+export interface CreateAppOptions {
+  store: Store | null;
+  origins?: string[];
+  onboarding?: OnboardingStore | null;
+  daily?: DailyStore | null;
+  summary?: SummaryStore | null;
+  reminders?: ReminderDeps;
+}
+
 /** API for the app. The app never talks to Supabase directly (ADR 0003). */
-export function createApp(options: { store: Store | null; origins?: string[]; reminders?: ReminderDeps }) {
+export function createApp(options: CreateAppOptions) {
   const app = new Hono<Env>();
 
   app.use('*', async (c, next) => {
@@ -26,6 +38,11 @@ export function createApp(options: { store: Store | null; origins?: string[]; re
   app.use('/api/*', bodyLimit({ maxSize: 16 * 1024, onError: (c) => c.json(fail('invalid'), 413) }));
 
   app.get('/api/health', (c) => c.json({ ready: !!options.store }));
+
+  // Public auth + onboarding routes (/api/auth/* and /api/me/onboarding|consent|demographics|who5).
+  if (options.onboarding !== undefined) {
+    app.route('/', createOnboardingRoutes({ store: options.onboarding }));
+  }
 
   // Everything below needs a signed-in participant.
   app.use('/api/me/*', async (c, next) => {
@@ -58,6 +75,12 @@ export function createApp(options: { store: Store | null; origins?: string[]; re
     return c.json({ ok: true as const, accepted: parsed.data.events.length }, 202);
   });
 
+  if (options.daily !== undefined) {
+    app.route('/', createDailyRoutes({ store: options.daily }));
+  }
+  if (options.summary !== undefined) {
+    app.route('/', createSummaryApp({ store: options.summary }));
+  }
   if (options.reminders) {
     app.route('/', createReminderRoutes(options.reminders));
   }

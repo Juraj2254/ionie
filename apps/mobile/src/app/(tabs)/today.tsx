@@ -1,10 +1,8 @@
 import { DailyHome } from '@/features/daily/DailyHome';
+import { getAccessToken, getApiUrl } from '@/services/auth';
 
-/**
- * Today tab (H1 Home + B2–B5 daily loop).
- * Auth token / API wiring is injected by the Wave 1 integration shell; until then
- * DailyHome runs interactively with the deterministic @ionie/decisions rules.
- */
+/** Today tab (H1 Home + B2–B5 daily loop) wired to the shared auth session. */
 export default function TodayTabScreen() {
-  return <DailyHome />;
+  const token = getAccessToken();
+  return <DailyHome apiConfig={token ? { apiUrl: getApiUrl(), token } : null} />;
 }
