@@ -24,8 +24,8 @@ export interface QuickCheckInValues {
   kss?: number;
 }
 
-const DISMISS_DISTANCE_PX = 110;
-const DISMISS_VELOCITY = 0.75;
+const DISMISS_DISTANCE_PX = 100;
+const DISMISS_VELOCITY = 0.45;
 
 /**
  * P2 Quick Check-in sheet (motion-and-interactions.md §1 Rule 5 & §3):
@@ -67,12 +67,15 @@ export function QuickCheckInSheet({
     },
     onPanResponderRelease: (_evt, gesture) => {
       if (gesture.dy > DISMISS_DISTANCE_PX || gesture.vy > DISMISS_VELOCITY) {
+        if (reduced) {
+          onClose();
+          return;
+        }
+        const [x1, y1, x2, y2] = MOTION.EASE_DRAWER;
         dragY.set(
-          reduced
-            ? 0
-            : withTiming(420, { duration: MOTION.TIMING_MICRO_MS, easing: Easing.out(Easing.ease) }),
+          withTiming(460, { duration: MOTION.TIMING_MICRO_MS, easing: Easing.bezier(x1, y1, x2, y2) }),
         );
-        onClose();
+        setTimeout(onClose, MOTION.TIMING_MICRO_MS);
       } else {
         dragY.set(reduced ? 0 : withSpring(0, MOTION.SPRING_SHEET));
       }
