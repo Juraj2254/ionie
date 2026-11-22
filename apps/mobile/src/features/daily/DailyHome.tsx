@@ -568,7 +568,7 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: spacing.screenX,
-    paddingBottom: 96,
+    paddingBottom: 112,
     gap: 16,
     maxWidth: 480,
     width: '100%',

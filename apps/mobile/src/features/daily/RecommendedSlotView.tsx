@@ -1,11 +1,13 @@
 import type { RecommendationResponse } from '@ionie/contracts';
 import { MOTION, color, font, shape, spacing } from '@ionie/ui-tokens';
+import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import Animated, { FadeIn, ZoomIn, useReducedMotion } from 'react-native-reanimated';
+import Animated, { Easing, FadeIn, useReducedMotion } from 'react-native-reanimated';
 import { Button } from '@/components/Button';
 import { SlotRuleNotice } from './DailyEdgeBanners';
 import { EnergyArc } from './EnergyArc';
-import { formatBlockDisplay } from './date';
+import { downloadSlotIcs } from './calendar-ics';
+import { formatBlockDisplay, formatLocalDate } from './date';
 
 function formatAvg(value: number | null): string {
   return value === null ? '—' : value.toFixed(1);
@@ -28,15 +30,22 @@ export function RecommendedSlotView({
   onExtraCheckIn: () => void;
 }) {
   const reduced = useReducedMotion();
+  const [calendarSaved, setCalendarSaved] = useState(false);
+  const [x1, y1, x2, y2] = MOTION.EASE_OUT;
   const entering = reduced
     ? FadeIn.duration(MOTION.TIMING_REDUCED_MS)
-    : ZoomIn.springify()
-        .damping(MOTION.SPRING_CARD.damping)
-        .stiffness(MOTION.SPRING_CARD.stiffness)
-        .mass(MOTION.SPRING_CARD.mass);
+    : FadeIn.duration(MOTION.ENTER_MS).easing(Easing.bezier(x1, y1, x2, y2));
 
   const slotTitle = recommendation.slot === 'morning' ? 'Morning focus block' : 'Afternoon focus block';
   const blockText = formatBlockDisplay(recommendation.block);
+
+  const handleAddToCalendar = () => {
+    const ok = downloadSlotIcs({
+      localDate: formatLocalDate(),
+      block: recommendation.block,
+    });
+    if (ok) setCalendarSaved(true);
+  };
 
   return (
     <View style={styles.screen}>
@@ -84,6 +93,11 @@ export function RecommendedSlotView({
 
       <View style={styles.footer}>
         <Button label="Done" accent="barium" onPress={onDone} />
+        <Button
+          label={calendarSaved ? 'Calendar file saved' : 'Add to calendar'}
+          variant="secondary"
+          onPress={handleAddToCalendar}
+        />
         <Button label="+ Extra check-in" variant="secondary" onPress={onExtraCheckIn} />
       </View>
     </View>
@@ -219,7 +233,7 @@ const styles = StyleSheet.create({
     borderTopColor: color.stardust,
     paddingHorizontal: spacing.screenX,
     paddingTop: spacing.footerPadding,
-    paddingBottom: spacing.footerPadding,
+    paddingBottom: 96,
     gap: spacing.gap,
     maxWidth: 480,
     width: '100%',

@@ -13,6 +13,7 @@ Start here to find any document in this repository. Everything is English (langu
 | [product/screen-map.md](product/screen-map.md) | Complete screen and user-flow map (lanes A–F), core flow, edge-case recovery paths and bounded offline System One (Jev) candidates |
 | [product/duolingo-pattern-study.md](product/duolingo-pattern-study.md) | Measured Duolingo spacing, motion timings, interaction patterns and copy length, and how ionie maps them |
 | [product/motion-and-interactions.md](product/motion-and-interactions.md) | 10 iOS interaction rules evaluation, Reanimated 4 motion tokens, screen-by-screen choreography, Liquid Glass and Reduced Motion rules |
+| [product/expansion-roadmap.md](product/expansion-roadmap.md) | Post-pilot expansion plan: universal calendars (`.ics`, Google, Apple, Outlook) and iOS Home Screen Widget + Apple Screen Time "Energy Shield" |
 
 ## Build the app
 

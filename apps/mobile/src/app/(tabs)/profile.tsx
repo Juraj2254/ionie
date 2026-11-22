@@ -1,5 +1,6 @@
 import type { EnergyProfileResponse, UsageTracker, WeeklySummaryResponse } from '@ionie/contracts';
 import { color, font, shape, spacing } from '@ionie/ui-tokens';
+import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -139,12 +140,19 @@ export default function ProfileTabScreen() {
         ) : null}
 
         {view === 'profile' ? (
-          <EnergyProfileView
-            profile={profile}
-            onOpenWeekly={() => setView('weekly')}
-            onOpenFinalCheck={() => setView('final-check')}
-            onOpenPrivacy={() => setView('privacy')}
-          />
+          <View style={styles.profileStack}>
+            <EnergyProfileView
+              profile={profile}
+              onOpenWeekly={() => setView('weekly')}
+              onOpenFinalCheck={() => setView('final-check')}
+              onOpenPrivacy={() => setView('privacy')}
+            />
+            <Button
+              label="Reminders"
+              variant="secondary"
+              onPress={() => router.push('/(onboarding)/notifications')}
+            />
+          </View>
         ) : null}
 
         {view === 'weekly' && weeklySummary ? (
@@ -209,11 +217,14 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: spacing.screenX,
-    paddingBottom: 40,
+    paddingBottom: 112,
     gap: 20,
     maxWidth: 480,
     width: '100%',
     alignSelf: 'center',
+  },
+  profileStack: {
+    gap: spacing.gap,
   },
   errorCard: {
     backgroundColor: color.sodiumTint,

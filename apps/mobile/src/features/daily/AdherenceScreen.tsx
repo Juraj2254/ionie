@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     borderTopColor: color.stardust,
     paddingHorizontal: spacing.screenX,
     paddingTop: spacing.footerPadding,
-    paddingBottom: spacing.footerPadding,
+    paddingBottom: 96,
     gap: spacing.gap,
     maxWidth: 480,
     width: '100%',
