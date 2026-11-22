@@ -181,6 +181,9 @@ importers:
       '@ionie/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@ionie/decisions':
+        specifier: workspace:*
+        version: link:../../packages/decisions
       '@supabase/supabase-js':
         specifier: ^2.112.2
         version: 2.119.0
