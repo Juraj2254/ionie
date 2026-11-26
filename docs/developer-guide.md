@@ -11,7 +11,7 @@ How the ionie app is built and which rules keep it valid during the pilot study.
 | Platform | Expo SDK 58 app; participants use the web export, developers use Expo Go |
 | AI models | None in the app or recommendation runtime ([ADR 0008](architecture/decisions/0008-no-ai-model.md)); offline UX/CX evaluation with Jev is proposed only ([ADR 0011](architecture/decisions/0011-system-one-ux-evaluation.md)) |
 | Source of truth | [product/requirements.md](product/requirements.md) (FR1–FR12), then [product/pilot-study.md](product/pilot-study.md) |
-| Last reviewed | 2026-11-22 |
+| Last reviewed | 2026-11-26 |
 
 ## 1. Rules that constrain the code
 
@@ -97,8 +97,8 @@ Since 22 Nov 2026 every icon is a still of the ray-traced **glass slab logo** ([
 | Browser tab | `assets/favicon.png` → `favicon.ico` | `app.json` `web.favicon` |
 | iPhone "Add to Home Screen" | `public/apple-touch-icon.png` (180, opaque) and the `apple-mobile-web-app-*` tags | `public/index.html` |
 | Android "Add to Home screen" / install | `public/icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | `public/manifest.webmanifest` |
-| Landing | `apps/landing/public/icon.png`, `apple-touch-icon.png`, `og-image.png` | `apps/landing/public/index.html` |
-| Landing hero (live, WebGL 2) | `<div data-glass-logo>` → `public/assets/logo.js` + `logo.css`, built from `apps/landing/src/logo.tsx` and the vendored component in `apps/landing/src/components/` | `apps/landing/public/index.html` |
+| Landing | `apps/landing/public/icon.png`, `apple-touch-icon.png`, `og-image.png`, `screens/{slot,pattern,week}.webp` | `apps/landing/public/index.html` |
+| Landing hero & islands (live, WebGL 2) | `<div data-glass-logo>` + `[data-island="checkin-demo|reading-light|powder-light"]` → `public/assets/page.js` + `page.css` (built from `apps/landing/src/page.tsx` using vendored ReactDrops `glass-slab-logo` and Construct Design `GlowSlider`, `ReadingLight`, `PowderLight`). `public/assets/logo.js` + `logo.css` stays built from `src/logo.tsx` for `design/brand/logo/render.mjs` | `apps/landing/public/index.html`, `design/brand/logo/render.mjs` |
 
 `public/index.html` is the Expo web template (single output); keep `<div id="root">`. The shortcut opens standalone (no browser bar), which iOS also requires for Web Push. Icons do not animate on any platform.
 
@@ -200,7 +200,7 @@ If a bug appears only in the built app, switch the compiler off in `app.json` an
 | URL | Vercel project | Source |
 |---|---|---|
 | <https://app.ionie.io> | `ionie-app` | `apps/mobile` (web export) + `apps/backend` (`/api/*`) |
-| <https://ionie.io> (`www` redirects) | `ionie-landing` | `apps/landing/public` (the glass logo bundle in `public/assets/` is built locally and committed; Vercel runs no build) |
+| <https://ionie.io> (`www` redirects) | `ionie-landing` | `apps/landing/public` (one-pager HTML/CSS, WebP app screens, and esbuild-bundled `public/assets/{page,logo}.{js,css}` committed locally; Vercel runs no build) |
 
 A push to `main` deploys only the project whose files changed; docs-only commits deploy nothing (skip rules in [ADR 0006](architecture/decisions/0006-deployment.md)). When the app starts using a new folder, add it to the `ignoreCommand` paths in `apps/mobile/vercel.json`, or its changes will not deploy.
 
@@ -229,6 +229,8 @@ A commit that changes app behaviour without updating this guide is incomplete.
 ## Change log
 
 | Date | Change | Reason |
+|---|---|---|
+| 2026-11-26 | Replaced minimal placeholder landing with the full `ionie.io` one-pager (`apps/landing`): progressive-enhanced semantic HTML + `styles.css`, live WebGL 2 Glass Slab Logo hero with floating slot badge, Construct Design interactive islands (`GlowSlider` 1–7 live slot demo, `ReadingLight` atomic emission story, `PowderLight` WebGL sodium closing scene), optimised WebP app screens (`slot`, `pattern`, `week`), ionie bee mascot, and `Open ionie` CTAs to `https://app.ionie.io`. Bundled into committed `public/assets/page.{js,css}` while keeping `logo.{js,css}` intact for `design/brand/logo/render.mjs`. | Juraj requested the full branded one-pager landing page using Construct Design MCP and full ionie branding, with app CTAs and zero academic/research mentions |
 |---|---|---|
 | 2026-11-22 | Security audit fixes (low severity): enforced the consent gate on all research/health writes — `POST /api/me/check-ins`, `/tasks`, `/recommendations`, `/adherence`, `/final-feedback` — reusing `getOnboardingCounts().consentSaved`, and bound a client `localDate` to ±1 day of the server Zagreb date on `/tasks` and `/recommendations` so a participant cannot unlock the baseline or pre-write future rows. Added regression tests. | Cloudflare `security-audit` skill confirmed two research-record-integrity findings ahead of the 23 Nov pilot |
 | 2026-11-22 | Session lifecycle fixes & security hardening: cleared session and redirected to `/(onboarding)/email` after account deletion, sign-out, and `401` expiry across `index.tsx`, `profile.tsx`, and `DailyHome.tsx`; added server-derived onboarding resume on `/`; added security headers (`X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`) to `apps/mobile/vercel.json`; hardened `Host`/`X-Forwarded-Proto` handling in `vercel.ts` with simulation tests. | Juraj caught post-deletion stale-view bug and requested edge-case simulations + security audit |

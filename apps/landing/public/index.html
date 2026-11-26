@@ -2,62 +2,262 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ionie — find when you glow</title>
-  <meta name="description" content="ionie learns when your energy peaks and tells you when to do the day's hardest task.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ionie: plan your workday around your energy</title>
+  <meta name="description" content="Two 15-second energy check-ins a day. ionie maps your rhythm and recommends the best time slot for today's hardest task.">
   <meta name="theme-color" content="#fff8e7">
   <link rel="icon" href="/icon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:title" content="ionie — find when you glow">
-  <meta property="og:description" content="ionie learns when your energy peaks and tells you when to do the day's hardest task.">
+  <meta property="og:title" content="ionie: find when you glow">
+  <meta property="og:description" content="Two 15-second energy check-ins a day. ionie maps your rhythm and picks the best time slot for today's hardest task.">
   <meta property="og:image" content="https://ionie.io/og-image.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ionie.io">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/logo.css">
-  <link rel="modulepreload" href="/assets/logo.js">
-  <style>
-    :root {
-      --sodium: #ffb81c; --sodium-lip: #d98c00;
-      --carbon: #3b2817; --cosmic-latte: #fff8e7;
-      --font-display: 'Baloo 2', 'Nunito', system-ui, sans-serif;
-      --font-text: 'Nunito', system-ui, sans-serif;
-      --radius: 16px; --lip: 4px;
-    }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; }
-    body {
-      background: var(--cosmic-latte); color: var(--carbon);
-      font: 700 1.125rem/1.5 var(--font-text);
-      display: grid; place-items: center; padding: 2rem 1.5rem;
-    }
-    main { max-width: 36rem; text-align: center; }
-    .mark { width: min(100%, 520px); height: min(520px, 56svh); margin: 0 auto; }
-    h1 {
-      font: 800 clamp(2.5rem, 8vw, 4.5rem)/1.05 var(--font-display);
-      margin: 0 0 1rem; letter-spacing: -0.01em;
-    }
-    p { margin: 0 0 2rem; font-size: 1.25rem; }
-    .cta {
-      display: inline-block; min-height: 48px; padding: 0.875rem 2rem;
-      background: var(--sodium); color: var(--carbon);
-      font: 800 1.125rem/1.2 var(--font-text); text-decoration: none;
-      border-radius: var(--radius); box-shadow: 0 var(--lip) 0 var(--sodium-lip);
-      transition: transform 120ms ease, box-shadow 120ms ease;
-    }
-    .cta:hover { transform: translateY(-1px); box-shadow: 0 calc(var(--lip) + 1px) 0 var(--sodium-lip); }
-    .cta:active { transform: translateY(var(--lip)); box-shadow: 0 0 0 var(--sodium-lip); }
-    .cta:focus-visible { outline: 3px solid var(--carbon); outline-offset: 4px; }
-    @media (prefers-reduced-motion: reduce) { .cta { transition: none; } }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/page.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="modulepreload" href="/assets/page.js">
 </head>
 <body>
-  <main>
-    <div class="mark" data-glass-logo="/logo.svg" data-background="#fff8e7"></div>
-    <h1>Find when you glow.</h1>
-    <p>ionie learns when your energy peaks and tells you when to do the day's hardest task.</p>
-    <a class="cta" href="https://app.ionie.io">Open ionie</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="ionie home">
+        <img src="/icon.png" alt="" width="32" height="32">
+        <span>ionie</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#try">Try it</a>
+        <a href="#app">Inside the app</a>
+        <a href="#science">Energy levels</a>
+      </nav>
+      <a class="cta cta--compact" href="https://app.ionie.io">Open ionie</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Section 1: Hero -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">Workday planning by energy level</p>
+          <h1>Do your hardest work when your mind peaks.</h1>
+          <p class="hero-lead">Rate your mental and physical energy twice a day in 15 seconds. ionie maps your rhythm and picks one slot for today's main task.</p>
+          <div class="hero-actions">
+            <a class="cta" href="https://app.ionie.io">Open ionie</a>
+            <a class="text-link" href="#try">Try a check-in below</a>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-mark" data-glass-logo="/logo.svg" data-background="#fff8e7" data-slabs="40">
+            <img class="hero-mark-fallback" src="/icon.png" alt="ionie glass logo" width="400" height="400">
+          </div>
+          <div class="hero-float" aria-label="Example daily recommendation: 09:00 to 12:00 morning peak">
+            <span class="hero-float-dot" aria-hidden="true"></span>
+            <div>
+              <span class="hero-float-meta">Today's best slot · Morning peak</span>
+              <span class="hero-float-time">09:00 – 12:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Check-in Demo (Construct Design GlowSlider) -->
+    <section class="sheet-band" id="try" aria-labelledby="try-heading">
+      <div class="sheet">
+        <div class="section-head">
+          <h2 id="try-heading">Two quick <span class="nowrap">check-ins.</span> One clear slot.</h2>
+          <p>Drag both tiles to test ionie's rule. It compares your recent mornings and afternoons on a 1 to 7 scale, with no black-box AI.</p>
+        </div>
+
+        <div data-island="checkin-demo">
+          <div class="demo-fallback">
+            <span>Morning mind 6 / 7 · Afternoon mind 4 / 7</span>
+            <strong>09:00 – 12:00</strong>
+            <span>Based on your check-ins: morning mind averages 6.0 against 4.0 in the afternoon.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Inside the app -->
+    <section class="screens-section" id="app" aria-labelledby="app-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="app-heading">Built for 15 seconds, not 15 minutes.</h2>
+          <p>No complex boards or endless backlogs. ionie asks how charged you feel, picks one window for one task, and shows your week.</p>
+        </div>
+
+        <div class="screens-rail">
+          <article class="screen-item">
+            <div class="screen-shot">
+              <img src="/screens/slot.webp" alt="ionie screen recommending 09:00 to 12:00 for today's main task based on recent check-ins" width="720" height="1484" loading="lazy">
+            </div>
+            <div class="screen-caption">
+              <span class="screen-step">
+                <span class="screen-dot" style="background: var(--barium)" aria-hidden="true"></span>
+                01 · Daily slot
+              </span>
+              <h3>One window for today's task</h3>
+              <p>Name the single task that matters today. ionie matches it to your strongest window and shows the check-ins behind it.</p>
+            </div>
+          </article>
+
+          <article class="screen-item screen-item--lift">
+            <div class="screen-shot">
+              <img src="/screens/pattern.webp" alt="ionie energy profile showing average cognitive energy across the workday with a 10:00 peak" width="720" height="1484" loading="lazy">
+            </div>
+            <div class="screen-caption">
+              <span class="screen-step">
+                <span class="screen-dot" style="background: var(--potassium)" aria-hidden="true"></span>
+                02 · Your pattern
+              </span>
+              <h3>Your own energy curve</h3>
+              <p>See when your mind actually runs brightest across the day, built strictly from your own ratings rather than generic advice.</p>
+            </div>
+          </article>
+
+          <article class="screen-item">
+            <div class="screen-shot">
+              <img src="/screens/week.webp" alt="ionie weekly honeycomb summary showing morning and afternoon energy ratings across seven days" width="720" height="1484" loading="lazy">
+            </div>
+            <div class="screen-caption">
+              <span class="screen-step">
+                <span class="screen-dot" style="background: var(--sodium)" aria-hidden="true"></span>
+                03 · Weekly view
+              </span>
+              <h3>The week in one honeycomb</h3>
+              <p>Mornings on top, afternoons below. Spot your highest days and your quieter dips in a single glance.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="proof-bar">
+          <p>Free web app at app.ionie.io. Add it to your phone home screen in two taps, with no store download required.</p>
+          <a class="cta" href="https://app.ionie.io">Open ionie</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: The physics & emission palette (Construct Design ReadingLight) -->
+    <section class="science-section" id="science" aria-labelledby="science-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="science-heading">Every colour here is a real emission line.</h2>
+          <p>In physics, energy levels are real. Scroll the reading panel to see why ionie borrows its light from atoms and space missions.</p>
+        </div>
+
+        <div class="science-grid">
+          <div class="reading-shell" data-island="reading-light">
+            <div class="reading-fallback">
+              <p>Push an atom's electrons to a higher level and they fall back giving off one exact colour of light. Sodium burns yellow at 589 nanometres. Potassium burns lilac. Those two ions are what your brain moves every time you think. Most planners treat every hour as equal. ionie reads when your mind peaks and saves your hardest task for that light.</p>
+            </div>
+          </div>
+
+          <div>
+            <ul class="spectrum-list">
+              <li class="spectrum-item">
+                <span class="spectrum-swatch" style="background: var(--sodium)" aria-hidden="true"></span>
+                <div>
+                  <p class="spectrum-title"><strong>Sodium</strong><span>589 nm · #FFB81C</span></p>
+                  <p>The yellow laser astronomers fire 90 km up to make an artificial guide star. The colour of your peak glow.</p>
+                </div>
+              </li>
+              <li class="spectrum-item">
+                <span class="spectrum-swatch" style="background: var(--xenon)" aria-hidden="true"></span>
+                <div>
+                  <p class="spectrum-title"><strong>Xenon</strong><span>Ion beam · #1670D4</span></p>
+                  <p>NASA Dawn's blue ion thruster. Slow, steady push over short-lived bursts.</p>
+                </div>
+              </li>
+              <li class="spectrum-item">
+                <span class="spectrum-swatch" style="background: var(--potassium)" aria-hidden="true"></span>
+                <div>
+                  <p class="spectrum-title"><strong>Potassium</strong><span>Lilac flame · #8550F2</span></p>
+                  <p>Paired with sodium across every firing neuron. Marks your personal pattern and weekly view.</p>
+                </div>
+              </li>
+              <li class="spectrum-item">
+                <span class="spectrum-swatch" style="background: var(--barium)" aria-hidden="true"></span>
+                <div>
+                  <p class="spectrum-title"><strong>Barium</strong><span>Apple green · #2FA84A</span></p>
+                  <p>Green emission flame. Used for your recommended slot and for finishing today's main task.</p>
+                </div>
+              </li>
+              <li class="spectrum-item">
+                <span class="spectrum-swatch" style="background: var(--cosmic-latte)" aria-hidden="true"></span>
+                <div>
+                  <p class="spectrum-title"><strong>Cosmic Latte</strong><span>Universe avg · #FFF8E7</span></p>
+                  <p>The average colour of light across 200,000 galaxies. Calm, warm ground behind every screen.</p>
+                </div>
+              </li>
+            </ul>
+            <p class="science-note">Low energy is never red and never shamed. Quieter hours belong to lighter work, and that is the point.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Closing Scene (Construct Design PowderLight) -->
+    <section class="closing" id="start" aria-labelledby="closing-heading">
+      <div class="closing-bg" data-island="powder-light" aria-hidden="true"></div>
+      <div class="closing-scrim" aria-hidden="true"></div>
+
+      <div class="wrap closing-inner">
+        <div class="closing-stage">
+          <svg class="closing-bee" viewBox="-130 -140 260 260" role="img" aria-label="ionie bee mascot">
+            <defs>
+              <clipPath id="bee-body-clip"><rect x="-70" y="-42" width="140" height="84" rx="42" /></clipPath>
+              <radialGradient id="bee-halo">
+                <stop offset="0%" stop-color="#ffb81c" stop-opacity="0.38" />
+                <stop offset="100%" stop-color="#ffb81c" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="0" cy="-10" r="112" fill="url(#bee-halo)" />
+            <rect x="-40" y="-92" width="34" height="58" rx="17" fill="#c4dcfb" transform="rotate(-25 -23 -38)" />
+            <rect x="-14" y="-96" width="34" height="62" rx="17" fill="#dcebff" transform="rotate(10 3 -38)" />
+            <rect x="-70" y="-42" width="140" height="84" rx="42" fill="#ffb81c" />
+            <g clip-path="url(#bee-body-clip)">
+              <rect x="-46" y="-50" width="17" height="100" rx="8" fill="#3b2817" />
+              <rect x="-18" y="-50" width="17" height="100" rx="8" fill="#3b2817" />
+            </g>
+            <path d="M40 -38 L48 -64" stroke="#3b2817" stroke-width="6" stroke-linecap="round" />
+            <circle cx="48" cy="-66" r="7" fill="#3b2817" />
+            <path d="M56 -34 L70 -56" stroke="#3b2817" stroke-width="6" stroke-linecap="round" />
+            <circle cx="71" cy="-58" r="7" fill="#3b2817" />
+            <rect x="26" y="-24" width="17" height="26" rx="8.5" fill="#ffffff" />
+            <rect x="48" y="-24" width="17" height="26" rx="8.5" fill="#ffffff" />
+            <rect x="31" y="-21" width="9" height="13" rx="4.5" fill="#3b2817" />
+            <circle cx="37" cy="-17" r="2" fill="#ffffff" />
+            <rect x="53" y="-21" width="9" height="13" rx="4.5" fill="#3b2817" />
+            <circle cx="59" cy="-17" r="2" fill="#ffffff" />
+            <path d="M38 13 Q46 20 54 13" fill="none" stroke="#3b2817" stroke-width="4" stroke-linecap="round" />
+          </svg>
+
+          <h2 id="closing-heading">Find when you glow.</h2>
+          <p>Open ionie in your browser and log your first 15-second check-in. Works on iPhone, Android, and desktop.</p>
+          <a class="cta cta--on-dark" href="https://app.ionie.io">Open ionie</a>
+        </div>
+
+        <footer class="footer">
+          <div class="footer-left">
+            <strong>ionie</strong>
+            <span>Workday planning by energy level</span>
+          </div>
+          <div class="footer-links">
+            <a href="https://app.ionie.io">app.ionie.io</a>
+            <a href="mailto:hello@ionie.io">hello@ionie.io</a>
+          </div>
+        </footer>
+      </div>
+    </section>
   </main>
-  <script type="module" src="/assets/logo.js"></script>
+
+  <script type="module" src="/assets/page.js"></script>
 </body>
 </html>
