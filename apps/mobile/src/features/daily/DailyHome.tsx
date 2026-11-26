@@ -8,11 +8,12 @@ import type {
   UsageTracker,
 } from '@ionie/contracts';
 import { asksKss, recommendSlot, showsRecommendations } from '@ionie/decisions';
-import { color, font, shape, spacing } from '@ionie/ui-tokens';
+import { color, font, spacing } from '@ionie/ui-tokens';
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { Button } from '@/components/Button';
 import { Skeleton } from '@/components/Skeleton';
 import { UndoToast } from '@/components/UndoToast';
@@ -73,6 +74,27 @@ function createLocalPreviewState(studyDay: number): TodayStateResponse {
     recommendation: sampleRec,
     needsFinalCheck: studyDay >= 17,
   };
+}
+
+function SlotHeroGlow() {
+  return (
+    <Svg
+      accessibilityElementsHidden
+      pointerEvents="none"
+      style={StyleSheet.absoluteFill}
+      viewBox="0 0 360 220"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <Defs>
+        <RadialGradient id="slotSodium" cx="85%" cy="18%" r="65%">
+          <Stop offset="0%" stopColor={color.sodium} stopOpacity="0.24" />
+          <Stop offset="100%" stopColor={color.carbonDeep} stopOpacity="0" />
+        </RadialGradient>
+      </Defs>
+      <Rect width="360" height="220" fill={color.carbonDeep} />
+      <Rect width="360" height="220" fill="url(#slotSodium)" />
+    </Svg>
+  );
 }
 
 /**
@@ -491,20 +513,25 @@ export function DailyHome({
             }}
             style={styles.arcCard}
           >
+            <SlotHeroGlow />
             <View style={styles.arcHeader}>
-              <Text style={styles.arcEyebrow}>Best focus slot</Text>
-              <Text style={styles.arcExpand}>Details →</Text>
+              <View style={styles.arcTagRow}>
+                <View accessibilityElementsHidden style={styles.arcLiveDot} />
+                <Text style={styles.arcEyebrow}>Best focus slot</Text>
+              </View>
+              <Text style={styles.arcExpand}>Details ›</Text>
             </View>
             <Text style={styles.arcTime}>{slotBlockDisplay}</Text>
-            <EnergyArc peakSlot={state.recommendation?.slot ?? 'morning'} />
+            <EnergyArc peakSlot={state.recommendation?.slot ?? 'morning'} theme="dark" />
             <Text style={styles.arcHint}>
               {state.recommendation?.explanation ?? 'Tap to view your personalised focus slot.'}
             </Text>
           </Pressable>
         ) : (
           <View style={styles.arcCard}>
+            <SlotHeroGlow />
             <Text style={styles.arcEyebrow}>Learning your rhythm</Text>
-            <EnergyArc peakSlot={null} />
+            <EnergyArc peakSlot={null} theme="dark" />
             <Text style={styles.arcHint}>
               Log your morning and afternoon energy for a few days. Your daily focus slot unlocks soon.
             </Text>
@@ -520,7 +547,10 @@ export function DailyHome({
               }
               style={[styles.focusTile, styles.focusTileLocked]}
             >
-              <Text style={styles.focusEyebrow}>Today&apos;s focus</Text>
+              <View style={styles.focusHeaderRow}>
+                <View accessibilityElementsHidden style={styles.focusDot} />
+                <Text style={styles.focusEyebrow}>Today&apos;s focus</Text>
+              </View>
               <Text style={styles.focusTitle}>
                 {state.taskTitle ?? 'Skipped for today'}
               </Text>
@@ -532,8 +562,14 @@ export function DailyHome({
               onPress={() => setView('task')}
               style={styles.focusTile}
             >
-              <Text style={styles.focusEyebrow}>Today&apos;s focus</Text>
-              <Text style={styles.focusTitle}>Pick your one main task</Text>
+              <View style={styles.focusHeaderRow}>
+                <View accessibilityElementsHidden style={styles.focusDot} />
+                <Text style={styles.focusEyebrow}>Today&apos;s focus</Text>
+              </View>
+              <View style={styles.focusActionRow}>
+                <Text style={styles.focusTitle}>Pick your one main task</Text>
+                <Text accessibilityElementsHidden style={styles.focusChevron}>›</Text>
+              </View>
             </Pressable>
           )
         ) : null}
@@ -567,6 +603,32 @@ export function DailyHome({
   );
 }
 
+const cardShadow = Platform.select({
+  ios: {
+    shadowColor: color.carbon,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.08,
+    shadowRadius: 16,
+  },
+  android: { elevation: 2 },
+  default: {
+    boxShadow: '0 6px 20px rgba(59, 40, 23, 0.07)',
+  },
+});
+
+const heroShadow = Platform.select({
+  ios: {
+    shadowColor: color.carbon,
+    shadowOffset: { width: 0, height: 14 },
+    shadowOpacity: 0.2,
+    shadowRadius: 28,
+  },
+  android: { elevation: 6 },
+  default: {
+    boxShadow: '0 18px 40px rgba(59, 40, 23, 0.18)',
+  },
+});
+
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
@@ -575,7 +637,7 @@ const styles = StyleSheet.create({
   content: {
     padding: spacing.screenX,
     paddingBottom: 112,
-    gap: 16,
+    gap: 18,
     maxWidth: 480,
     width: '100%',
     alignSelf: 'center',
@@ -587,12 +649,13 @@ const styles = StyleSheet.create({
     gap: spacing.gap,
   },
   heroText: {
-    gap: 4,
+    gap: 2,
   },
   heading: {
     fontFamily: font.display,
-    fontSize: 32,
+    fontSize: 34,
     lineHeight: 38,
+    letterSpacing: -0.4,
     color: color.carbon,
   },
   dayBadge: {
@@ -609,14 +672,15 @@ const styles = StyleSheet.create({
   statusPill: {
     flex: 1,
     minHeight: 44,
-    borderRadius: shape.optionRadius,
+    borderRadius: 14,
     borderCurve: 'continuous',
-    borderWidth: 2,
+    borderWidth: 1.5,
     borderColor: color.stardust,
     backgroundColor: color.white,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 12,
+    ...cardShadow,
   },
   statusPillDone: {
     backgroundColor: color.bariumTint,
@@ -633,18 +697,16 @@ const styles = StyleSheet.create({
   },
   promptCard: {
     backgroundColor: color.xenonTint,
-    borderRadius: shape.radius,
+    borderRadius: 20,
     borderCurve: 'continuous',
-    borderWidth: 2,
+    borderWidth: 1.5,
     borderColor: color.xenon,
     padding: spacing.screenX,
     gap: 6,
   },
   promptEyebrow: {
     fontFamily: font.textBold,
-    fontSize: 12,
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
+    fontSize: 13,
     color: color.xenonLip,
   },
   promptTitle: {
@@ -659,70 +721,107 @@ const styles = StyleSheet.create({
     color: color.xenonLip,
   },
   arcCard: {
-    backgroundColor: color.white,
-    borderRadius: shape.radius,
+    position: 'relative',
+    overflow: 'hidden',
+    backgroundColor: color.carbonDeep,
+    borderRadius: 26,
     borderCurve: 'continuous',
-    borderWidth: 2,
-    borderColor: color.stardust,
-    padding: 18,
-    gap: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 248, 231, 0.12)',
+    padding: 20,
+    gap: 14,
+    ...heroShadow,
   },
   arcHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
+  arcTagRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  arcLiveDot: {
+    width: 9,
+    height: 9,
+    borderRadius: 5,
+    backgroundColor: color.barium,
+  },
   arcEyebrow: {
     fontFamily: font.textBold,
-    fontSize: 13,
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
-    color: color.regolith,
+    fontSize: 14,
+    color: color.sand,
   },
   arcExpand: {
     fontFamily: font.textBold,
     fontSize: 14,
-    color: color.xenon,
+    color: color.sodium,
   },
   arcTime: {
     fontFamily: font.display,
-    fontSize: 30,
-    lineHeight: 36,
-    color: color.carbon,
+    fontSize: 38,
+    lineHeight: 42,
+    letterSpacing: -0.5,
+    color: color.cosmicLatte,
     fontVariant: ['tabular-nums'],
   },
   arcHint: {
     fontFamily: font.text,
     fontSize: 14,
     lineHeight: 20,
-    color: color.regolith,
+    color: color.sand,
   },
   focusTile: {
-    minHeight: 62,
+    minHeight: 64,
     backgroundColor: color.white,
-    borderRadius: shape.optionRadius,
+    borderRadius: 18,
     borderCurve: 'continuous',
-    borderWidth: 2,
+    borderWidth: 1.5,
     borderColor: color.stardust,
     paddingHorizontal: spacing.screenX,
     paddingVertical: 14,
     gap: 4,
+    ...cardShadow,
   },
   focusTileLocked: {
-    backgroundColor: color.cosmicLatte,
+    backgroundColor: color.white,
+    borderColor: color.bariumTint,
+  },
+  focusHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+  },
+  focusDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: color.barium,
   },
   focusEyebrow: {
     fontFamily: font.textBold,
-    fontSize: 12,
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
+    fontSize: 13,
     color: color.regolith,
+  },
+  focusActionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
   },
   focusTitle: {
     fontFamily: font.textBold,
     fontSize: 17,
     lineHeight: 23,
     color: color.carbon,
+    flex: 1,
+  },
+  focusChevron: {
+    fontFamily: font.displayBold,
+    fontSize: 22,
+    lineHeight: 24,
+    color: color.regolith,
   },
   actions: {
     gap: spacing.gap,

@@ -54,7 +54,7 @@ export function CheckInScreen({
     <View style={styles.screen}>
       <View style={styles.topBar}>
         <Pressable accessibilityRole="button" accessibilityLabel="Back to Today" onPress={onBack} style={styles.backButton}>
-          <Text style={styles.backText}>←</Text>
+          <Text accessibilityElementsHidden style={styles.backText}>‹</Text>
         </Pressable>
         <Text accessibilityRole="header" style={styles.screenTitle}>Energy check-in</Text>
         <View style={styles.topBarSpacer} />
@@ -79,7 +79,7 @@ export function CheckInScreen({
 
       {outcome === 'saved' ? (
         <FeedbackPanel
-          headline="Saved!"
+          headline="Saved"
           message={windowNotice ? 'Added to your energy log.' : undefined}
           actionLabel="Continue"
           tone="success"
@@ -135,9 +135,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   backText: {
-    fontFamily: font.textBold,
-    fontSize: 20,
+    fontFamily: font.displayBold,
+    fontSize: 26,
+    lineHeight: 28,
     color: color.carbon,
+    marginTop: -2,
   },
   screenTitle: {
     fontFamily: font.displayBold,

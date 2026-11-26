@@ -15,8 +15,14 @@ export const color = {
   strontium: '#d93a31', strontiumLip: '#a82820', strontiumTint: '#ffe1de',
   /** All text, instead of black. */
   carbon: '#3b2817',
-  /** Secondary text. */
+  /** Deep warm dark surface for luminous hero cards (mirrors ionie.io). */
+  carbonDeep: '#23170d',
+  /** Elevated dark card surface on carbonDeep. */
+  carbonCard: '#2e1f13',
+  /** Secondary text on light grounds. */
   regolith: '#76603f',
+  /** Secondary text on carbonDeep/carbonCard (WCAG AA > 9:1). */
+  sand: '#dfd0ba',
   /** Borders and rules. */
   stardust: '#f0e4c8',
   /** Disabled button surface (no lip, duolingo-pattern-study.md). */

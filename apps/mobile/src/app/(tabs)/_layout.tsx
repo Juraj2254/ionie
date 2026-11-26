@@ -49,14 +49,14 @@ export default function TabsLayout() {
           bottom: 14,
           maxWidth: 340,
           alignSelf: 'center',
-          height: 64,
-          borderRadius: 32,
+          height: 68,
+          borderRadius: 34,
           borderCurve: 'continuous',
           backgroundColor: 'rgba(255, 253, 246, 0.94)',
           borderTopWidth: 1,
           borderWidth: 1,
           borderColor: 'rgba(240, 228, 200, 0.95)',
-          paddingBottom: 6,
+          paddingBottom: 8,
           paddingTop: 6,
           ...Platform.select({
             ios: {
@@ -75,7 +75,8 @@ export default function TabsLayout() {
         tabBarLabelStyle: {
           fontFamily: font.textBold,
           fontSize: 12,
-          letterSpacing: 0.2,
+          lineHeight: 16,
+          letterSpacing: 0.1,
         },
       }}
     >

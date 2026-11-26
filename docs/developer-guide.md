@@ -104,9 +104,9 @@ Since 22 Nov 2026 every icon is a still of the ray-traced **glass slab logo** ([
 
 Components in `apps/mobile/src/components/`:
 
-- `EnergyScale`: 1–7 radio group (`checked` state), wrapping 44 pt targets for 200% text, `tabular-nums`, haptic tick on native, and `SPRING_SNAPPY` halo scale.
-- `Button`: 50 px height, 16 px squircle radius, static 4 px lip layer with 100 ms face press, disabled `#efe6d2` with no lip, primary/secondary variants, and WCAG AA contrast (`bariumLip` face for white text).
-- `SetupProgress`: single 16 px pill plus tabular text counter for 10 real units; static and `accessible` as one `progressbar`.
+- `EnergyScale`: luminous Deep Carbon (`#23170d`) 1–7 glow tile mirroring `ionie.io`'s Construct Design `GlowSlider` language, with discrete 44 pt radio targets (`checked` state), wrapping at 200% text, tabular display readout (`X / 7`), Sodium fill bar, haptic tick on native, and `SPRING_SNAPPY` halo scale.
+- `Button`: 50 px height, 16 px squircle radius, sentence-case labels, static 4 px lip layer with 100 ms face press, disabled `#efe6d2` with no lip, primary/secondary variants, and WCAG AA contrast (`bariumLip` face for white text).
+- `SetupProgress`: sleek 10 px pill plus tabular text counter for 10 real units; static and `accessible` as one `progressbar`.
 - `OptionRow`: 62 px row, 12 px squircle radius, static 4 px lip, `checked` radio state, and explicit check mark.
 - `FeedbackPanel`: bottom confirmation panel (`P5`) with `PANEL_IN` overshoot and alert announcement.
 - `UndoToast`: floating undo bar (`P4`) with a 5 s timer that pauses when a screen reader is active.
@@ -229,6 +229,8 @@ A commit that changes app behaviour without updating this guide is incomplete.
 ## Change log
 
 | Date | Change | Reason |
+|---|---|---|
+| 2026-11-26 | Visual unification & Construct Design craft pass on `apps/mobile` (`app.ionie.io`) and `packages/ui-tokens`: added `carbonDeep` (`#23170d`), `carbonCard` (`#2e1f13`), and `sand` (`#dfd0ba`) tokens; upgraded `OnboardingShell` sign-in hero, `DailyHome` Best Focus Slot + dark-theme `EnergyArc`, `RecommendedSlotView`, `EnergyProfileView`, and `EnergyScale` into luminous Deep Carbon focal surfaces with Sodium/Potassium bars and tabular display typography matching `ionie.io`; switched `Button` labels to sentence case; refined `SetupProgress` and `WeeklyHoneycombView`; unified circular `‹` back buttons; fixed `Today` tab label descender clipping (`lineHeight: 16`). | Juraj asked to apply the new Construct Design visual craft from `ionie.io` to the app as well |
 |---|---|---|
 | 2026-11-26 | Replaced minimal placeholder landing with the full `ionie.io` one-pager (`apps/landing`): progressive-enhanced semantic HTML + `styles.css`, live WebGL 2 Glass Slab Logo hero with floating slot badge, Construct Design interactive islands (`GlowSlider` 1–7 live slot demo, `ReadingLight` atomic emission story, `PowderLight` WebGL sodium closing scene), optimised WebP app screens (`slot`, `pattern`, `week`), ionie bee mascot, and `Open ionie` CTAs to `https://app.ionie.io`. Bundled into committed `public/assets/page.{js,css}` while keeping `logo.{js,css}` intact for `design/brand/logo/render.mjs`. | Juraj requested the full branded one-pager landing page using Construct Design MCP and full ionie branding, with app CTAs and zero academic/research mentions |
 |---|---|---|

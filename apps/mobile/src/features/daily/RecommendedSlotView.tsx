@@ -1,7 +1,7 @@
 import type { RecommendationResponse } from '@ionie/contracts';
 import { MOTION, color, font, shape, spacing } from '@ionie/ui-tokens';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View, type DimensionValue } from 'react-native';
 import Animated, { Easing, FadeIn, useReducedMotion } from 'react-native-reanimated';
 import { Button } from '@/components/Button';
 import { SlotRuleNotice } from './DailyEdgeBanners';
@@ -10,13 +10,19 @@ import { downloadSlotIcs } from './calendar-ics';
 import { formatBlockDisplay, formatLocalDate } from './date';
 
 function formatAvg(value: number | null): string {
-  return value === null ? '—' : value.toFixed(1);
+  return value === null ? '–' : value.toFixed(1);
+}
+
+function barWidth(value: number | null): DimensionValue {
+  if (value === null) return '0%';
+  const pct = Math.max(10, Math.min(100, Math.round((value / 7) * 100)));
+  return `${pct}%`;
 }
 
 /**
  * B5 Recommended slot view (FR5, ADR 0008, P3 card expansion):
- * Expands from Home's Energy Arc card with SPRING_CARD (or 140 ms fade under Reduced Motion).
- * Shows the deterministic slot block, "Based on..." explanation, and E4 tie/<2 notice.
+ * Luminous Deep Carbon slot card matching ionie.io's recommended-slot panel,
+ * with inline Morning/Afternoon comparison bars, deterministic explanation, and local .ics export.
  */
 export function RecommendedSlotView({
   recommendation,
@@ -51,7 +57,7 @@ export function RecommendedSlotView({
     <View style={styles.screen}>
       <View style={styles.topBar}>
         <Pressable accessibilityRole="button" accessibilityLabel="Back to Today" onPress={onDone} style={styles.backButton}>
-          <Text style={styles.backText}>←</Text>
+          <Text accessibilityElementsHidden style={styles.backText}>‹</Text>
         </Pressable>
         <Text accessibilityRole="header" style={styles.screenTitle}>Recommended slot</Text>
         <View style={styles.topBarSpacer} />
@@ -59,7 +65,10 @@ export function RecommendedSlotView({
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Animated.View entering={entering} style={styles.heroCard}>
-          <Text style={styles.slotLabel}>{slotTitle}</Text>
+          <View style={styles.slotHeaderRow}>
+            <View accessibilityElementsHidden style={styles.slotDot} />
+            <Text style={styles.slotLabel}>{slotTitle}</Text>
+          </View>
           <Text style={styles.blockTime}>{blockText}</Text>
           {taskTitle ? (
             <View style={styles.taskPill}>
@@ -67,26 +76,30 @@ export function RecommendedSlotView({
               <Text style={styles.taskPillText}>{taskTitle}</Text>
             </View>
           ) : null}
-          <EnergyArc peakSlot={recommendation.slot} />
+          <EnergyArc peakSlot={recommendation.slot} theme="dark" />
           <Text style={styles.explanation}>{recommendation.explanation}</Text>
-        </Animated.View>
 
-        <View style={styles.averagesRow}>
-          <View style={styles.avgCard}>
-            <Text style={styles.avgLabel}>Morning avg</Text>
-            <Text style={styles.avgValue}>{formatAvg(recommendation.morningAvg)}</Text>
-            <Text style={styles.avgCount}>
-              {recommendation.morningCount} {recommendation.morningCount === 1 ? 'entry' : 'entries'}
-            </Text>
+          <View style={styles.barsSection}>
+            <View style={styles.barRow}>
+              <Text style={styles.barName}>Morning</Text>
+              <View accessibilityElementsHidden style={styles.barTrack}>
+                <View style={[styles.barFillMorning, { width: barWidth(recommendation.morningAvg) }]} />
+              </View>
+              <Text style={styles.barValue}>
+                {formatAvg(recommendation.morningAvg)} ({recommendation.morningCount})
+              </Text>
+            </View>
+            <View style={styles.barRow}>
+              <Text style={styles.barName}>Afternoon</Text>
+              <View accessibilityElementsHidden style={styles.barTrack}>
+                <View style={[styles.barFillAfternoon, { width: barWidth(recommendation.afternoonAvg) }]} />
+              </View>
+              <Text style={styles.barValue}>
+                {formatAvg(recommendation.afternoonAvg)} ({recommendation.afternoonCount})
+              </Text>
+            </View>
           </View>
-          <View style={styles.avgCard}>
-            <Text style={styles.avgLabel}>Afternoon avg</Text>
-            <Text style={styles.avgValue}>{formatAvg(recommendation.afternoonAvg)}</Text>
-            <Text style={styles.avgCount}>
-              {recommendation.afternoonCount} {recommendation.afternoonCount === 1 ? 'entry' : 'entries'}
-            </Text>
-          </View>
-        </View>
+        </Animated.View>
 
         <SlotRuleNotice ruleId={recommendation.ruleId} />
       </ScrollView>
@@ -98,11 +111,24 @@ export function RecommendedSlotView({
           variant="secondary"
           onPress={handleAddToCalendar}
         />
-        <Button label="+ Extra check-in" variant="secondary" onPress={onExtraCheckIn} />
+        <Button label="Extra check-in" variant="secondary" onPress={onExtraCheckIn} />
       </View>
     </View>
   );
 }
+
+const cardShadow = Platform.select({
+  ios: {
+    shadowColor: color.carbon,
+    shadowOffset: { width: 0, height: 14 },
+    shadowOpacity: 0.2,
+    shadowRadius: 28,
+  },
+  android: { elevation: 6 },
+  default: {
+    boxShadow: '0 18px 40px rgba(59, 40, 23, 0.18)',
+  },
+});
 
 const styles = StyleSheet.create({
   screen: {
@@ -122,15 +148,17 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     borderCurve: 'continuous',
     backgroundColor: color.white,
-    borderWidth: 1.5,
+    borderWidth: 1,
     borderColor: color.stardust,
     alignItems: 'center',
     justifyContent: 'center',
   },
   backText: {
-    fontFamily: font.textBold,
-    fontSize: 20,
+    fontFamily: font.displayBold,
+    fontSize: 26,
+    lineHeight: 28,
     color: color.carbon,
+    marginTop: -2,
   },
   screenTitle: {
     fontFamily: font.displayBold,
@@ -149,87 +177,110 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   heroCard: {
-    backgroundColor: color.white,
-    borderRadius: shape.radius,
+    backgroundColor: color.carbonDeep,
+    borderRadius: 26,
     borderCurve: 'continuous',
-    borderWidth: 2,
-    borderColor: color.stardust,
-    padding: 20,
-    gap: 14,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 248, 231, 0.12)',
+    padding: 22,
+    gap: 16,
+    ...cardShadow,
+  },
+  slotHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  slotDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: color.barium,
   },
   slotLabel: {
     fontFamily: font.textBold,
     fontSize: 15,
-    color: color.regolith,
+    color: color.sand,
   },
   blockTime: {
     fontFamily: font.display,
-    fontSize: 34,
-    lineHeight: 40,
-    color: color.carbon,
+    fontSize: 40,
+    lineHeight: 44,
+    letterSpacing: -0.5,
+    color: color.cosmicLatte,
     fontVariant: ['tabular-nums'],
   },
   taskPill: {
-    backgroundColor: color.sodiumTint,
+    backgroundColor: color.carbonCard,
     borderRadius: shape.optionRadius,
     borderCurve: 'continuous',
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 248, 231, 0.12)',
+    paddingHorizontal: 14,
+    paddingVertical: 11,
     gap: 2,
   },
   taskPillLabel: {
     fontFamily: font.textBold,
     fontSize: 12,
-    color: color.regolith,
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
+    color: color.sand,
   },
   taskPillText: {
     fontFamily: font.textBold,
     fontSize: 16,
     lineHeight: 22,
-    color: color.carbon,
+    color: color.cosmicLatte,
   },
   explanation: {
     fontFamily: font.text,
     fontSize: 15,
     lineHeight: 22,
-    color: color.carbon,
+    color: color.sand,
   },
-  averagesRow: {
+  barsSection: {
+    gap: 10,
+    paddingTop: 14,
+    borderTopWidth: 1,
+    borderTopColor: 'rgba(255, 248, 231, 0.14)',
+  },
+  barRow: {
     flexDirection: 'row',
-    gap: spacing.gap,
+    alignItems: 'center',
+    gap: 10,
   },
-  avgCard: {
-    flex: 1,
-    backgroundColor: color.white,
-    borderRadius: shape.radius,
-    borderCurve: 'continuous',
-    borderWidth: 2,
-    borderColor: color.stardust,
-    padding: 14,
-    gap: 4,
-  },
-  avgLabel: {
+  barName: {
+    width: 72,
     fontFamily: font.textBold,
     fontSize: 13,
-    color: color.regolith,
+    color: color.sand,
   },
-  avgValue: {
-    fontFamily: font.displayBold,
-    fontSize: 28,
-    lineHeight: 34,
-    color: color.carbon,
-    fontVariant: ['tabular-nums'],
+  barTrack: {
+    flex: 1,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: 'rgba(255, 248, 231, 0.12)',
+    overflow: 'hidden',
   },
-  avgCount: {
-    fontFamily: font.text,
+  barFillMorning: {
+    height: '100%',
+    borderRadius: 5,
+    backgroundColor: color.sodium,
+  },
+  barFillAfternoon: {
+    height: '100%',
+    borderRadius: 5,
+    backgroundColor: color.potassium,
+  },
+  barValue: {
+    minWidth: 58,
+    textAlign: 'right',
+    fontFamily: font.textBold,
     fontSize: 13,
-    color: color.regolith,
+    color: color.cosmicLatte,
     fontVariant: ['tabular-nums'],
   },
   footer: {
-    borderTopWidth: 2,
+    borderTopWidth: 1,
     borderTopColor: color.stardust,
     paddingHorizontal: spacing.screenX,
     paddingTop: spacing.footerPadding,

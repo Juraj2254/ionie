@@ -116,10 +116,9 @@ const styles = StyleSheet.create({
   },
   label: {
     fontFamily: font.textBold,
-    fontSize: 15,
-    lineHeight: 18,
-    letterSpacing: 0.8,
-    textTransform: 'uppercase',
+    fontSize: 16,
+    lineHeight: 20,
+    letterSpacing: -0.1,
     textAlign: 'center',
   },
 });

@@ -11,6 +11,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { SetupProgress } from '@/components/SetupProgress';
 import { BeeMascot } from '@/features/daily/BeeMascot';
 
@@ -49,12 +50,39 @@ function GlassBackButton({ onPress }: { onPress: () => void }) {
   );
 }
 
+function HeroGlowBackdrop() {
+  return (
+    <Svg
+      accessibilityElementsHidden
+      pointerEvents="none"
+      style={StyleSheet.absoluteFill}
+      viewBox="0 0 360 280"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <Defs>
+        <RadialGradient id="heroSodiumGlow" cx="50%" cy="22%" r="68%">
+          <Stop offset="0%" stopColor={color.sodium} stopOpacity="0.32" />
+          <Stop offset="55%" stopColor={color.sodium} stopOpacity="0.08" />
+          <Stop offset="100%" stopColor={color.carbonDeep} stopOpacity="0" />
+        </RadialGradient>
+        <RadialGradient id="heroXenonGlow" cx="88%" cy="88%" r="55%">
+          <Stop offset="0%" stopColor={color.xenon} stopOpacity="0.22" />
+          <Stop offset="100%" stopColor={color.carbonDeep} stopOpacity="0" />
+        </RadialGradient>
+      </Defs>
+      <Rect width="360" height="280" fill={color.carbonDeep} />
+      <Rect width="360" height="280" fill="url(#heroSodiumGlow)" />
+      <Rect width="360" height="280" fill="url(#heroXenonGlow)" />
+    </Svg>
+  );
+}
+
 /**
- * Shared layout shell for onboarding screens (duolingo-pattern-study.md §2,
- * onboarding-research-flow.md §4, emil-design-eng):
- * - Intro (`hero`): soft xenon sky card with centred 140 px bee + balanced hero title.
- * - Question screens: 96 px bee beside a speech bubble with tail + crisp footer.
- * - Tactile glass back button (`scale(0.95)` on press), static `SetupProgress` pill.
+ * Shared layout shell for onboarding screens:
+ * - Intro (`hero`): warm Deep Carbon stage with soft sodium emission light, centered bee,
+ *   Cosmic Latte display heading and crisp sub-line (mirrors ionie.io's luminous craft).
+ * - Question screens: compact bee + speech bubble with tail + clean question hierarchy.
+ * - Tactile glass back button (`scale(0.95)` on press) and static truthful `SetupProgress`.
  */
 export function OnboardingShell({
   progress,
@@ -100,7 +128,9 @@ export function OnboardingShell({
         >
           {hero ? (
             <View style={styles.heroBand}>
-              <BeeMascot size={136} energyLevel={6} mood="happy" />
+              <HeroGlowBackdrop />
+              <Text style={styles.heroWordmark}>ionie</Text>
+              <BeeMascot size={118} energyLevel={6} mood="happy" showShadow={false} />
               <Text
                 accessibilityRole="header"
                 textBreakStrategy="balanced"
@@ -109,21 +139,19 @@ export function OnboardingShell({
                 {title}
               </Text>
               {bubble ? (
-                <View style={styles.heroBubble}>
-                  <Text
-                    accessibilityLanguage={bubbleLanguage}
-                    textBreakStrategy="balanced"
-                    style={styles.bubbleText}
-                  >
-                    {bubble}
-                  </Text>
-                </View>
+                <Text
+                  accessibilityLanguage={bubbleLanguage}
+                  textBreakStrategy="balanced"
+                  style={styles.heroSubtitle}
+                >
+                  {bubble}
+                </Text>
               ) : null}
             </View>
           ) : (
             <View style={styles.questionHeader}>
               <View style={styles.beeRow}>
-                <BeeMascot size={92} energyLevel={5} mood="talk" showShadow={false} />
+                <BeeMascot size={82} energyLevel={5} mood="talk" showShadow={false} />
                 {bubble ? (
                   <View style={styles.speechWrap}>
                     <View accessibilityElementsHidden style={styles.speechTail} />
@@ -163,13 +191,26 @@ export function OnboardingShell({
 const cardShadow = Platform.select({
   ios: {
     shadowColor: color.carbon,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.08,
-    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.1,
+    shadowRadius: 18,
   },
   android: { elevation: 3 },
   default: {
-    boxShadow: '0 6px 20px rgba(59, 40, 23, 0.07)',
+    boxShadow: '0 8px 24px rgba(59, 40, 23, 0.08)',
+  },
+});
+
+const heroShadow = Platform.select({
+  ios: {
+    shadowColor: color.carbon,
+    shadowOffset: { width: 0, height: 14 },
+    shadowOpacity: 0.18,
+    shadowRadius: 28,
+  },
+  android: { elevation: 6 },
+  default: {
+    boxShadow: '0 18px 40px rgba(59, 40, 23, 0.16)',
   },
 });
 
@@ -189,17 +230,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.gap,
     paddingHorizontal: spacing.screenX,
-    paddingTop: 12,
-    paddingBottom: 8,
+    paddingTop: 14,
+    paddingBottom: 10,
   },
   backButton: {
     width: 44,
     height: 44,
     borderRadius: 22,
     borderCurve: 'continuous',
-    backgroundColor: 'rgba(255, 255, 255, 0.92)',
+    backgroundColor: 'rgba(255, 255, 255, 0.94)',
     borderWidth: 1,
-    borderColor: 'rgba(240, 228, 200, 0.9)',
+    borderColor: color.stardust,
     alignItems: 'center',
     justifyContent: 'center',
     ...cardShadow,
@@ -218,34 +259,48 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.screenX,
     paddingTop: 6,
     paddingBottom: 28,
-    gap: 20,
+    gap: 24,
   },
   heroBand: {
-    backgroundColor: color.xenonTint,
-    borderRadius: 24,
+    position: 'relative',
+    overflow: 'hidden',
+    backgroundColor: color.carbonDeep,
+    borderRadius: 28,
     borderCurve: 'continuous',
-    paddingHorizontal: 20,
-    paddingVertical: 20,
+    paddingHorizontal: 24,
+    paddingTop: 22,
+    paddingBottom: 26,
     alignItems: 'center',
-    gap: 10,
-    ...cardShadow,
+    gap: 8,
+    ...heroShadow,
+  },
+  heroWordmark: {
+    fontFamily: font.display,
+    fontSize: 18,
+    lineHeight: 22,
+    letterSpacing: -0.2,
+    color: color.sodium,
+    marginBottom: 2,
   },
   heroTitle: {
     fontFamily: font.display,
     fontSize: 32,
-    lineHeight: 38,
-    color: color.carbon,
+    lineHeight: 36,
+    letterSpacing: -0.4,
+    color: color.cosmicLatte,
     textAlign: 'center',
+    marginTop: 4,
   },
-  heroBubble: {
-    backgroundColor: color.white,
-    borderRadius: shape.radius,
-    borderCurve: 'continuous',
-    paddingHorizontal: 14,
-    paddingVertical: 8,
+  heroSubtitle: {
+    fontFamily: font.text,
+    fontSize: 16,
+    lineHeight: 22,
+    color: color.sand,
+    textAlign: 'center',
+    maxWidth: 280,
   },
   questionHeader: {
-    gap: 12,
+    gap: 14,
   },
   beeRow: {
     flexDirection: 'row',
@@ -261,8 +316,8 @@ const styles = StyleSheet.create({
     width: 10,
     height: 10,
     backgroundColor: color.white,
-    borderLeftWidth: 2,
-    borderBottomWidth: 2,
+    borderLeftWidth: 1.5,
+    borderBottomWidth: 1.5,
     borderColor: color.stardust,
     transform: [{ rotate: '45deg' }],
     marginRight: -6,
@@ -271,12 +326,12 @@ const styles = StyleSheet.create({
   bubble: {
     flex: 1,
     backgroundColor: color.white,
-    borderWidth: 2,
+    borderWidth: 1.5,
     borderColor: color.stardust,
     borderRadius: shape.radius,
     borderCurve: 'continuous',
     paddingHorizontal: 14,
-    paddingVertical: 11,
+    paddingVertical: 12,
     ...cardShadow,
   },
   bubbleText: {
@@ -287,8 +342,9 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: font.displayBold,
-    fontSize: 25,
-    lineHeight: 31,
+    fontSize: 28,
+    lineHeight: 33,
+    letterSpacing: -0.3,
     color: color.carbon,
   },
   body: {
@@ -296,7 +352,7 @@ const styles = StyleSheet.create({
   },
   footer: {
     borderTopWidth: 1,
-    borderTopColor: 'rgba(240, 228, 200, 0.9)',
+    borderTopColor: color.stardust,
     paddingHorizontal: spacing.screenX,
     paddingTop: 16,
     paddingBottom: spacing.footerPadding,

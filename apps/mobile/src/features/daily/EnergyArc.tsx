@@ -23,9 +23,9 @@ function segmentHeight(hour: number, peakSlot: TimeWindow | null): number {
   if (peakSlot === null) {
     // Gentle balanced arch while learning rhythm on Days 1–3.
     const dist = Math.abs(hour - 13.5);
-    return Math.round(40 - dist * 2.4);
+    return Math.round(42 - dist * 2.4);
   }
-  if (isPeakHour(hour, peakSlot)) return 52;
+  if (isPeakHour(hour, peakSlot)) return 56;
   const center = peakSlot === 'morning' ? 10 : 15;
   const dist = Math.abs(hour - center);
   return Math.max(20, Math.round(44 - dist * 4));
@@ -35,15 +35,17 @@ function ArcSegment({
   hour,
   index,
   peakSlot,
+  dark,
   reduced,
 }: {
   hour: number;
   index: number;
   peakSlot: TimeWindow | null;
+  dark: boolean;
   reduced: boolean;
 }) {
   const peak = isPeakHour(hour, peakSlot);
-  const targetOpacity = peak ? 1 : peakSlot === null ? 0.65 : 0.45;
+  const targetOpacity = peak ? 1 : peakSlot === null ? (dark ? 0.52 : 0.65) : dark ? 0.32 : 0.45;
   const opacity = useSharedValue(reduced ? targetOpacity : 0.15);
 
   useEffect(() => {
@@ -64,6 +66,16 @@ function ArcSegment({
   }));
 
   const height = segmentHeight(hour, peakSlot);
+  const backgroundColor = peak
+    ? color.sodium
+    : dark
+      ? 'rgba(255, 248, 231, 0.42)'
+      : color.sodiumTint;
+  const borderColor = peak
+    ? color.sodium
+    : dark
+      ? 'rgba(255, 248, 231, 0.16)'
+      : color.stardust;
 
   return (
     <View style={styles.barSlot}>
@@ -72,8 +84,8 @@ function ArcSegment({
           styles.bar,
           {
             height,
-            backgroundColor: peak ? color.sodium : color.sodiumTint,
-            borderColor: peak ? color.sodiumLip : color.stardust,
+            backgroundColor,
+            borderColor,
           },
           animatedStyle,
         ]}
@@ -85,10 +97,17 @@ function ArcSegment({
 /**
  * H1 Energy Arc (08:00 → 20:00):
  * 12 hourly segments that illuminate sequentially (20 ms stagger) so the peak focus
- * block draws the eye naturally. Static under Reduced Motion.
+ * block draws the eye naturally. Supports dark (Deep Carbon hero) and light surfaces.
  */
-export function EnergyArc({ peakSlot }: { peakSlot: TimeWindow | null }) {
+export function EnergyArc({
+  peakSlot,
+  theme = 'dark',
+}: {
+  peakSlot: TimeWindow | null;
+  theme?: 'dark' | 'light';
+}) {
   const reduced = useReducedMotion();
+  const dark = theme === 'dark';
 
   return (
     <View
@@ -104,14 +123,21 @@ export function EnergyArc({ peakSlot }: { peakSlot: TimeWindow | null }) {
     >
       <View accessibilityElementsHidden style={styles.barsRow}>
         {HOURS.map((hour, index) => (
-          <ArcSegment key={hour} hour={hour} index={index} peakSlot={peakSlot} reduced={reduced} />
+          <ArcSegment
+            key={hour}
+            hour={hour}
+            index={index}
+            peakSlot={peakSlot}
+            dark={dark}
+            reduced={reduced}
+          />
         ))}
       </View>
-      <View accessibilityElementsHidden style={styles.axisRow}>
-        <Text style={styles.axisLabel}>08:00</Text>
-        <Text style={styles.axisLabel}>12:00</Text>
-        <Text style={styles.axisLabel}>16:00</Text>
-        <Text style={styles.axisLabel}>20:00</Text>
+      <View accessibilityElementsHidden style={[styles.axisRow, dark && styles.axisRowDark]}>
+        <Text style={[styles.axisLabel, dark && styles.axisLabelDark]}>08:00</Text>
+        <Text style={[styles.axisLabel, dark && styles.axisLabelDark]}>12:00</Text>
+        <Text style={[styles.axisLabel, dark && styles.axisLabelDark]}>16:00</Text>
+        <Text style={[styles.axisLabel, dark && styles.axisLabelDark]}>20:00</Text>
       </View>
     </View>
   );
@@ -125,8 +151,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-end',
     justifyContent: 'space-between',
-    height: 56,
-    gap: 4,
+    height: 60,
+    gap: 5,
   },
   barSlot: {
     flex: 1,
@@ -137,17 +163,26 @@ const styles = StyleSheet.create({
     width: '100%',
     borderRadius: 8,
     borderCurve: 'continuous',
-    borderWidth: 1.5,
+    borderWidth: 1,
   },
   axisRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    paddingTop: 6,
+    borderTopWidth: 1,
+    borderTopColor: color.stardust,
+  },
+  axisRowDark: {
+    borderTopColor: 'rgba(255, 248, 231, 0.14)',
   },
   axisLabel: {
-    fontFamily: font.text,
+    fontFamily: font.textBold,
     fontSize: 12,
     lineHeight: 16,
     color: color.regolith,
     fontVariant: ['tabular-nums'],
+  },
+  axisLabelDark: {
+    color: color.sand,
   },
 });

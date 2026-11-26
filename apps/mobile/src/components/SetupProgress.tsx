@@ -1,5 +1,5 @@
 import { setupProgress, type OnboardingProgressInput } from '@ionie/decisions';
-import { color, font, spacing } from '@ionie/ui-tokens';
+import { color, font } from '@ionie/ui-tokens';
 import { StyleSheet, Text, View, type DimensionValue } from 'react-native';
 
 /**
@@ -34,22 +34,21 @@ export function SetupProgress({ input }: { input: OnboardingProgressInput }) {
 const styles = StyleSheet.create({
   group: { gap: 6 },
   track: {
-    height: spacing.progressHeight,
-    borderRadius: spacing.progressHeight / 2,
+    height: 10,
+    borderRadius: 5,
     borderCurve: 'continuous',
     backgroundColor: color.stardust,
-    borderWidth: 2,
-    borderColor: color.carbon,
     overflow: 'hidden',
   },
   fill: {
     height: '100%',
-    borderRadius: spacing.progressHeight / 2,
+    borderRadius: 5,
     backgroundColor: color.xenon,
   },
   text: {
     fontFamily: font.textBold,
-    fontSize: 14,
+    fontSize: 13,
+    lineHeight: 18,
     color: color.regolith,
     fontVariant: ['tabular-nums'],
   },
