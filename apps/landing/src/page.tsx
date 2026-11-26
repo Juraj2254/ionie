@@ -6,23 +6,24 @@ import PowderLight from './components/construct/PowderLight';
 import ReadingLight from './components/construct/ReadingLight';
 import { CheckInDemo } from './CheckInDemo';
 
-// Approved glass palette (ADR 0013): cool xenon blue to potassium lilac.
-const LOGO_COLORS = ['#a8ecff', '#62c6ff', '#3f8cff', '#5a5cff', '#9a6bff'];
+// Approved landing hero glass palette (26 Nov 2026): warm solar yellow through sodium amber to magenta, elevation 60.
+const LOGO_COLORS = ['#ffe45c', '#ffc23c', '#ff8a3d', '#ff5a5a', '#ff4fa3'];
 
 const READING_TEXT =
   "Push an atom's electrons to a higher level and they fall back giving off [one exact colour of light]. Sodium burns yellow at 589 nanometres. Potassium burns lilac. Those two ions are what [your brain moves] every time you think. Most planners treat every hour as equal. ionie reads [when your mind peaks] and saves your hardest task for that light.";
 
 for (const el of document.querySelectorAll<HTMLElement>('[data-glass-logo]')) {
-  const { background, intro, scale, slabs } = el.dataset;
+  const { background, intro, scale, slabs, elevation } = el.dataset;
   createRoot(el).render(
     <GlassSlabLogo
       logo={el.dataset.glassLogo || '/logo.svg'}
+      elevation={elevation ? Number(elevation) : 60}
       colors={LOGO_COLORS}
       backgroundColor={background}
       lightColor="#ffffff"
       intro={intro !== 'false'}
       logoScale={scale ? Number(scale) : undefined}
-      slabs={slabs ? Number(slabs) : 40}
+      slabs={slabs ? Number(slabs) : undefined}
       aria-label="ionie glass logo"
       onReady={() => el.setAttribute('data-ready', '')}
       style={{ height: '100%' }}

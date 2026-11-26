@@ -305,8 +305,8 @@ a {
 }
 
 .hero-mark {
-  width: min(100%, 490px);
-  height: clamp(320px, 50svh, 470px);
+  width: min(100%, 540px);
+  height: 520px;
   position: relative;
 }
 
